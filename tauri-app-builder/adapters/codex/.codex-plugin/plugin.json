@@ -1,0 +1,6 @@
+{
+  "name": "tauri-app-builder",
+  "version": "0.0.1",
+  "description": "Tauri App Builder \u2014 unified multi-host coordinator plugin",
+  "skills": "./skills/"
+}
