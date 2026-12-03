@@ -11,6 +11,15 @@ const servers = [
       "@hypothesi/tauri-mcp-server@0.13.2"
     ],
     "env": {}
+  },
+  {
+    "name": "tauri-app-builder-coordinator",
+    "command": "python",
+    "args": [
+      "<package_root>/muro.py",
+      "coordinator-server"
+    ],
+    "env": {}
   }
 ].map((server) => ({...server, args: server.args.map(place),
   env: Object.fromEntries(Object.entries(server.env).map(([key, value]) => [key, place(value)]))}));

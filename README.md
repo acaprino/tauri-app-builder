@@ -39,7 +39,7 @@ muro project extract tauri-app-builder.mp --harness <harness> --out <dir>
 
 If you previously installed the legacy standalone skills (`tauri-native-desktop`, `tauri-native-mobile`, `tauri-starter`, `tauri-live-debug`) or a separate `tauri` MCP server entry, disable or remove them to avoid competing routing or duplicate tools.
 
-## Capabilities (`0.0.1`)
+## Capabilities (`0.0.2`)
 
 The coordinator routes requests by meaning across four on-demand capabilities (zero always-on session policy, zero active hooks):
 

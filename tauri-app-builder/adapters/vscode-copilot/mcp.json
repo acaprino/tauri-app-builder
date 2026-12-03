@@ -8,6 +8,15 @@
         "@hypothesi/tauri-mcp-server@0.13.2"
       ],
       "env": {}
+    },
+    "tauri-app-builder-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/tauri-app-builder/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
     }
   }
 }

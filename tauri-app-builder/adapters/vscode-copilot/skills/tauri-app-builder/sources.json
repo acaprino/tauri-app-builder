@@ -3,7 +3,7 @@
     "slug": "tauri-app-builder",
     "name": "Tauri App Builder",
     "command": "tauri-app-builder",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "install_policy": "confirm",
     "description": "Use when starting, building, auditing, debugging or shipping Tauri 2 desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps with native behavior: shared src-tauri starter core and web-app wrapping, desktop windows/dialogs/frame/tray/notifications/WebView recovery/packaging, mobile permissions/capture/sign-in/insets/background/store delivery, and live WebView/IPC debugging through the tauri MCP server.",
     "replaces": [

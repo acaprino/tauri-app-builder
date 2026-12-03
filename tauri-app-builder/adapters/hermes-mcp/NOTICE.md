@@ -1,4 +1,4 @@
-Tauri App Builder v0.0.1 — Aggregated NOTICE
+Tauri App Builder v0.0.2 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into Tauri App Builder:
 
