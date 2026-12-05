@@ -1,0 +1,17 @@
+{
+  "name": "tauri-app-builder",
+  "owner": {
+    "name": "Muro contributors"
+  },
+  "metadata": {
+    "description": "Tauri App Builder, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "tauri-app-builder",
+      "source": "./tauri-app-builder/adapters/claude-code",
+      "description": "Tauri App Builder \u2014 unified multi-host coordinator plugin",
+      "version": "0.0.1"
+    }
+  ]
+}

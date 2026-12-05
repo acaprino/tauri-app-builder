@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "tauri": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@hypothesi/tauri-mcp-server@0.13.2"
+      ],
+      "env": {}
+    },
+    "tauri-app-builder-coordinator": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/tauri-app-builder/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

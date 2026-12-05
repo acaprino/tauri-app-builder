@@ -1,0 +1,106 @@
+{
+  "examples": [
+    {
+      "title": "Wrap an existing Vite web app in Tauri 2",
+      "task": "Wrap my existing Vite + React web app in Tauri 2 for Windows and Android without breaking the browser build.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-starter",
+          "intent": "tauri.adapt-web-app",
+          "reason": "Wrapping an existing web project in Tauri 2 uses tauri-starter's read-only detection, --mode adapt scaffold and diff-approved host wiring."
+        }
+      ],
+      "reason": "Run tauri-starter with tauri.adapt-web-app to inspect the web project, add src-tauri and verify both desktop and browser builds.",
+      "questions": []
+    },
+    {
+      "title": "Start a new Tauri 2 app and add Windows tray + notifications",
+      "task": "Start a brand new Tauri 2 app for Windows and Android, then configure close-to-tray, start at login and Windows toast notifications.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-starter",
+          "intent": "tauri.new-app",
+          "reason": "Creates the shared src-tauri core and minimal frontend first."
+        },
+        {
+          "capability": "tauri-native-desktop",
+          "intent": "tauri.desktop-native",
+          "reason": "Handles desktop product choices (close to tray, start at login, notifications) and implements them on top of the starter core."
+        }
+      ],
+      "reason": "Scaffold the shared Tauri 2 core with tauri-starter first, then configure desktop tray, autostart and notifications with tauri-native-desktop.",
+      "questions": []
+    },
+    {
+      "title": "Audit a Tauri 2 desktop app (read-only)",
+      "task": "Audit this Tauri 2 Windows app and tell me where it still behaves like a web page without changing any files yet.",
+      "stack_tokens": [
+        "stack:tauri-2"
+      ],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-native-desktop",
+          "intent": "tauri.desktop-audit",
+          "reason": "Report-only desktop native assessment maps to Phase 1 of tauri-native-desktop."
+        }
+      ],
+      "reason": "Run read-only Phase 1 desktop assessment against standard baseline items, surface levels and the native feature menu.",
+      "questions": []
+    },
+    {
+      "title": "Fix Android insets, keyboard overlap and Google sign-in",
+      "task": "On our Android Tauri 2 app, content hides under the status bar and keyboard, and release builds fail Google sign-in.",
+      "stack_tokens": [
+        "stack:tauri-2"
+      ],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-native-mobile",
+          "intent": "tauri.mobile-native",
+          "reason": "Android safe-area/keyboard ownership and native Google sign-in release configuration belong to tauri-native-mobile."
+        }
+      ],
+      "reason": "Run tauri-native-mobile using references/insets-keyboard.md and references/google-auth-native.md.",
+      "questions": []
+    },
+    {
+      "title": "Connect MCP bridge and debug a blank dev window live",
+      "task": "Add the debug MCP bridge to this Tauri 2 project and then debug why the running dev window opens blank with a denied IPC call.",
+      "stack_tokens": [
+        "stack:tauri-2"
+      ],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-live-debug",
+          "step_id": "tauri-live-debug#1",
+          "intent": "tauri.mcp-bridge-setup",
+          "reason": "Adds debug-only tauri-plugin-mcp-bridge bound to 127.0.0.1 and proves the live connection."
+        },
+        {
+          "capability": "tauri-live-debug",
+          "step_id": "tauri-live-debug#2",
+          "intent": "tauri.live-debug",
+          "reason": "Captures baseline screenshot, logs, DOM and IPC traces on the running dev window to find and fix the blank screen."
+        }
+      ],
+      "reason": "First wire and verify the debug-only MCP bridge, then run evidence-first live debugging against the running app.",
+      "questions": []
+    },
+    {
+      "title": "Out of scope: web-only visual redesign",
+      "task": "Redesign our marketing landing page hero colors and typography in CSS.",
+      "stack_tokens": [],
+      "status": "no_match",
+      "selections": [],
+      "reason": "Web-only visual design and CSS restyling are explicitly excluded across all Tauri App Builder capabilities.",
+      "questions": []
+    }
+  ]
+}

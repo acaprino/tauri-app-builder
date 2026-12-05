@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tauri": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@hypothesi/tauri-mcp-server@0.13.2"
+      ],
+      "env": {}
+    },
+    "tauri-app-builder-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/skills/tauri-app-builder/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

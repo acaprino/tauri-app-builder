@@ -1,0 +1,284 @@
+{
+  "decisions": [
+    {
+      "source": "tauri-app-builder",
+      "content": "skills/tauri-starter/ (SKILL.md, 6 references, instantiate.mjs, check-android.mjs, assets/core and assets/web templates including MIT starter icons in assets/core/icons/*)",
+      "form": "capability",
+      "targets": [
+        "tauri-starter"
+      ],
+      "reason": "Scaffolding a new Tauri 2 app, wrapping an existing static web app, or running the Android starter toolchain check applies only when starting or wrapping a Tauri project; keeping it on demand avoids session overhead while packaging the template and scripts whole."
+    },
+    {
+      "source": "tauri-app-builder",
+      "content": "skills/tauri-native-desktop/ (SKILL.md and 19 desktop reference files) and shared/native-plugins.md",
+      "form": "capability",
+      "targets": [
+        "tauri-native-desktop"
+      ],
+      "reason": "Desktop native-behavior phases, surface-level guidelines, Manual/Auto product choices, acceptance checklist and plugin support data apply only to Tauri 2 desktop tasks; none of it needs to load in unrelated sessions."
+    },
+    {
+      "source": "tauri-app-builder",
+      "content": "skills/tauri-native-mobile/ (SKILL.md, 37 mobile reference files, examples/{audio-acquisition.ts,capture-owner.ts}, audit/{REVIEW.md,source-manifest.json,validation.json,versions-2026-11-16.json}) and shared/native-plugins.md",
+      "form": "capability",
+      "targets": [
+        "tauri-native-mobile"
+      ],
+      "reason": "Android and iOS migration inventory, native permission chains, insets/keyboard ownership, device capabilities, verification matrix and store delivery apply only to Tauri 2 mobile work, loaded on demand."
+    },
+    {
+      "source": "tauri-app-builder",
+      "content": "skills/tauri-live-debug/ (SKILL.md, references/native-plugins-data.md) and commands/{bridge,build,debug,verify}.md",
+      "form": "capability",
+      "targets": [
+        "tauri-live-debug"
+      ],
+      "reason": "Connecting tauri-plugin-mcp-bridge and running evidence-first live WebView/IPC debugging, slice-by-slice live builds and observable acceptance checks apply only to running Tauri 2 dev apps, loaded on demand."
+    },
+    {
+      "source": "tauri-app-builder",
+      "content": "The tauri MCP server registered by .mcp.json (npx -y @hypothesi/tauri-mcp-server@0.13.2, MIT, requires Node 20+)",
+      "form": "mcp-server",
+      "targets": [
+        "tauri-live-debug"
+      ],
+      "reason": "Owner chose automatic registration in delivery.json so every supported host adapter registers the tauri MCP server out of the box, matching the original plugin's .mcp.json. Cost in every session: 19 tools and 3 prompts (descriptions loaded on hosts without tool deferral; estimated ~5-8 KB of tool metadata). Open note: unlike a source-bundled server, npx downloads @hypothesi/tauri-mcp-server@0.13.2 from npm at runtime; remove any pre-existing standalone tauri MCP entry to avoid duplicate tools. Stays registered as itself (no package_server) because the server exposes 3 prompts alongside its 19 tools."
+    },
+    {
+      "source": "tauri-app-builder",
+      "content": "README.md, CHANGELOG.md, .claude-plugin/plugin.json, .mcp.json (intake_only_paths) and upstream slash-command invocation syntax",
+      "form": "dropped",
+      "targets": [],
+      "reason": "README.md, CHANGELOG.md, .claude-plugin/plugin.json and .mcp.json are read at intake as identity, history and MCP registration evidence only and are not packaged (intake_only_paths). Upstream slash-command names (/tauri-app-builder:bridge, :debug, :build, :verify) are mapped to tauri-live-debug intents so they do not compete with Muro's coordinator."
+    }
+  ],
+  "mcp_servers": [
+    {
+      "name": "tauri",
+      "source": "tauri-app-builder",
+      "run": [
+        "npx",
+        "-y",
+        "@hypothesi/tauri-mcp-server@0.13.2"
+      ]
+    }
+  ],
+  "server_review": {
+    "judged_on": {
+      "tauri-app-builder": "f289773f346d66e27d04dea604757b58951c6230"
+    },
+    "tools": [
+      {
+        "id": "tauri/driver_session",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "writes",
+        "basis": "skills/tauri-live-debug/SKILL.md: starts, checks status of, and stops a live session connected to the local Tauri dev bridge (marked not read-only in /mcp).",
+        "alone": "Only tool that manages the Tauri MCP driver session lifecycle.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Required entry/exit lifecycle tool for tauri-live-debug; server stays registered as itself because it also exposes 3 prompts."
+      },
+      {
+        "id": "tauri/get_setup_instructions",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md and commands/bridge.md: returns setup steps for tauri-plugin-mcp-bridge; marked read-only in /mcp.",
+        "alone": "Only tool that supplies live bridge setup instructions from the server.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Called by tauri.mcp-bridge-setup to get exact crate version and registration instructions; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_screenshot",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: captures a screenshot of the running local WebView; marked read-only in /mcp.",
+        "alone": "Only tool that captures visual WebView screenshots.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Core baseline and post-fix observation tool for tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_dom_snapshot",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: reads the DOM and accessibility tree of the running local WebView; marked read-only in /mcp.",
+        "alone": "Only tool that captures the WebView DOM and accessibility tree snapshot.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Core structural and accessibility observation tool for tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_find_element",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: queries an element inside the running local WebView; marked read-only in /mcp.",
+        "alone": "Only tool that locates a specific DOM element in the WebView.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Read-only locator used during live debugging and slice verification; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_wait_for",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: waits for a condition in the running local WebView; marked read-only in /mcp.",
+        "alone": "Only tool that waits for an asynchronous WebView condition.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Used to synchronize observations after interaction or hot reload; registered with the tauri server."
+      },
+      {
+        "id": "tauri/read_logs",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: reads console, Android logcat and system logs of the running app; marked read-only in /mcp.",
+        "alone": "Only tool that reads console, Android logcat and system logs.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Essential runtime log evidence tool for tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/ipc_monitor",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "writes",
+        "basis": "skills/tauri-live-debug/SKILL.md: toggles IPC monitoring in the local dev bridge; marked not read-only in /mcp.",
+        "alone": "Only tool that starts or stops IPC traffic capture.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Required to capture IPC traffic during live debug reproduction; registered with the tauri server."
+      },
+      {
+        "id": "tauri/ipc_get_captured",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: reads captured IPC messages collected by ipc_monitor; marked read-only in /mcp.",
+        "alone": "Only tool that returns captured IPC invocations and results.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Core IPC debugging read tool for tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/ipc_get_backend_state",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: reads Tauri backend runtime state through the bridge; marked read-only in /mcp.",
+        "alone": "Only tool that inspects Tauri backend state.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Read-only inspection tool for diagnosing backend/frontend mismatches; registered with the tauri server."
+      },
+      {
+        "id": "tauri/list_devices",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md and commands/debug.md: lists connected devices/emulators for logcat and mobile inspection; marked read-only in /mcp.",
+        "alone": "Only tool that enumerates connected devices and emulators.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Used by tauri.live-debug to locate Android devices for logcat capture; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_interact",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "writes",
+        "basis": "skills/tauri-live-debug/SKILL.md: sends clicks and scroll gestures into the running local app, which can change app state; marked not read-only in /mcp.",
+        "alone": "Only tool that drives pointer and scroll interactions in the WebView.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Used to reproduce bugs and verify interactive slices in dev builds; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_keyboard",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "writes",
+        "basis": "skills/tauri-live-debug/SKILL.md: sends keyboard input into the running local app, which can mutate state or trigger shortcuts; marked not read-only in /mcp.",
+        "alone": "Only tool that sends keyboard input to the WebView.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Used to test keyboard focus, shortcuts and form flows in dev builds; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_execute_js",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "undetermined",
+        "basis": "skills/tauri-live-debug/SKILL.md: executes arbitrary JavaScript in the running app's WebView (marked not read-only in /mcp; skill requires user confirmation before state-changing JS and forbids production data).",
+        "alone": "Only tool that evaluates arbitrary JavaScript inside the WebView.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Used read-only for getComputedStyle checks in tauri.live-verify and with explicit user consent when needed; registered with the tauri server."
+      },
+      {
+        "id": "tauri/ipc_execute_command",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "undetermined",
+        "basis": "skills/tauri-live-debug/SKILL.md: invokes any Tauri backend command in the running app (marked not read-only in /mcp; actual write/network effect depends on the user's app command; requires confirmation, never production data).",
+        "alone": "Only tool that invokes a Tauri Rust command directly over IPC.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Optional live debugging probe gated by user confirmation in tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/ipc_emit_event",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "undetermined",
+        "basis": "skills/tauri-live-debug/SKILL.md: emits a Tauri event into the running app (marked not read-only in /mcp; actual side effects depend on app event listeners; requires confirmation, never production data).",
+        "alone": "Only tool that emits Tauri events directly into the running app.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Optional live debugging probe gated by user confirmation in tauri-live-debug; registered with the tauri server."
+      },
+      {
+        "id": "tauri/manage_window",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "writes",
+        "basis": "skills/tauri-live-debug/SKILL.md and commands/bridge.md: lists or resizes/manages windows of the running Tauri dev app; marked not read-only in /mcp.",
+        "alone": "Only tool that lists and resizes running Tauri windows.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Proves bridge connectivity (action list) and checks responsive sizing in tauri.live-verify; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_select_element",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: lets the user point to an element in the running WebView; marked read-only in /mcp.",
+        "alone": "Only tool that enters interactive user element-selection mode.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Read-only helper for letting the user pick a UI target during live inspection; registered with the tauri server."
+      },
+      {
+        "id": "tauri/webview_get_pointed_element",
+        "source": "tauri-app-builder",
+        "kind": "server-tool",
+        "effect": "none",
+        "basis": "skills/tauri-live-debug/SKILL.md: reads the element pointed to by the user in the WebView; marked read-only in /mcp.",
+        "alone": "Only tool that retrieves the user-pointed WebView element.",
+        "fate": "registered",
+        "decided_by": "ai",
+        "reason": "Pairs with webview_select_element for interactive inspection; registered with the tauri server."
+      }
+    ],
+    "pairs": []
+  }
+}
