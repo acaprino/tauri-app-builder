@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop dialogs · Wireframe</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #202020;
+      background: #f6f7f8;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, p { margin: 0; }
+    [hidden] { display: none !important; }
+
+    main {
+      width: min(100% - 2rem, 68rem);
+      margin: 0 auto;
+      padding: clamp(1.25rem, 3vw, 2.5rem) 0 2rem;
+    }
+
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.05rem; }
+    .hint, .option small, .example, .status { color: #51585f; }
+    .intro p { margin-top: .4rem; }
+
+    fieldset { margin: 1.25rem 0; padding: 0; border: 0; }
+    legend { margin-bottom: .65rem; font-weight: 650; }
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+
+    .option {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-content: start;
+      gap: .3rem .55rem;
+      padding: .8rem;
+      border: 1px solid #aaa;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .option:has(:checked) { outline: 2px solid #244a6c; outline-offset: -2px; background: #eff6fc; }
+    .option input { margin: .2rem 0 0; accent-color: #244a6c; }
+    .option small { grid-column: 2; line-height: 1.4; }
+    .hint { margin-top: .5rem; line-height: 1.45; }
+    .examples { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .examples [aria-pressed="true"] { background: #eff6fc; border-color: #244a6c; font-weight: 650; }
+    .placement-reason { max-width: 70ch; margin-top: .65rem; line-height: 1.45; }
+
+    .desktop {
+      display: grid;
+      isolation: isolate;
+      position: relative;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(.75rem, 3vw, 2rem);
+      background-color: #e8edf1;
+      background-image: radial-gradient(#aebbc6 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid #aebbc6;
+      padding: clamp(.65rem, 2.8vw, 1.8rem);
+      min-height: 26rem;
+    }
+
+    .window { border: 1px solid #555; background: #fff; min-width: 0; }
+    .main-window { box-shadow: 0 0 0 1px #555; border-radius: 4px; overflow: hidden; }
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.5rem;
+      gap: .5rem;
+      padding: .25rem .7rem;
+      background: #ededed;
+      border-bottom: 1px solid #aaa;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .window-body { position: relative; }
+    .workspace { padding: 1rem; height: 18rem; overflow: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .template { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-bottom: .75rem; }
+    .template p { font-size: .85rem; }
+    .availability { color: #1b583a; background: #e4f4e9; padding: .2rem .45rem; border-radius: 3px; }
+    .desktop[data-blocked="true"] .availability { color: #76292a; background: #fce9e8; }
+    .project {
+      display: grid;
+      justify-items: start;
+      gap: .45rem;
+      border: 1px dashed #999;
+      padding: .8rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    button, input { font: inherit; }
+    button {
+      padding: .38rem .6rem;
+      min-height: 2rem;
+      border: 1px solid #777;
+      border-radius: 2px;
+      color: inherit;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    button:hover { background: #eee; }
+    :focus-visible { outline: 2px solid #222; outline-offset: 3px; }
+    .project h3, .project p { font-size: .9rem; }
+    .project button { font-size: .85rem; }
+    .status { margin-top: .7rem; min-height: 1.4em; font-size: .875rem; }
+    #preview-status { margin-bottom: .65rem; font-weight: 600; }
+
+    .external-slot {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      align-self: stretch;
+      gap: .75rem;
+      padding: .8rem;
+      min-width: 0;
+      border: 1px dashed #748697;
+      background: rgb(236 241 245 / 74%);
+    }
+
+    .desktop-label { font-size: .875rem; font-weight: 650; color: #415363; }
+
+    .surface {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 20rem);
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      color: inherit;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgb(26 35 43 / 25%);
+    }
+    .external-slot .surface { justify-self: center; }
+    .surface:focus { outline-offset: 2px; }
+    .surface .window-bar { padding: 0 .45rem 0 0; }
+    .external-slot .window-bar { background: #dce9f5; }
+    .drag-handle {
+      flex: 1;
+      min-height: 2.5rem;
+      padding-inline: .7rem;
+      border: 0;
+      background: transparent;
+      text-align: start;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .drag-handle:focus-visible { outline-offset: -4px; }
+    .surface-content { padding: .85rem; }
+    .surface-content, .surface-fields { display: grid; gap: .6rem; }
+    .surface-content p, .surface-content label { font-size: .9rem; }
+    .surface-content label { display: block; margin-bottom: .35rem; }
+    .surface-content input { width: 100%; padding: .4rem; border: 1px solid #777; }
+    .surface-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: .4rem; }
+    .primary { background: #222; color: #fff; border-color: #222; }
+    .primary:hover { background: #444; }
+
+    .internal-slot { position: absolute; inset: 0; display: grid; place-items: end center; padding: .6rem .6rem 1.2rem; }
+    .internal-slot, .shade { background: rgb(36 45 55 / 33%); }
+    .shade { position: absolute; inset: 0; }
+    .internal-slot, .shade { cursor: not-allowed; }
+    .surface { cursor: auto; }
+
+    @media (max-width: 43rem) {
+      .desktop { grid-template-columns: minmax(0, 1fr); }
+      .external-slot { min-height: 15rem; }
+      .option { padding: .55rem; }
+      .option small { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Which dialogs need their own window?</h1>
+      <p class="hint">Keep routine dialogs inside the main window. Give a dialog its own window if people need to position it independently, use it on a second monitor, or open it while the main window is hidden. Make that choice for each dialog.</p>
+    </header>
+
+    <fieldset>
+      <legend>Compare a dialog</legend>
+      <div class="examples">
+        <button type="button" data-example="archive" aria-pressed="false">Archive project</button>
+        <button type="button" data-example="profile" aria-pressed="false">Profile</button>
+        <button type="button" data-example="project" aria-pressed="true">New project</button>
+      </div>
+      <p class="placement-reason" id="placement-reason" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preview the proposed layouts</legend>
+      <div class="options">
+        <label class="option">
+          <input type="radio" name="mode" value="a" checked>
+          <strong>A · Mixed</strong>
+          <small>Use if both Profile and New project need their own windows. Archive stays inside.</small>
+        </label>
+        <label class="option">
+          <input type="radio" name="mode" value="b">
+          <strong>B · All inside</strong>
+          <small>Fits all three when each task is completed inside the main window. The preview uses modal dialogs.</small>
+        </label>
+        <label class="option">
+          <input type="radio" name="mode" value="c">
+          <strong>C · All separate</strong>
+          <small>Assumed current behavior. Each dialog has its own window and blocks the main window.</small>
+        </label>
+      </div>
+    </fieldset>
+
+    <section aria-label="Simulated desktop">
+      <p class="status" id="preview-status" role="status"></p>
+
+      <div class="desktop">
+        <section class="window main-window" aria-labelledby="main-window-title">
+          <div class="window-bar">
+            <span id="main-window-title">Main window</span>
+            <span class="availability" id="availability">Available</span>
+          </div>
+          <div class="window-body">
+            <div class="workspace">
+              <div class="template">
+                <button type="button" id="details-button" aria-expanded="false" aria-controls="details">Show template</button>
+                <p id="details" hidden>Template name: Atlas Research</p>
+              </div>
+              <section class="project" aria-labelledby="project-title">
+                <h3 id="project-title">Demo project</h3>
+                <p class="example">Owned by <span id="owner-name">Alex</span></p>
+              </section>
+              <div class="actions">
+                <button type="button" data-flow="profile">Profile</button>
+                <button type="button" data-flow="project">New project</button>
+                <button type="button" data-flow="archive">Archive project</button>
+              </div>
+              <p class="status" id="result" role="status"></p>
+            </div>
+            <div class="shade" id="owner-shade" hidden></div>
+            <div class="internal-slot" id="internal-slot" hidden></div>
+          </div>
+        </section>
+
+        <div class="external-slot" id="external-slot">
+          <p class="desktop-label">Desktop outside the main window</p>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="window surface" id="surface" aria-labelledby="surface-title">
+      <div class="window-bar">
+        <button type="button" class="drag-handle" id="surface-location" title="Drag to move or use the arrow keys"></button>
+        <button type="button" data-close aria-label="Close dialog">×</button>
+      </div>
+      <div class="surface-content">
+        <h3 id="surface-title"></h3>
+        <form class="surface-fields" id="surface-form" hidden>
+          <div>
+            <label for="surface-input" id="input-label"></label>
+            <input id="surface-input" maxlength="50" required>
+          </div>
+          <div class="surface-actions">
+            <button type="button" data-close>Cancel</button>
+            <button type="submit" class="primary" id="submit-button"></button>
+          </div>
+        </form>
+        <div class="surface-fields" id="surface-confirmation" hidden>
+          <p id="surface-description"></p>
+          <div class="surface-actions">
+            <button type="button" data-close id="cancel-confirmation">Cancel</button>
+            <button type="button" class="primary" id="confirm-archive">Archive</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script>
+    const flows = {
+      profile: {
+        title: 'Profile',
+        field: 'Name',
+        submit: 'Save',
+        reason: 'A one-field name edit fits inside. Give Profile its own window if people keep settings open while they work, for example on another monitor.',
+      },
+      project: {
+        title: 'New project',
+        field: 'Project name',
+        submit: 'Create',
+        reason: 'Entering a name fits inside. Give New project its own window if people need to position the editor beside a template or project list and use both at once.',
+      },
+      archive: {
+        title: 'Archive project?',
+        reason: 'Keep Archive project inside. It confirms an action on the selected project, and the user can confirm or cancel right where they started.',
+      },
+    };
+
+    const moveByKey = new Map([
+      ['ArrowUp', [0, -16]],
+      ['ArrowDown', [0, 16]],
+      ['ArrowLeft', [-16, 0]],
+      ['ArrowRight', [16, 0]],
+    ]);
+
+    const desktop = document.querySelector('.desktop');
+    const workspace = document.querySelector('.workspace');
+    const surface = document.querySelector('#surface');
+    const dragHandle = document.querySelector('#surface-location');
+    const form = document.querySelector('#surface-form');
+    const input = document.querySelector('#surface-input');
+    const confirmation = document.querySelector('#surface-confirmation');
+    const description = document.querySelector('#surface-description');
+    const cancelConfirmation = document.querySelector('#cancel-confirmation');
+    const internalSlot = document.querySelector('#internal-slot');
+    const externalSlot = document.querySelector('#external-slot');
+    const shade = document.querySelector('#owner-shade');
+    const availability = document.querySelector('#availability');
+    const status = document.querySelector('#preview-status');
+    const placementReason = document.querySelector('#placement-reason');
+    const examples = document.querySelectorAll('[data-example]');
+    const result = document.querySelector('#result');
+    const owner = document.querySelector('#owner-name');
+    const project = document.querySelector('#project-title');
+    const details = document.querySelector('#details');
+    const detailsButton = document.querySelector('#details-button');
+    let mode = document.querySelector('input[name="mode"]:checked').value;
+    let activeFlow;
+    let opener;
+    let drag;
+    let offset = { x: 0, y: 0 };
+
+    function moveSurface(x, y) {
+      const container = surface.parentElement === internalSlot ? internalSlot : desktop;
+      const bounds = container.getBoundingClientRect();
+      const popup = surface.getBoundingClientRect();
+      const startX = popup.left - offset.x;
+      const startY = popup.top - offset.y;
+      const padding = 6;
+      offset = {
+        x: Math.max(bounds.left + padding - startX, Math.min(x, bounds.right - padding - popup.width - startX)),
+        y: Math.max(bounds.top + padding - startY, Math.min(y, bounds.bottom - padding - popup.height - startY)),
+      };
+      surface.style.translate = `${offset.x}px ${offset.y}px`;
+    }
+
+    function resetPosition() {
+      if (drag && dragHandle.hasPointerCapture(drag.pointerId)) {
+        dragHandle.releasePointerCapture(drag.pointerId);
+      }
+      drag = undefined;
+      offset = { x: 0, y: 0 };
+      surface.style.translate = '';
+    }
+
+    function placeSurface() {
+      const outside = activeFlow && (mode === 'c' || (mode === 'a' && activeFlow !== 'archive'));
+      const blocked = Boolean(activeFlow && (!outside || mode === 'c'));
+      workspace.inert = blocked;
+      desktop.dataset.blocked = String(blocked);
+      availability.textContent = blocked ? 'Blocked' : 'Available';
+      internalSlot.hidden = !activeFlow || outside;
+      shade.hidden = !outside || !blocked;
+
+      if (!activeFlow) {
+        status.textContent = 'Open a dialog with the buttons above or in the main window.';
+        return;
+      }
+
+      const slot = outside ? externalSlot : internalSlot;
+      if (surface.parentElement !== slot) {
+        resetPosition();
+        slot.append(surface);
+      }
+      dragHandle.textContent = outside ? 'Separate window' : 'In-window dialog';
+      dragHandle.setAttribute('aria-label', `${dragHandle.textContent}. Move with the arrow keys.`);
+      const movement = outside ? 'Drag the title bar past the main window’s edge.' : 'Drag the title bar to see it stop at the main window’s edge.';
+      const interaction = blocked ? 'Close the dialog to use Show template.' : 'Try Show template while the dialog is open.';
+      status.textContent = `${movement} ${interaction}`;
+    }
+
+    function showFlow(button) {
+      const comparing = Boolean(button.dataset.example);
+      const flowKey = button.dataset.example ?? button.dataset.flow;
+      if (activeFlow === flowKey) {
+        opener = button;
+        if (!comparing) (form.hidden ? cancelConfirmation : input).focus();
+        return;
+      }
+
+      closeFlow(false);
+      opener = button;
+      activeFlow = flowKey;
+      const flow = flows[activeFlow];
+      const confirming = activeFlow === 'archive';
+
+      placementReason.textContent = flow.reason;
+      examples.forEach((example) => {
+        example.setAttribute('aria-pressed', String(example.dataset.example === activeFlow));
+      });
+      document.querySelector('#surface-title').textContent = flow.title;
+      form.hidden = confirming;
+      confirmation.hidden = !confirming;
+      if (confirming) {
+        description.textContent = `Archive “${project.textContent}”?`;
+        surface.setAttribute('aria-describedby', description.id);
+      } else {
+        surface.removeAttribute('aria-describedby');
+        document.querySelector('#submit-button').textContent = flow.submit;
+        document.querySelector('#input-label').textContent = flow.field;
+        input.value = activeFlow === 'profile' ? owner.textContent : '';
+        input.setCustomValidity('');
+      }
+
+      placeSurface();
+      const scroll = { left: window.scrollX, top: window.scrollY };
+      surface.show();
+      if (comparing) {
+        button.focus({ preventScroll: true });
+        window.scrollTo(scroll);
+      } else {
+        (confirming ? cancelConfirmation : input).focus();
+      }
+    }
+
+    function closeFlow(restoreFocus = true) {
+      if (!surface.open) return;
+      surface.close();
+      resetPosition();
+      activeFlow = undefined;
+      placeSurface();
+      if (restoreFocus) opener.focus({ preventScroll: true });
+      opener = undefined;
+    }
+
+    function showDetails(visible) {
+      details.hidden = !visible;
+      detailsButton.setAttribute('aria-expanded', String(visible));
+      detailsButton.textContent = visible ? 'Hide template' : 'Show template';
+    }
+
+    document.querySelectorAll('input[name="mode"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        mode = radio.value;
+        placeSurface();
+      });
+    });
+
+    document.querySelectorAll('[data-flow], [data-example]').forEach((button) => {
+      button.addEventListener('click', () => showFlow(button));
+    });
+    document.querySelectorAll('[data-close]').forEach((button) => {
+      button.addEventListener('click', () => closeFlow());
+    });
+    dragHandle.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || drag) return;
+      drag = { pointerId: event.pointerId, originX: event.clientX - offset.x, originY: event.clientY - offset.y };
+      dragHandle.setPointerCapture(event.pointerId);
+    });
+    dragHandle.addEventListener('pointermove', (event) => {
+      if (drag?.pointerId !== event.pointerId) return;
+      moveSurface(event.clientX - drag.originX, event.clientY - drag.originY);
+    });
+    dragHandle.addEventListener('lostpointercapture', (event) => {
+      if (drag?.pointerId === event.pointerId) drag = undefined;
+    });
+    dragHandle.addEventListener('keydown', (event) => {
+      const movement = moveByKey.get(event.key);
+      if (!movement) return;
+      event.preventDefault();
+      moveSurface(offset.x + movement[0], offset.y + movement[1]);
+    });
+    window.addEventListener('resize', () => {
+      if (surface.open) moveSurface(offset.x, offset.y);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !surface.open) return;
+      event.preventDefault();
+      closeFlow();
+    });
+    detailsButton.addEventListener('click', () => showDetails(details.hidden));
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    document.querySelector('#confirm-archive').addEventListener('click', () => {
+      closeFlow();
+      result.textContent = `“${project.textContent}” archived in the simulation.`;
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) {
+        input.setCustomValidity('Enter a name.');
+        input.reportValidity();
+        return;
+      }
+
+      const isProfile = activeFlow === 'profile';
+      const target = isProfile ? owner : project;
+      target.textContent = value;
+      closeFlow();
+      result.textContent = isProfile ? 'Profile updated in the simulation.' : 'Project created in the simulation.';
+    });
+
+    const initialScroll = { left: window.scrollX, top: window.scrollY };
+    showFlow(document.querySelector('[data-flow="project"]'));
+    input.blur();
+    window.scrollTo(initialScroll);
+  </script>
+</body>
+</html>
