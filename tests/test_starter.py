@@ -62,7 +62,7 @@ class DistributionTests(unittest.TestCase):
 
             git("init", "--quiet")
             git("add", "-f", ".")
-            commit = git("commit-tree", git("write-tree"), "-m", "Tauri App Builder 0.1.0 packaged inputs")
+            commit = git("commit-tree", git("write-tree"), "-m", "Tauri App Builder 0.1.1 packaged inputs")
             self.assertEqual(commit, source["commit"])
 
 

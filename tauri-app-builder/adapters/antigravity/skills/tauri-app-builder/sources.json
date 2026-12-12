@@ -3,7 +3,7 @@
     "slug": "tauri-app-builder",
     "name": "Tauri App Builder",
     "command": "tauri-app-builder",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "install_policy": "confirm",
     "description": "Build, upgrade, audit, debug and ship Tauri 2 desktop and mobile apps. Scaffold or adapt a shared core with Sigrid or plain TypeScript, verify compatible versions, native windows and services, touch, safe areas, keyboard, adaptive layout, permissions and event lifecycle. Includes live WebView and IPC debugging and a final counter-review.",
     "replaces": [
@@ -38,7 +38,7 @@
     {
       "id": "tauri-app-builder",
       "repo_url": "https://github.com/acaprino/tauri-app-builder",
-      "commit": "75d44c6bf171daedd01c17ad09c3680a8f9c64b6",
+      "commit": "d2849562612716b5e8070d7ef7e5ede0915cea82",
       "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Alfio Caprino",
