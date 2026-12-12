@@ -101,6 +101,43 @@
       "selections": [],
       "reason": "Web-only visual design and CSS restyling are explicitly excluded across all Tauri App Builder capabilities.",
       "questions": []
+    },
+    {
+      "title": "Upgrade and polish an existing cross-platform app",
+      "task": "Upgrade the existing Tauri 2 desktop and mobile app. Fix touch, safe areas, layout and duplicate events after resume, then counter-review the changes.",
+      "stack_tokens": [
+        "stack:tauri-2"
+      ],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-native-desktop",
+          "intent": "tauri.desktop-native",
+          "reason": "Verify windows, scale, keyboard, focus and touch on desktop."
+        },
+        {
+          "capability": "tauri-native-mobile",
+          "intent": "tauri.mobile-native",
+          "reason": "Check native insets, IME, touch cancellation, Back and resume on devices."
+        }
+      ],
+      "reason": "The app already exists. Review compatible upgrades once, then verify native interactions on both platform families.",
+      "questions": []
+    },
+    {
+      "title": "Start a Sigrid desktop and mobile app",
+      "task": "Create a Tauri 2 app with Sigrid for desktop and mobile in an empty directory. Keep theme and frame independent.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "tauri-starter",
+          "intent": "tauri.new-app",
+          "reason": "Use the Sigrid starter for both platform families. Verify the same components in multiple frames."
+        }
+      ],
+      "reason": "Use the Sigrid starter for both platform families. Verify the same components in multiple frames.",
+      "questions": []
     }
   ]
 }

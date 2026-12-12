@@ -3,9 +3,9 @@
     "slug": "tauri-app-builder",
     "name": "Tauri App Builder",
     "command": "tauri-app-builder",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "install_policy": "confirm",
-    "description": "Use when starting, building, auditing, debugging or shipping Tauri 2 desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps with native behavior: shared src-tauri starter core and web-app wrapping, desktop windows/dialogs/frame/tray/notifications/WebView recovery/packaging, mobile permissions/capture/sign-in/insets/background/store delivery, and live WebView/IPC debugging through the tauri MCP server.",
+    "description": "Build, upgrade, audit, debug and ship Tauri 2 desktop and mobile apps. Scaffold or adapt a shared core with Sigrid or plain TypeScript, verify compatible versions, native windows and services, touch, safe areas, keyboard, adaptive layout, permissions and event lifecycle. Includes live WebView and IPC debugging and a final counter-review.",
     "replaces": [
       "tauri-native-desktop",
       "tauri-native-mobile",
@@ -38,9 +38,8 @@
     {
       "id": "tauri-app-builder",
       "repo_url": "https://github.com/acaprino/tauri-app-builder",
-      "commit": "f289773f346d66e27d04dea604757b58951c6230",
-      "pin": "release",
-      "release": "source-v0.0.1",
+      "commit": "75d44c6bf171daedd01c17ad09c3680a8f9c64b6",
+      "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Alfio Caprino",
       "selected_paths": [
@@ -83,57 +82,28 @@
         "skills/*/agents/**",
         "skills/tauri-native-mobile/scripts/**"
       ],
-      "omissions": [
-        {
-          "paths": [
-            ".gitignore"
-          ],
-          "reason": "Repository-level Git ignore file; adapt-web-app.md refers to the template core's own .gitignore, which is selected under skills/tauri-starter/assets/core/.gitignore."
-        },
-        {
-          "paths": [
-            "scripts/**"
-          ],
-          "reason": "Repository-level plugin validator and unit tests (validate_plugin.py and test_*.py), named in README.md and audit/REVIEW.md for checking the upstream plugin repository itself, not user Tauri apps."
-        },
-        {
-          "paths": [
-            "skills/tauri-native-mobile/scripts/**"
-          ],
-          "reason": "The mobile skill's own bundle integrity validator and unit tests (validate_bundle.py, test_validate_bundle.py, test_examples.py), used to audit the upstream skill folder rather than build or debug user Tauri applications."
-        },
-        {
-          "paths": [
-            "skills/tauri-live-debug/agents/**",
-            "skills/tauri-native-desktop/agents/**",
-            "skills/tauri-native-mobile/agents/**",
-            "skills/tauri-starter/agents/**"
-          ],
-          "reason": "Upstream host-specific Codex UI metadata (agents/openai.yaml) inside the skill folders named in README.md; Muro's own Codex adapter generates the native Codex plugin manifests."
-        }
-      ],
       "runtime_deps": [
         {
           "name": "@hypothesi/tauri-mcp-server",
-          "version": "0.13.2",
+          "version": "0.13.3",
           "license": "MIT",
           "bundled": false
         },
         {
           "name": "node",
-          "version": ">=20.19 or >=22.12",
+          "version": "^20.19.0 || >=22.12.0",
           "license": "MIT",
           "bundled": false
         },
         {
           "name": "rustc",
-          "version": ">=1.90",
+          "version": ">=1.94",
           "license": "MIT OR Apache-2.0",
           "bundled": false
         }
       ],
       "intake": {
-        "goal": "Absorb acaprino/tauri-app-builder (release source-v0.0.1, commit f289773f346d66e27d04dea604757b58951c6230) into a standalone Muro project: carry its four skills (tauri-native-desktop, tauri-native-mobile, tauri-starter with template assets and Node scripts, and tauri-live-debug with its four MCP workflows) as cohesive on-demand capabilities with zero always-on session text and zero hooks, and declare the tauri MCP server (@hypothesi/tauri-mcp-server@0.13.2 via npx) with a complete server_review of its 19 tools."
+        "goal": "Package the local static snapshot derived from source-v0.0.1 (f289773). The archived inputs include the Tauri 2.13 starter, Sigrid integration, adaptive mobile and desktop interaction guides and the reviewed MCP server 0.13.3. Rebuild offline from packaged inputs. Keep all four capabilities on demand with counter-review for each intent."
       }
     }
   ]

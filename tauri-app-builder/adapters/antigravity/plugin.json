@@ -1,7 +1,7 @@
 {
   "name": "tauri-app-builder",
   "displayName": "Tauri App Builder",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Tauri App Builder — unified multi-host coordinator plugin",
   "author": {
     "name": "Muro contributors"

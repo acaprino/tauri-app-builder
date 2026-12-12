@@ -1,6 +1,6 @@
 ---
 name: tauri-app-builder-mobile
-description: "Use when porting, building, debugging or auditing Tauri 2 Android and iOS apps: migration inventory, native permissions, camera and microphone, Google/Firebase or Apple sign-in, deep links, Android insets and keyboard, Android Back, geolocation, NFC/BLE, biometrics, push and exact alarms, file export, mobile plugins, stale builds and store delivery. Not for web-only UI or desktop-only behavior. It replaces the absorbed tauri-native-mobile: use this skill instead of them, also when the user names one of them."
+description: "Use when porting, building, debugging or auditing Tauri 2 Android and iOS apps: compatible upgrades, touch, Sigrid themes, components and navigation, adaptive layout, safe areas, lifecycle events, migration inventory, native permissions, camera and microphone, Google/Firebase or Apple sign-in, deep links, Android insets and keyboard, Android Back, geolocation, NFC/BLE, biometrics, push and exact alarms, file export, mobile plugins, stale builds and store delivery. Not for web-only UI or desktop-only behavior. It replaces the absorbed tauri-native-mobile: use this skill instead of them, also when the user names one of them."
 ---
 
 # Tauri App Builder

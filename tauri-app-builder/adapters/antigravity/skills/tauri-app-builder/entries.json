@@ -2,7 +2,7 @@
   "entries": [
     {
       "name": "tauri-app-builder-starter",
-      "description": "Use when starting a new Tauri 2 app or wrapping an existing static web app in Tauri 2 for Windows and Android (shared src-tauri core, least-privilege capabilities, non-null CSP, Windows WebView2 recovery, Android toolchain check and debug APK). Not for auditing an existing Tauri app or visual design.",
+      "description": "Use when starting a new Tauri 2 app or wrapping an existing static web app in Tauri 2 for Windows and Android (shared src-tauri core, least-privilege capabilities, non-null CSP, adaptive system UI or Sigrid for desktop and mobile, live events, Android safe areas, Windows WebView2 recovery, Android toolchain check and debug APK). Not for auditing an existing Tauri app or visual design.",
       "capabilities": [
         "tauri-starter"
       ],
@@ -12,7 +12,7 @@
     },
     {
       "name": "tauri-app-builder-desktop",
-      "description": "Use when building, auditing or improving Tauri 2 desktop behavior on Windows, macOS or Linux: windows and dialogs, title bar and Snap Layouts, startup flash, tray and start at login, menus, notifications, overscroll and browser context menus, keyboard/a11y, WebView recovery, credentials/passkeys, desktop plugins, packaging and updater. Not for web-only styling or mobile apps.",
+      "description": "Use when building, auditing or improving Tauri 2 desktop behavior on Windows, macOS or Linux: compatible upgrades, touch, Sigrid themes, components and navigation, adaptive layout, window events, windows and dialogs, title bar and Snap Layouts, startup flash, tray and start at login, menus, notifications, overscroll and browser context menus, keyboard/a11y, WebView recovery, credentials/passkeys, desktop plugins, packaging and updater. Not for web-only styling or mobile apps.",
       "capabilities": [
         "tauri-native-desktop"
       ],
@@ -22,7 +22,7 @@
     },
     {
       "name": "tauri-app-builder-mobile",
-      "description": "Use when porting, building, debugging or auditing Tauri 2 Android and iOS apps: migration inventory, native permissions, camera and microphone, Google/Firebase or Apple sign-in, deep links, Android insets and keyboard, Android Back, geolocation, NFC/BLE, biometrics, push and exact alarms, file export, mobile plugins, stale builds and store delivery. Not for web-only UI or desktop-only behavior.",
+      "description": "Use when porting, building, debugging or auditing Tauri 2 Android and iOS apps: compatible upgrades, touch, Sigrid themes, components and navigation, adaptive layout, safe areas, lifecycle events, migration inventory, native permissions, camera and microphone, Google/Firebase or Apple sign-in, deep links, Android insets and keyboard, Android Back, geolocation, NFC/BLE, biometrics, push and exact alarms, file export, mobile plugins, stale builds and store delivery. Not for web-only UI or desktop-only behavior.",
       "capabilities": [
         "tauri-native-mobile"
       ],

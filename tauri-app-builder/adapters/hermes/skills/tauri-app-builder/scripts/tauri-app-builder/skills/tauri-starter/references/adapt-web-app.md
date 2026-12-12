@@ -4,7 +4,7 @@ Use this path when a web project exists. It adds the shared `src-tauri` core to 
 
 ## 1. Detect, read-only
 
-Write the result of each point down before changing anything.
+Write the result of each point down before changing anything. Identify the UI framework and native owners too. For Sigrid follow [sigrid.md](sigrid.md) with `--ui sigrid`. Adapt mode grants no external URL by default.
 
 1. **Existing Tauri.** A `src-tauri/` folder, a `tauri` crate or `@tauri-apps/cli` means the project is already wrapped. Stop and say so; this is not an adaptation.
 2. **Package manager.** The lockfile (`package-lock.json` npm, `pnpm-lock.yaml` pnpm, `yarn.lock` yarn, `bun.lock` or `bun.lockb` bun) and the `packageManager` field. Use that manager for every command; this skill's examples say `npm run tauri -- ...`, so write `pnpm tauri ...`, `yarn tauri ...` or `bun run tauri ...` instead.
@@ -41,6 +41,8 @@ Edits to files the project already owns are shown as a diff and applied only aft
 - The base path and the service worker switch from point 2.
 
 Then run the app with the project's package manager (`tauri dev`), and `android.md` for Android.
+
+Keep the shared frontend usable on the web. In the native build route intentional external links through the scoped opener. Cross-origin navigation itself is blocked. Reconcile this with OAuth callbacks and the product’s allowed hosts. Before adding the Android inset installer, inspect the host for existing padding and keyboard listeners. See [Android](android.md).
 
 ## 5. Check
 

@@ -2,26 +2,65 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <title>{{PRODUCT_NAME}}</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: system-ui, sans-serif;
-        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      }
-      main { padding: 1rem; }
-      button { margin: 0 0.5rem 0.5rem 0; padding: 0.5rem 0.75rem; }
-    </style>
+    <link rel="stylesheet" href="/src/shell.css" />
   </head>
   <body>
+    <header>
+      <svg class="mark" aria-hidden="true" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="11" fill="#5156d9"/>
+        <path d="M7 25l13 7 13-7-13-7z" fill="#a5b4ff"/>
+        <path d="M7 20l13 7 13-7-13-7z" fill="#d2dcff"/>
+        <path d="M7 15l13 7 13-7-13-7z" fill="white"/>
+      </svg>
+      <div><strong>{{PRODUCT_NAME}}</strong><span id="status" role="status">Connecting…</span></div>
+    </header>
+    <nav aria-label="Workspace">
+      <button id="overview" aria-current="page" aria-controls="summary">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        Overview
+      </button>
+      <button id="events" aria-controls="activity">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+        Events
+      </button>
+    </nav>
     <main>
-      <h1>{{PRODUCT_NAME}}</h1>
-      <p id="platform">Starting</p>
-      <button id="open" type="button">Open tauri.app (granted)</button>
-      <button id="denied" type="button">Save window state (not granted)</button>
-      <p><a id="external" href="https://example.org/">External link (opens the system browser)</a></p>
-      <pre id="out"></pre>
+      <section id="summary" aria-labelledby="summary-title">
+        <h1 id="summary-title" tabindex="-1">Overview</h1>
+        <h2>Runtime</h2>
+        <dl class="group">
+          <div><dt>Platform</dt><dd id="platform">—</dd></div>
+          <div id="version-row" hidden><dt>App version</dt><dd id="version"></dd></div>
+          <div id="tauri-row" hidden><dt>Tauri</dt><dd id="tauri"></dd></div>
+          <div><dt>Window size</dt><dd id="size"></dd></div>
+          <div><dt>Appearance</dt><dd id="appearance"></dd></div>
+        </dl>
+        <h2>Integration</h2>
+        <div class="group">
+          <a id="open" href="https://tauri.app/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>
+            Open Tauri documentation
+            <svg class="end" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg>
+          </a>
+          <button id="denied" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>
+            Check window permissions
+          </button>
+        </div>
+        <p id="out" role="status"></p>
+      </section>
+      <section id="activity" aria-labelledby="activity-title" hidden>
+        <div class="toolbar">
+          <h1 id="activity-title" tabindex="-1">Events</h1>
+          <button id="clear">Clear</button>
+        </div>
+        <input id="filter" type="search" placeholder="Filter events" aria-label="Filter events" autocomplete="off" />
+        <p id="empty" hidden>No events yet</p>
+        <ol class="group" id="log" aria-label="Recent events"></ol>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

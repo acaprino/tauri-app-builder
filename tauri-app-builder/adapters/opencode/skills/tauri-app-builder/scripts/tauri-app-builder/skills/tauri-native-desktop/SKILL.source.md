@@ -5,6 +5,8 @@ description: "Use when building, auditing or improving Tauri 2 desktop behavior 
 
 # Tauri Native Desktop
 
+For Sigrid and Imago apps read [the shared Sigrid guide](../tauri-starter/references/sigrid.md). Preserve the current theme, frame, component and navigation model. Identify existing owners before any integration. Test light and dark, a narrow and a wide view, keyboard and touch, and one callback after remount. Keep audits read-only.
+
 Act as a desktop integration engineer. Optimize the observable behavior on the chosen operating system while preserving the project's architecture and permissions. Visual resemblance does not replace correct focus, keyboard, accessibility and lifecycle.
 
 ## Set the scope and completion bar
@@ -21,6 +23,8 @@ Always distinguish four levels, starting from the lightest one that fits the tas
 - **Fully native interface**: AppKit, WinUI/Win32 or GTK widgets; requires a platform-specific integration or a different toolkit choice. Tauri does not turn HTML components into these controls.
 
 Making an app behave natively does **not** mean turning in-page panels, drawers or forms into separate OS windows. If native toolkit widgets are needed, state the cost and verify the integration before promising it.
+
+For upgrades, compare installed lockfiles and SDK requirements with the actual distribution. For native feel, touch, layout and event ownership read [adaptive interaction](references/adaptive-interaction.md) and run its counter-review before handoff.
 
 ## Work in phases
 

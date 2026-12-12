@@ -47,7 +47,8 @@ struct ReloadBudget {
 
 impl ReloadBudget {
     fn allow(&mut self, now: Instant) -> bool {
-        self.recent.retain(|at| now.saturating_duration_since(*at) < RELOAD_WINDOW);
+        self.recent
+            .retain(|at| now.saturating_duration_since(*at) < RELOAD_WINDOW);
         if self.recent.len() < MAX_RELOADS {
             self.recent.push(now);
             true
@@ -90,9 +91,17 @@ pub fn install(window: &WebviewWindow) {
     }
 }
 
-fn respond(app: &AppHandle, window: &WebviewWindow, budget: &Arc<Mutex<ReloadBudget>>, kind: COREWEBVIEW2_PROCESS_FAILED_KIND) {
+fn respond(
+    app: &AppHandle,
+    window: &WebviewWindow,
+    budget: &Arc<Mutex<ReloadBudget>>,
+    kind: COREWEBVIEW2_PROCESS_FAILED_KIND,
+) {
     match decide(kind) {
-        Action::Ignore => log::warn!("a WebView2 process failed (kind {}); no recovery for this kind", kind.0),
+        Action::Ignore => log::warn!(
+            "a WebView2 process failed (kind {}); no recovery for this kind",
+            kind.0
+        ),
         Action::Restart => {
             let app = app.clone();
             let label = window.label().to_string();
@@ -106,7 +115,10 @@ fn respond(app: &AppHandle, window: &WebviewWindow, budget: &Arc<Mutex<ReloadBud
             });
         }
         Action::Reload => {
-            let allowed = budget.lock().map(|mut budget| budget.allow(Instant::now())).unwrap_or(false);
+            let allowed = budget
+                .lock()
+                .map(|mut budget| budget.allow(Instant::now()))
+                .unwrap_or(false);
             if !allowed {
                 log::error!("the page crashed again and the reload limit is reached; the engine's error page stays");
                 return;
@@ -130,24 +142,38 @@ mod tests {
     use super::*;
     use std::time::{Duration, Instant};
     use webview2_com::Microsoft::Web::WebView2::Win32::{
-        COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED, COREWEBVIEW2_PROCESS_FAILED_KIND_GPU_PROCESS_EXITED,
-        COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED, COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE,
+        COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED,
+        COREWEBVIEW2_PROCESS_FAILED_KIND_GPU_PROCESS_EXITED,
+        COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED,
+        COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE,
     };
 
     #[test]
     fn a_dead_renderer_is_reloaded() {
-        assert_eq!(decide(COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED), Action::Reload);
+        assert_eq!(
+            decide(COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED),
+            Action::Reload
+        );
     }
 
     #[test]
     fn a_dead_browser_process_restarts_the_app() {
-        assert_eq!(decide(COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED), Action::Restart);
+        assert_eq!(
+            decide(COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED),
+            Action::Restart
+        );
     }
 
     #[test]
     fn an_unresponsive_renderer_and_other_failures_are_only_logged() {
-        assert_eq!(decide(COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE), Action::Ignore);
-        assert_eq!(decide(COREWEBVIEW2_PROCESS_FAILED_KIND_GPU_PROCESS_EXITED), Action::Ignore);
+        assert_eq!(
+            decide(COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE),
+            Action::Ignore
+        );
+        assert_eq!(
+            decide(COREWEBVIEW2_PROCESS_FAILED_KIND_GPU_PROCESS_EXITED),
+            Action::Ignore
+        );
     }
 
     #[test]

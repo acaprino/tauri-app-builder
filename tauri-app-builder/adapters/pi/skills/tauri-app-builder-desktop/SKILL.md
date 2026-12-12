@@ -1,6 +1,6 @@
 ---
 name: tauri-app-builder-desktop
-description: "Use when building, auditing or improving Tauri 2 desktop behavior on Windows, macOS or Linux: windows and dialogs, title bar and Snap Layouts, startup flash, tray and start at login, menus, notifications, overscroll and browser context menus, keyboard/a11y, WebView recovery, credentials/passkeys, desktop plugins, packaging and updater. Not for web-only styling or mobile apps. It replaces the absorbed tauri-native-desktop: use this skill instead of them, also when the user names one of them."
+description: "Use when building, auditing or improving Tauri 2 desktop behavior on Windows, macOS or Linux: compatible upgrades, touch, Sigrid themes, components and navigation, adaptive layout, window events, windows and dialogs, title bar and Snap Layouts, startup flash, tray and start at login, menus, notifications, overscroll and browser context menus, keyboard/a11y, WebView recovery, credentials/passkeys, desktop plugins, packaging and updater. Not for web-only styling or mobile apps. It replaces the absorbed tauri-native-desktop: use this skill instead of them, also when the user names one of them."
 ---
 
 # Tauri App Builder

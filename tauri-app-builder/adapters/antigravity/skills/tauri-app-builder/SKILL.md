@@ -1,6 +1,6 @@
 ---
 name: tauri-app-builder
-description: Use when work spans multiple Tauri App Builder areas (starting, building, auditing, debugging or shipping Tauri 2 desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps with native behavior; shared src-tauri starter core and web-app wrapping, desktop windows/dialogs/frame/tray/notifications/WebView recovery/packaging, mobile permissions/capture/sign-in/insets/background/store delivery, and live WebView/IPC debugging through the tauri MCP server) or fits no single tauri-app-builder-* skill. Tauri App Builder multi-area coordinator; for one area invoke that tauri-app-builder-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple Tauri App Builder areas (Build, upgrade, audit, debug and ship Tauri 2 desktop and mobile apps. Scaffold or adapt a shared core with Sigrid or plain TypeScript, verify compatible versions, native windows and services, touch, safe areas, keyboard, adaptive layout, permissions and event lifecycle. Includes live WebView and IPC debugging and a final counter-review) or fits no single tauri-app-builder-* skill. Tauri App Builder multi-area coordinator; for one area invoke that tauri-app-builder-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # Tauri App Builder

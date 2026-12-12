@@ -3,7 +3,11 @@ name: tauri-native-mobile
 description: "Use when building, debugging or auditing Tauri 2 Android and iOS apps: native permissions, camera and microphone capture, Google/Firebase or Apple sign-in, deep links, WebView insets, geolocation, NFC/BLE, biometrics, push and background work, exact alarms, file export, native builds and store delivery. Not for web-only UI changes or desktop-only behavior."
 ---
 
+For upgrades, compare installed lockfiles and SDK requirements with the actual distribution. For native feel, touch, layout and event ownership read [adaptive interaction](references/adaptive-interaction.md) and run its counter-review before handoff.
+
 # Tauri native mobile
+
+For Sigrid and Imago apps read [the shared Sigrid guide](../tauri-starter/references/sigrid.md). Preserve the current theme, frame, component and navigation model. Identify existing owners before any integration. Test light and dark, a narrow and a wide view, keyboard and touch, and one callback after remount. Keep audits read-only.
 
 Standalone, generic reference for migrating web applications to Tauri mobile. Reviewed 2026-11-16. Examples are integration contracts, not a prebuilt plugin or proof of device execution.
 
@@ -23,7 +27,7 @@ For a whole-app request (port a web app to phones, audit the mobile app, make it
    - the screen never drags as a whole on overscroll, and a gap never shows a color other than the theme ([mobile layout](references/plugins-mobile.md));
    - for capabilities the app already uses, the whole chain is complete: Tauri capability, manifest or entitlement, runtime grant, and a result for denial, cancellation and failure ([permissions](references/permissions.md));
    - browser-only actions that silently do nothing on a phone (downloads, popups, links) report a result instead of pretending to complete;
-   - Android Back closes what is open on top first and, at the root, asks for a second press before leaving (the Back contract in the capability inventory).
+   - Android Back closes what is open on top first and respects the selected root policy (system predictive Back by default on Tauri 2.13, second press only by product choice) (the Back contract in the capability inventory).
    Apply a change even when no device was available to observe it, and record the device check as pending.
 3. **Ask which native capabilities to add.** Each one adds permissions the user will be prompted for, store declarations and review questions, so none is added without being chosen. Offer the list in one prompt, with the current state of each from phase 1, what the user gets and what it adds (permissions, store declarations, native code): camera and microphone, photo and document import, native sign-in, saved passwords and passkeys, links into the app, location, NFC and Bluetooth, biometric unlock, push and background work, notifications and exact alarms, file export and sharing, purchases, contacts and calendars. Let the user pick each one, or recommend a set from the app's actual workflows and wait for approval. Leave out what does not apply and say so. Record every answer, including "no".
 4. **Implement and verify.** Build the chosen capabilities from their references in the table below, and verify them on a device.
@@ -69,7 +73,7 @@ For a whole-app request (port a web app to phones, audit the mobile app, make it
 
 For findings, report symptom, affected platform/version, source evidence, cause, correction and verification status. Recheck time-sensitive store requirements before submission using [sources](references/sources.md).
 
-Run `python scripts/validate_bundle.py` (read-only; add `--write` to refresh `audit/validation.json`) and `python -m unittest discover -s scripts -p "test_*.py"` to check package integrity and validator/example regressions. These checks do not run mobile features. The [manifest](audit/source-manifest.json) hashes generic examples; [review status](audit/REVIEW.md) states verification limits.
+The manifest and audit records describe the upstream snapshot. Its repository-only validation scripts are excluded from the installed plugin. Use the store tests when maintaining the package and verify the target application separately.
 
 For migrations, inventory each browser-dependent action (downloads, popup login, capture, timers, clipboard and links). Give each a platform adapter, cancellation/error contract and observable completion condition. Never show completion merely because a browser API returned without throwing. Apps may need notifications, exact alarms, or both: preserve each requested delivery contract.
 

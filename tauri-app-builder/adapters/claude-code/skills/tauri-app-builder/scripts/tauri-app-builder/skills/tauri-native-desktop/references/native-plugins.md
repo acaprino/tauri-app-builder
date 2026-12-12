@@ -2,7 +2,7 @@
 
 Part of the tauri-native-desktop references: versions, scope and limits are in [guide.md](guide.md). Bracketed names are sources; their URLs are in [sources.md](sources.md).
 
-Which plugin or core API gives a native capability on desktop, and where none exists. Support levels and notes are copied from each plugin's `[package.metadata.platforms.support]` in the official plugins-workspace `v2` branch, observed 2026-11-16. They are the maintainers' declaration, not a test on your package: compare the lockfile and verify each command you use. [official plugins table], [plugin manifests].
+Which plugin or core API gives a native capability on desktop, and where none exists. Support levels and notes are copied from each plugin's `[package.metadata.platforms.support]` in the official plugins-workspace `v2` branch, observed 2026-11-16. Levels were cross-checked against 30 published v2 crate manifests on 2026-12-12. The `torch` branch entry had no matching stable 2.x release. See [the shared table](../../tauri-starter/references/native-plugins-data.md). They are the maintainers' declaration, not a test on your package: compare the lockfile and verify each command you use. [official plugins table], [plugin manifests].
 
 ## Selection order
 

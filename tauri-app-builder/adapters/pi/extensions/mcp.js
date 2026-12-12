@@ -8,7 +8,7 @@ const servers = [
     "command": "npx",
     "args": [
       "-y",
-      "@hypothesi/tauri-mcp-server@0.13.2"
+      "@hypothesi/tauri-mcp-server@0.13.3"
     ],
     "env": {}
   },

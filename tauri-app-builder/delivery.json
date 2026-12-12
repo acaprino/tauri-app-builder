@@ -11,7 +11,7 @@
     },
     {
       "source": "tauri-app-builder",
-      "content": "skills/tauri-native-desktop/ (SKILL.md and 19 desktop reference files) and shared/native-plugins.md",
+      "content": "skills/tauri-native-desktop/ (SKILL.md and 20 desktop reference files) and shared/native-plugins.md",
       "form": "capability",
       "targets": [
         "tauri-native-desktop"
@@ -20,7 +20,7 @@
     },
     {
       "source": "tauri-app-builder",
-      "content": "skills/tauri-native-mobile/ (SKILL.md, 37 mobile reference files, examples/{audio-acquisition.ts,capture-owner.ts}, audit/{REVIEW.md,source-manifest.json,validation.json,versions-2026-11-16.json}) and shared/native-plugins.md",
+      "content": "skills/tauri-native-mobile/ (SKILL.md, 38 mobile reference files, examples/{audio-acquisition.ts,capture-owner.ts}, audit/{REVIEW.md,source-manifest.json,validation.json,versions-2026-11-16.json,versions-2026-12-12.json}) and shared/native-plugins.md",
       "form": "capability",
       "targets": [
         "tauri-native-mobile"
@@ -38,12 +38,12 @@
     },
     {
       "source": "tauri-app-builder",
-      "content": "The tauri MCP server registered by .mcp.json (npx -y @hypothesi/tauri-mcp-server@0.13.2, MIT, requires Node 20+)",
+      "content": "The tauri MCP server registered by .mcp.json (npx -y @hypothesi/tauri-mcp-server@0.13.3, MIT, requires Node 20+)",
       "form": "mcp-server",
       "targets": [
         "tauri-live-debug"
       ],
-      "reason": "Owner chose automatic registration in delivery.json so every supported host adapter registers the tauri MCP server out of the box, matching the original plugin's .mcp.json. Cost in every session: 19 tools and 3 prompts (descriptions loaded on hosts without tool deferral; estimated ~5-8 KB of tool metadata). Open note: unlike a source-bundled server, npx downloads @hypothesi/tauri-mcp-server@0.13.2 from npm at runtime; remove any pre-existing standalone tauri MCP entry to avoid duplicate tools. Stays registered as itself (no package_server) because the server exposes 3 prompts alongside its 19 tools."
+      "reason": "Owner chose automatic registration in delivery.json so every supported host adapter registers the tauri MCP server out of the box, matching the original plugin's .mcp.json. Cost in every session: 19 tools and 3 prompts (descriptions loaded on hosts without tool deferral; estimated ~5-8 KB of tool metadata). Open note: unlike a source-bundled server, npx downloads @hypothesi/tauri-mcp-server@0.13.3 from npm at runtime; remove any pre-existing standalone tauri MCP entry to avoid duplicate tools. Stays registered as itself (no package_server) because the server exposes 3 prompts alongside its 19 tools."
     },
     {
       "source": "tauri-app-builder",
@@ -60,13 +60,13 @@
       "run": [
         "npx",
         "-y",
-        "@hypothesi/tauri-mcp-server@0.13.2"
+        "@hypothesi/tauri-mcp-server@0.13.3"
       ]
     }
   ],
   "server_review": {
     "judged_on": {
-      "tauri-app-builder": "f289773f346d66e27d04dea604757b58951c6230"
+      "tauri-app-builder": "75d44c6bf171daedd01c17ad09c3680a8f9c64b6"
     },
     "tools": [
       {

@@ -2,7 +2,9 @@
 
 Shared reference for `tauri-native-desktop` and `tauri-native-mobile`. Each skill's `references/native-plugins.md` says which plugin to choose for a need and what to read next; this file holds the data both rely on, so it is stated once.
 
-Observed 2026-11-16. Levels and notes are copied from each plugin's `[package.metadata.platforms.support]` in the official plugins-workspace `v2` branch. They are the maintainers' declaration, not a test: compare the versions with the project's lockfile and verify every command you use on the installed app. No plugin listed here was built or run for these skills.
+Rechecked 2026-12-12. For 30 official crates, the highest non-yanked stable 2.x version in the crates.io index was fetched, checked against its index SHA-256 and inspected for `[package.metadata.platforms.support]`. All platform levels match the earlier matrix. These are maintainer declarations. Compare the lockfile, check platform requirements and verify the actual command in the installed app. The community list remains the 2026-11-16 inventory.
+
+The `torch` row is a branch declaration from 2026-11-16. The [Cargo index](https://index.crates.io/ta/ur/tauri-plugin-torch) only listed 0.1.0 at review time. Never assume that package is the official v2 plugin or substitute it by name.
 
 ## Official plugins
 
@@ -16,27 +18,27 @@ Crate name is `tauri-plugin-<name>`; the JS package is `@tauri-apps/plugin-<name
 | `cli` | 2.5.0 | full | full | full | none | none | — |
 | `clipboard-manager` | 2.5.0 | full | full | full | partial | partial | Android/iOS: Only plain-text content support |
 | `deep-link` | 2.6.3 | full | partial | full | partial | partial | macOS/Android/iOS: Deep links must be registered in config. Dynamic registration at runtime is not supported. |
-| `dialog` | 2.8.4 | full | full | full | partial | partial | Android/iOS: Does not support folder picker |
-| `fs` | 2.7.1 | full | full | full | partial | partial | Windows: Apps installed via MSI or NSIS in `perMachine` and `both` mode require admin permissions for write access in `$RESOURCES` folder; macOS/Linux: No write access to `$RESOURCES` folder; Android/iOS: Access is restricted to Application folder by default |
+| `dialog` | 2.9.0 | full | full | full | partial | partial | Android/iOS: Does not support folder picker |
+| `fs` | 2.8.0 | full | full | full | partial | partial | Windows: Apps installed via MSI or NSIS in `perMachine` and `both` mode require admin permissions for write access in `$RESOURCES` folder; macOS/Linux: No write access to `$RESOURCES` folder; Android/iOS: Access is restricted to Application folder by default |
 | `geolocation` | 2.5.0 | none | none | none | full | full | — |
 | `global-shortcut` | 2.4.1 | full | full | full | none | none | — |
 | `haptics` | 2.4.2 | none | none | none | full | full | — |
-| `http` | 2.9.0 | full | full | full | full | full | — |
+| `http` | 2.10.0 | full | full | full | full | full | — |
 | `localhost` | 2.4.0 | full | full | full | none | none | — |
 | `log` | 2.10.2 | full | full | full | full | full | — |
 | `nfc` | 2.4.2 | none | none | none | full | full | — |
 | `notification` | 2.8.1 | full | full | full | full | full | Windows: Only works for installed apps. Shows powershell name & icon in development. |
 | `opener` | 2.7.3 | full | full | full | partial | partial | Android/iOS: Only allows to open URLs via `open` |
 | `os` | 2.4.0 | full | full | full | full | full | — |
-| `persisted-scope` | 2.4.3 | full | full | full | full | full | — |
+| `persisted-scope` | 2.5.0 | full | full | full | full | full | — |
 | `positioner` | 2.4.0 | full | full | full | none | none | — |
 | `process` | 2.4.0 | full | full | full | none | none | — |
 | `shell` | 2.6.0 | full | full | full | partial | partial | Android/iOS: Only allows to open URLs via `open` |
 | `single-instance` | 2.5.5 | full | full | full | none | none | — |
-| `sql` | 2.6.0 | full | full | full | full | full | — |
+| `sql` | 2.7.0 | full | full | full | full | full | — |
 | `store` | 2.5.1 | full | full | full | full | full | — |
 | `stronghold` | 2.4.0 | full | full | full | full | full | — |
-| `torch` | 2.0.0 | none | none | none | full | full | — |
+| `torch` | branch only | none | none | none | full | full | No stable 2.x in the Cargo index. Verify source and release before selecting. |
 | `updater` | 2.14.1 | full | full | full | none | none | — |
 | `upload` | 2.5.0 | full | full | full | full | full | — |
 | `websocket` | 2.5.1 | full | full | full | full | full | — |

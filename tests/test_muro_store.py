@@ -6,9 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tauri-app-builder"
-PINNED_COMMIT = "f289773f346d66e27d04dea604757b58951c6230"
-PINNED_RELEASE = "source-v0.0.1"
-MCP_PACKAGE = "@hypothesi/tauri-mcp-server@0.13.2"
+PINNED_COMMIT = "75d44c6bf171daedd01c17ad09c3680a8f9c64b6"
+MCP_PACKAGE = "@hypothesi/tauri-mcp-server@0.13.3"
 HOSTS = (
     "claude-code",
     "codex",
@@ -74,7 +73,9 @@ class MuroProjectStoreTests(unittest.TestCase):
             f"inputs/{SLUG}/LICENSE",
             f"inputs/{SLUG}/skills/tauri-starter/scripts/instantiate.mjs",
             f"inputs/{SLUG}/skills/tauri-starter/scripts/check-android.mjs",
-            f"inputs/{SLUG}/skills/tauri-native-mobile/audit/versions-2026-11-16.json",
+            f"inputs/{SLUG}/skills/tauri-native-mobile/audit/versions-2026-12-12.json",
+            f"inputs/{SLUG}/skills/tauri-starter/references/sigrid.md",
+            f"inputs/{SLUG}/skills/tauri-starter/assets/sigrid/src/NativeRoot.tsx",
             f"inputs/{SLUG}/commands/bridge.md",
             f"inputs/{SLUG}/commands/build.md",
             f"inputs/{SLUG}/commands/debug.md",
@@ -105,8 +106,8 @@ class MuroProjectStoreTests(unittest.TestCase):
         self.assertEqual(sources["plugin"]["slug"], SLUG)
         self.assertEqual(sources["plugin"]["version"], meta["version"])
         self.assertEqual(sources["plugin"]["install_policy"], "confirm")
-        self.assertEqual(sources["sources"][0]["pin"], "release")
-        self.assertEqual(sources["sources"][0]["release"], PINNED_RELEASE)
+        self.assertEqual(sources["sources"][0]["pin"], "static")
+        self.assertNotIn("release", sources["sources"][0])
         self.assertEqual(sources["sources"][0]["commit"], PINNED_COMMIT)
         self.assertIn("skills/tauri-starter/assets/core/icons/*", sources["sources"][0]["media_paths"])
 

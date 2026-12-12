@@ -1,12 +1,12 @@
 # Wiring: what the core contains and in what order
 
-The core is `src-tauri/`. This is the order in which it is put together and what each part is for.
+The core is `src-tauri/`. This page describes the default diagnostics profile. [Sigrid](sigrid.md) adds desktop zoom and window theme, mobile feedback, Android Back and bar synchronization. Sigrid and adapted apps omit the demo URL grant. This is the order in which it is put together and what each part is for.
 
 ## 1. Rust, once at start (`src/lib.rs`, function `run`)
 
 1. `main.rs` only calls the library's `run`; the `#[cfg_attr(mobile, tauri::mobile_entry_point)]` attribute on `run` is what lets Android start the same code.
 2. Desktop-only plugins are added first and only under `#[cfg(desktop)]`: single instance (it must be the first plugin registered, so a second launch focuses the first window) and window state (size and place survive a restart). Their crates sit in the Cargo target table that excludes Android and iOS, because those plugins have no mobile support.
-3. Logging, the opener and the navigation guard follow on every platform. The guard lets only the app's own origin load in the webview (`tauri://localhost`, `http(s)://tauri.localhost`, and the dev server in debug builds only) and sends web links to the system browser.
+3. Logging, the opener and the navigation guard follow on every platform. Only the current local app origin may navigate. The defaults are `tauri://localhost` on Linux and Apple, `http://tauri.localhost` on Windows and Android, or the configured development origin under `tauri dev`. If changing useHttpsScheme or androidTauriProtocolHostname, update the exact origin and tests. External navigation is denied. Route intentional user actions through the scoped opener command. Review redirects and new windows when adapting a site.
 4. `platform_name` is the one command the page calls, so there is something to prove that IPC works.
 5. On Windows, `setup` calls `recovery::install` for the main window (`src/recovery.rs`, see section 6). It is compiled only on Windows.
 
@@ -20,13 +20,15 @@ One file per platform: `desktop.json` for Windows, macOS and Linux, `mobile.json
 
 ## 4. The page (`src/main.ts`, `index.html`)
 
-It uses only the core API: one command and two plugin calls, one granted and one refused on purpose. The `viewport-fit=cover` meta tag and the `env(safe-area-inset-*)` padding keep the page clear of the bars on iOS and on an Android WebView from M136, the first that reports the bars to the page. On an older Android WebView the page is drawn under the bars, and no version shrinks the layout for the keyboard. Before shipping on Android, give the insets an owner as `tauri-native-mobile` describes (its Android insets and keyboard reference has the code and the checks); the template adds no native code for it. `vite.config.ts` binds the dev server to `TAURI_DEV_HOST` when it is set, which is how a device reaches it.
+The framework-free sample uses system appearance, one bounded pane, responsive navigation and a 50-entry local event list. The frontend reads versions and platform via IPC, listens to the current window and releases late listeners on disposal. The desktop permission probe distinguishes a confirmed denial from an unavailable plugin. Verify both themes, large text, narrow views, IME composition, keyboard, touch cancellation and rapid navigation. `vite.config.ts` binds to `TAURI_DEV_HOST` for device development.
+
+One shell owns CSS safe areas. For Android run the [post-init step](android.md) to fit bars, cutout and IME natively and zero the paid types before delivering them to Wry. On iOS verify WKWebView inset handling before applying any additional adjustment. Follow the mobile adaptive interaction guide for platform tests.
 
 ## 5. What is not here
 
 Updater, tray, notifications, deep links, sign-in, a custom title bar and dialogs. Each is a decision for `tauri-native-desktop` or `tauri-native-mobile`; check their references and the plugin map before adding one.
 
-On Android the generated project also keeps three defaults the core does not change: Tauri's launcher icon, data backup switched on, and Back closing the app at the first page. `android.md` section 3 says what to do about each.
+On Android the generated project also keeps three defaults the core does not change: Tauri's launcher icon, data backup switched on, and system Back at the root. `android.md` section 3 says what to do about each.
 
 Failed navigations, an unresponsive renderer, frames and windows other than `main` are not covered by the recovery in section 6; see the recovery reference of `tauri-native-desktop` for them.
 

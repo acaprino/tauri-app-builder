@@ -1,6 +1,6 @@
 ---
 name: tauri-app-builder-starter
-description: "Use when starting a new Tauri 2 app or wrapping an existing static web app in Tauri 2 for Windows and Android (shared src-tauri core, least-privilege capabilities, non-null CSP, Windows WebView2 recovery, Android toolchain check and debug APK). Not for auditing an existing Tauri app or visual design. It replaces the absorbed tauri-starter: use this skill instead of them, also when the user names one of them."
+description: "Use when starting a new Tauri 2 app or wrapping an existing static web app in Tauri 2 for Windows and Android (shared src-tauri core, least-privilege capabilities, non-null CSP, adaptive system UI or Sigrid for desktop and mobile, live events, Android safe areas, Windows WebView2 recovery, Android toolchain check and debug APK). Not for auditing an existing Tauri app or visual design. It replaces the absorbed tauri-starter: use this skill instead of them, also when the user names one of them."
 ---
 
 # Tauri App Builder

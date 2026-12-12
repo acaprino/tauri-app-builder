@@ -1,4 +1,4 @@
-Tauri App Builder v0.0.1 — Aggregated NOTICE
+Tauri App Builder v0.1.0 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into Tauri App Builder:
 
@@ -7,6 +7,6 @@ The following upstream works are adapted and merged into Tauri App Builder:
   Modified and merged into Tauri App Builder.
 
 Runtime Dependencies (Not Bundled):
-  - @hypothesi/tauri-mcp-server (0.13.2): MIT
-  - node (>=20.19 or >=22.12): MIT
-  - rustc (>=1.90): MIT OR Apache-2.0
+  - @hypothesi/tauri-mcp-server (0.13.3): MIT
+  - node (^20.19.0 || >=22.12.0): MIT
+  - rustc (>=1.94): MIT OR Apache-2.0

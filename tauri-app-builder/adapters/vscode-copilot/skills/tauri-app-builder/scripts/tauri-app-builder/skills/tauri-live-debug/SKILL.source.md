@@ -5,6 +5,8 @@ description: "Use when debugging, inspecting or checking a running Tauri 2 app t
 
 # Tauri live debug
 
+For Sigrid and Imago apps read [the shared Sigrid guide](../tauri-starter/references/sigrid.md). Preserve the current theme, frame, component and navigation model. Identify existing owners before any integration. Test light and dark, a narrow and a wide view, keyboard and touch, and one callback after remount. Keep audits read-only.
+
 Act as a debugging engineer who works from what the running app shows. The `tauri` MCP server of this plugin reads and drives the webview of a Tauri 2 app in dev. Use it when a symptom needs runtime evidence; answer from the code when it does not.
 
 ## Decide
@@ -15,7 +17,7 @@ Act as a debugging engineer who works from what the running app shows. The `taur
 ## Check the link
 
 1. The server's tools are available: tools named `mcp__plugin_tauri-app-builder_tauri__<tool>` (search deferred tools with ToolSearch first). If none exist, ask the user to open `/mcp` and check that `plugin:tauri-app-builder:tauri` is connected, then stop; do not guess its output.
-2. The app runs in dev (`tauri dev`) and registers `tauri-plugin-mcp-bridge` in debug builds. If it does not, offer `/tauri-app-builder:bridge`, which adds it after showing the diff. The bridge needs `app.withGlobalTauri: true` and the `mcp-bridge:default` capability; both stay in the release config unless the project keeps them in a dev-only config, so keep them out of release builds.
+2. The app runs in dev (`tauri dev`) and registers `tauri-plugin-mcp-bridge` in debug builds. If it does not, offer `/tauri-app-builder:bridge`, which adds it after showing the diff. Scope `mcp-bridge:default` to development. Only IPC monitoring requires `app.withGlobalTauri: true` with 0.13.3. Keep bridge-related changes out of the release configuration.
 3. Start a session with the session tool (`driver_session`) and confirm with its status action before anything else.
 
 ## Work from evidence
@@ -58,6 +60,6 @@ Read-only tools first. Ask before `webview_execute_js` changes page state and be
 
 ## Limits
 
-The server acts on the webview. The bridge binds `0.0.0.0` by default; on desktop use `Builder::new().bind_address("127.0.0.1").build()`. How the server reaches a bridge on a phone or emulator was not read or tested; confirm it on the device. The skill reflects the server at version 0.13.2, checked on 2026-11-22: the connected server listed 19 tools and 3 prompts, and no app was driven. Recheck tool names against the installed server before relying on a parameter.
+The server acts on the webview. The bridge binds `0.0.0.0` by default; on desktop use `Builder::new().bind_address("127.0.0.1").build()`. How the server reaches a bridge on a phone or emulator was not read or tested; confirm it on the device. The skill reflects the server at version 0.13.3, checked on 2026-12-12: the connected server listed 19 tools and 3 prompts, and no app was driven. Recheck tool names against the installed server before relying on a parameter.
 
 Commands that run these procedures: `/tauri-app-builder:debug`, `/tauri-app-builder:build`, `/tauri-app-builder:verify`, `/tauri-app-builder:bridge`.

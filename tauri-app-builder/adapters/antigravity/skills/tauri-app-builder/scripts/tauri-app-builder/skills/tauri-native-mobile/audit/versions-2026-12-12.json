@@ -1,0 +1,376 @@
+{
+  "checked": "2026-12-12",
+  "note": "Discovery only. npm latest, highest non-yanked numeric Cargo release and highest numeric Google Maven release. Check platform support, MSRV and native build compatibility before changing a lockfile.",
+  "results": [
+    {
+      "component": "npm:@tauri-apps/cli",
+      "source": "https://registry.npmjs.org/@tauri-apps/cli/latest",
+      "version": "2.13.0",
+      "engines": {
+        "node": ">= 10"
+      },
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/api",
+      "source": "https://registry.npmjs.org/@tauri-apps/api/latest",
+      "version": "2.13.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-notification",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-notification/latest",
+      "version": "2.8.1",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-deep-link",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-deep-link/latest",
+      "version": "2.6.3",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-os",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-os/latest",
+      "version": "2.4.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-store",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-store/latest",
+      "version": "2.5.1",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-opener",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-opener/latest",
+      "version": "2.7.3",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-fs",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-fs/latest",
+      "version": "2.8.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-http",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-http/latest",
+      "version": "2.10.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-shell",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-shell/latest",
+      "version": "2.6.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-updater",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-updater/latest",
+      "version": "2.14.1",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-sql",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-sql/latest",
+      "version": "2.7.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-log",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-log/latest",
+      "version": "2.10.2",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-biometric",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-biometric/latest",
+      "version": "2.5.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-geolocation",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-geolocation/latest",
+      "version": "2.5.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-barcode-scanner",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-barcode-scanner/latest",
+      "version": "2.5.3",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-nfc",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-nfc/latest",
+      "version": "2.4.2",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:firebase",
+      "source": "https://registry.npmjs.org/firebase/latest",
+      "version": "13.5.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:vite",
+      "source": "https://registry.npmjs.org/vite/latest",
+      "version": "8.4.2",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "deprecated": null
+    },
+    {
+      "component": "npm:typescript",
+      "source": "https://registry.npmjs.org/typescript/latest",
+      "version": "7.0.2",
+      "engines": {
+        "node": ">=16.20.0"
+      },
+      "deprecated": null
+    },
+    {
+      "component": "npm:react",
+      "source": "https://registry.npmjs.org/react/latest",
+      "version": "19.3.1",
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "deprecated": null
+    },
+    {
+      "component": "cargo:tauri",
+      "source": "https://index.crates.io/ta/ur/tauri",
+      "version": "2.13.0",
+      "rust_version": "1.92"
+    },
+    {
+      "component": "cargo:tauri-build",
+      "source": "https://index.crates.io/ta/ur/tauri-build",
+      "version": "2.8.0",
+      "rust_version": "1.92"
+    },
+    {
+      "component": "cargo:tauri-cli",
+      "source": "https://index.crates.io/ta/ur/tauri-cli",
+      "version": "2.13.0",
+      "rust_version": "1.92"
+    },
+    {
+      "component": "cargo:wry",
+      "source": "https://index.crates.io/3/w/wry",
+      "version": "0.58.2",
+      "rust_version": "1.92"
+    },
+    {
+      "component": "cargo:tauri-plugin-native-camera",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-native-camera",
+      "version": "0.1.0",
+      "rust_version": "1.77.2"
+    },
+    {
+      "component": "cargo:tauri-plugin-notification",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-notification",
+      "version": "2.8.1",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-deep-link",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-deep-link",
+      "version": "2.6.3",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "maven:com/android/tools/build/gradle",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/maven-metadata.xml",
+      "version": "9.5.3"
+    },
+    {
+      "component": "maven:androidx/camera/camera-core",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/camera/camera-core/maven-metadata.xml",
+      "version": "1.7.0"
+    },
+    {
+      "component": "maven:androidx/credentials/credentials",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/credentials/credentials/maven-metadata.xml",
+      "version": "1.6.0"
+    },
+    {
+      "component": "maven:com/google/android/libraries/identity/googleid/googleid",
+      "source": "https://dl.google.com/dl/android/maven2/com/google/android/libraries/identity/googleid/googleid/maven-metadata.xml",
+      "version": "1.2.1"
+    },
+    {
+      "component": "maven:com/google/firebase/firebase-bom",
+      "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-bom/maven-metadata.xml",
+      "version": "35.3.0"
+    },
+    {
+      "component": "maven:com/android/billingclient/billing",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/billingclient/billing/maven-metadata.xml",
+      "version": "9.2.1"
+    },
+    {
+      "component": "maven:androidx/work/work-runtime",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime/maven-metadata.xml",
+      "version": "2.12.0"
+    },
+    {
+      "component": "cargo:tauri-runtime-wry",
+      "source": "https://index.crates.io/ta/ur/tauri-runtime-wry",
+      "version": "2.13.0",
+      "rust_version": "1.92"
+    },
+    {
+      "component": "cargo:tauri-plugin-log",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-log",
+      "version": "2.10.2",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-opener",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-opener",
+      "version": "2.7.3",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-single-instance",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-single-instance",
+      "version": "2.5.5",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-window-state",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-window-state",
+      "version": "2.5.1",
+      "rust_version": "1.94"
+    },
+    {
+      "component": "cargo:tauri-plugin-mcp-bridge",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-mcp-bridge",
+      "version": "0.13.3",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:webview2-com",
+      "source": "https://index.crates.io/we/bv/webview2-com",
+      "version": "0.39.1",
+      "rust_version": "1.82"
+    },
+    {
+      "component": "cargo:tauri-plugin-dialog",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-dialog",
+      "version": "2.9.0",
+      "rust_version": "1.94"
+    },
+    {
+      "component": "cargo:tauri-plugin-fs",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-fs",
+      "version": "2.8.0",
+      "rust_version": "1.94"
+    },
+    {
+      "component": "cargo:tauri-plugin-http",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-http",
+      "version": "2.10.0",
+      "rust_version": "1.94"
+    },
+    {
+      "component": "cargo:tauri-plugin-store",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-store",
+      "version": "2.5.1",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-geolocation",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-geolocation",
+      "version": "2.5.0",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-biometric",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-biometric",
+      "version": "2.5.0",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-barcode-scanner",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-barcode-scanner",
+      "version": "2.5.3",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-nfc",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-nfc",
+      "version": "2.4.2",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-os",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-os",
+      "version": "2.4.0",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-shell",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-shell",
+      "version": "2.6.0",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-updater",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-updater",
+      "version": "2.14.1",
+      "rust_version": "1.90"
+    },
+    {
+      "component": "cargo:tauri-plugin-sql",
+      "source": "https://index.crates.io/ta/ur/tauri-plugin-sql",
+      "version": "2.7.0",
+      "rust_version": "1.94"
+    },
+    {
+      "component": "npm:@hypothesi/tauri-mcp-server",
+      "source": "https://registry.npmjs.org/@hypothesi/tauri-mcp-server/latest",
+      "version": "0.13.3",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "npm:@tauri-apps/plugin-dialog",
+      "source": "https://registry.npmjs.org/@tauri-apps/plugin-dialog/latest",
+      "version": "2.9.0",
+      "engines": null,
+      "deprecated": null
+    },
+    {
+      "component": "maven:androidx/core/core",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/core/core/maven-metadata.xml",
+      "version": "1.19.1"
+    },
+    {
+      "component": "maven:androidx/activity/activity-ktx",
+      "source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/maven-metadata.xml",
+      "version": "1.13.0"
+    }
+  ]
+}

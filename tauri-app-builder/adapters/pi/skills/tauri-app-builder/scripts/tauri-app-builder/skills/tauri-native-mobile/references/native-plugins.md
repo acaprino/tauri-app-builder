@@ -1,6 +1,6 @@
 # Native plugin map (Android and iOS)
 
-Which plugin gives a native capability on mobile, and where no official plugin exists. Support levels and notes are copied from each plugin's `[package.metadata.platforms.support]` in the official plugins-workspace `v2` branch, observed 2026-11-16. They are the maintainers' declaration, not a device test: recheck the installed version, and verify each command you use.
+Which plugin gives a native capability on mobile, and where no official plugin exists. Support levels and notes are copied from each plugin's `[package.metadata.platforms.support]` in the official plugins-workspace `v2` branch, observed 2026-11-16. Levels were cross-checked against 30 published v2 crate manifests on 2026-12-12. The `torch` branch entry had no matching stable 2.x release. See [the shared table](../../tauri-starter/references/native-plugins-data.md). They are the maintainers' declaration, not a device test: recheck the installed version, and verify each command you use.
 
 ## Selection order
 
@@ -23,7 +23,7 @@ For every plugin, check the five pieces in [plugin integration](plugins-core.md)
 | NFC tag read/write | `nfc` | full | full | Tags, not card emulation | [NFC and Bluetooth](nfc-bluetooth.md) |
 | Local notifications | `notification` | full | full | Remote push is not included | [notifications and alarms](notifications-alarms.md), [push](push-background.md) |
 | Haptic feedback | `haptics` | full | full | Android vibration is not standardized across devices | — |
-| Flashlight | `torch` | full | full | — | — |
+| Flashlight | `torch` | full | full | branch only | Verify publisher and release before use. No stable 2.x found. |
 | App links / custom schemes (login callbacks) | `deep-link` | partial | partial | Links must be registered in config; no runtime registration | [mobile auth and links](authentication-mobile.md) |
 | Open an external URL | `opener` | partial | partial | Only URLs via `open`; no file open or reveal | [plugin integration](plugins-core.md) |
 | File/message dialogs | `dialog` | partial | partial | No folder picker | [file export](file-export.md) |

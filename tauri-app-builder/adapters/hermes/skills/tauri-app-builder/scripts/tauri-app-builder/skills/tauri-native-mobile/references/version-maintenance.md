@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Read actual lockfiles. Record declared ranges, resolved versions, native modules, vendor commit and patches separately. A version number does not identify a patched fork. The [dated registry inventory](../audit/versions-2026-11-16.json) is discovery evidence, not a tested compatible toolchain.
+Read actual lockfiles. Record declared ranges, resolved versions, native modules, vendor commit and patches separately. A version number does not identify a patched fork. The [2026-12-12 registry inventory](../audit/versions-2026-12-12.json) supplements [older vendor and toolchain notes](../audit/versions-2026-11-16.json) and is discovery evidence, not a tested compatible toolchain.
 
 Inventory Tauri CLI/API/core/build, plugin JS/Rust/native bindings, Wry, Rust, Node/package manager, frontend tooling, Gradle/AGP/Kotlin/JDK, compile/target/min SDK and NDK. For iOS include macOS/Xcode/SDK/deployment target, Swift, CocoaPods/SPM and provider SDKs. Inspect resolved native dependencies and packaged libraries, not just declarations.
 

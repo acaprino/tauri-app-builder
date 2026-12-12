@@ -1,0 +1,6 @@
+/* design-check-ignore own-class: import entry only. Shell layout and safe areas belong to Sigrid. */
+@import "tailwindcss";
+@import "@acaprino/sigrid/fonts.css";
+@import "@acaprino/sigrid/theme.css";
+@source "../node_modules/@acaprino/sigrid/src";
+@source not "../node_modules/@acaprino/sigrid/src/internal/motion-impl.tsx";

@@ -1,4 +1,23 @@
-# Verification record
+# Starter verification on 2026-12-12
+
+The current starter was instantiated with Node 24.22.3 and Rust 1.100.1. The declared Rust floor is 1.94 from window-state, above Tauri 2.13's 1.92. Recheck transitive requirements against the resolved target. No minimum-toolchain run was made.
+
+- npm resolved API and CLI 2.13.0, TypeScript 7.0.2 and Vite 8.4.2. Typecheck and production frontend build passed. Cargo resolved tauri and tauri-runtime-wry 2.13.0, tauri-build 2.8.0, Wry 0.58.2, webview2-com 0.39.1, opener 2.7.3, log plugin 2.10.2, single-instance 2.5.5 and window-state 2.5.1.
+- Linux x64, Debian 13, WebKitGTK 2.54.0 in a local test prefix, Xvfb. Rust origin tests and `tauri build --debug --no-bundle` passed. The executable loaded embedded assets. Observed the runtime version, the refused window-state command, event history, narrow navigation and Escape.
+- Chromium with simulated native IPC and inset values. Exercised 320×568 through 844×390 and 768×1024, touch and keyboard, theme switch, Back, event filtering, bounded history and disposal during listener registration. These checks cover frontend behavior.
+- Windows x64 MSVC target. Cargo checked tests including the recovery module. WebView2 runtime behavior, installer, window placement and restart need Windows.
+- Android. CLI 2.13 generated MainActivity and the inset step applied. Built the Rust arm64 library with NDK r29. Compiled the inset body in isolation with Kotlin and AndroidX Core 1.17.0. The CLI template uses SDK 37, AGP 9.5.2, Gradle 9.9.2 and Kotlin 2.2.10. Gradle required Android SDK license acceptance for its requested packages. No APK, device, OEM, keyboard or predictive Back result.
+- Apple. No Xcode, macOS or iOS build or runtime observation. No MCP-controlled device session.
+
+## Sigrid 0.0.33
+
+- Generated the Sigrid profile and resolved the published release tarball. Sigrid check, audit and look passed. Look covered two pages at two widths and two schemes. npm audit reported no known vulnerabilities in either generated app. Vite reports a large initial Sigrid chunk. Icon packs load on demand.
+- Chromium against Vite, Android and Linux IPC simulated. All 5 built-in themes × 8 frame presets × 2 viewports passed the light and dark navigation, overflow and draft preservation checks. Exercised list selection, a command overlay, Back, confirmed exit, Android bar payloads, haptic calls, desktop zoom, narrow resizing, browser and simulated iOS paths and CSS safe areas. This exercises representative components. Also verified a separate custom theme derived from Margin, Tabler glyphs, a rail override and seven destinations. A narrow touch view switched to a drawer and preserved the draft through Settings and Back. Additional custom component compositions require their own tests.
+- Linux WebKitGTK executable loaded the embedded Sigrid app and switched to Settings by keyboard, then to bottom navigation at a narrow width. Three Rust tests passed. Windows x64 test code and Android ARM64 library code passed Cargo checks. Generated a stock Android activity and compiled its new Kotlin members in isolation. No Gradle APK, real Android bridge, physical haptics, iOS or Windows runtime verification. Both profiles passed rustfmt and Clippy on Linux with cross-target lint checks for Windows x64 and Android ARM64. The Windows build script warned that GNU is unsupported for the MSVC target. No Windows linking or execution was attempted.
+
+---
+
+# Historical verification of the previous starter (2026-11-22)
 
 What was run, on what, and what was not. Date: 2026-11-22. A result here is an observation on one machine, not a guarantee for other versions: compare the lockfile of your own project.
 

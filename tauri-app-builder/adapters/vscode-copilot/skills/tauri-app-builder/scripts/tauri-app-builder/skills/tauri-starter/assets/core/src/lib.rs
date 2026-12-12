@@ -1,7 +1,7 @@
 use tauri::{Manager, Url};
 
 #[cfg(windows)]
-mod recovery;
+mod recovery;{{NATIVE_MODULE}}
 
 #[tauri::command]
 fn platform_name() -> &'static str {
@@ -9,33 +9,35 @@ fn platform_name() -> &'static str {
     std::env::consts::OS
 }
 
-fn same_origin(a: &Url, b: &Url) -> bool {
-    a.scheme() == b.scheme() && a.host_str() == b.host_str() && a.port_or_known_default() == b.port_or_known_default()
-}
-
-// The packaged app origin: tauri://localhost, or http(s)://tauri.localhost on Windows and Android.
-fn is_app_url(url: &Url) -> bool {
-    match url.scheme() {
-        "tauri" => url.host_str() == Some("localhost"),
-        "http" | "https" => url.host_str() == Some("tauri.localhost") && url.port().is_none(),
-        _ => false,
+// Navigation never launches another program. Explicit user actions go through
+// the scoped opener command, including on mobile.
+fn allows_navigation(url: &Url, dev: Option<&Url>) -> bool {
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
     }
+    if let Some(origin) = dev {
+        return origin.scheme() == url.scheme()
+            && origin.host_str() == url.host_str()
+            && origin.port_or_known_default() == url.port_or_known_default();
+    }
+    // Defaults in tauri.conf.json (useHttpsScheme is off).
+    let (scheme, host) = if cfg!(any(windows, target_os = "android")) {
+        ("http", "tauri.localhost")
+    } else {
+        ("tauri", "localhost")
+    };
+    url.scheme() == scheme && url.host_str() == Some(host) && url.port().is_none()
 }
 
-// Only the app's own origin may load in the webview; web links open in the system browser instead.
 fn navigation_guard<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("navigation-guard")
         .on_navigation(|webview, url| {
-            let dev_origin = cfg!(debug_assertions)
-                && webview.app_handle().config().build.dev_url.as_ref().is_some_and(|dev| same_origin(dev, url));
-            if is_app_url(url) || dev_origin {
-                return true;
-            }
-            if matches!(url.scheme(), "http" | "https") {
-                log::info!("opening {url} in the system browser");
-                let _ = tauri_plugin_opener::open_url(url.as_str(), None::<&str>);
-            }
-            false
+            let dev = if tauri::is_dev() {
+                webview.app_handle().config().build.dev_url.as_ref()
+            } else {
+                None
+            };
+            allows_navigation(url, dev)
         })
         .build()
 }
@@ -49,12 +51,14 @@ pub fn run() {
     let builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
+                let _ = window.show();
                 let _ = window.unminimize();
                 let _ = window.set_focus();
             }
         }))
         .plugin(tauri_plugin_window_state::Builder::default().build());
 
+{{NATIVE_SETUP}}
     builder
         .setup(|app| {
             #[cfg(windows)]
@@ -65,10 +69,45 @@ pub fn run() {
             let _ = app;
             Ok(())
         })
-        .plugin(tauri_plugin_log::Builder::default().level(log::LevelFilter::Info).build())
+        .plugin(
+            tauri_plugin_log::Builder::default()
+                .level(log::LevelFilter::Info)
+                .build(),
+        )
         .plugin(tauri_plugin_opener::init())
         .plugin(navigation_guard())
-        .invoke_handler(tauri::generate_handler![platform_name])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn packaged_navigation_is_local_only() {
+        let home = if cfg!(any(windows, target_os = "android")) {
+            "http://tauri.localhost"
+        } else {
+            "tauri://localhost"
+        };
+        let allowed = |url: &str| allows_navigation(&Url::parse(url).unwrap(), None);
+        assert!(allowed(&format!("{home}/settings?tab=about#version")));
+        assert!(!allowed(&format!("{home}:1420/")));
+        assert!(!allowed(&format!("{home}.example/")));
+        assert!(!allowed("https://tauri.app/"));
+        assert!(!allowed("http://localhost:1420"));
+        assert!(!allowed("file:///tmp/index.html"));
+    }
+
+    #[test]
+    fn dev_navigation_keeps_scheme_host_and_port() {
+        let dev = Url::parse("http://localhost:1420").unwrap();
+        let allowed = |url: &str| allows_navigation(&Url::parse(url).unwrap(), Some(&dev));
+        assert!(allowed("http://localhost:1420/nested"));
+        assert!(!allowed("https://localhost:1420/"));
+        assert!(!allowed("http://localhost:1421/"));
+        assert!(!allowed("http://user@localhost:1420/"));
+        assert!(!allowed("http://localhost.example:1420/"));
+    }
 }
