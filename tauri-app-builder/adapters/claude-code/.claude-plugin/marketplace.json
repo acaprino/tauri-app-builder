@@ -11,7 +11,7 @@
       "name": "tauri-app-builder",
       "source": "./",
       "description": "Tauri App Builder \u2014 unified multi-host coordinator plugin",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

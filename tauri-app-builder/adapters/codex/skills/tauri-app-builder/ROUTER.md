@@ -17,7 +17,7 @@ Sigrid is an optional UI profile. Select the starter for new apps or an existing
 
 ## Harmonization record
 
-- Source absorbed: tauri-app-builder (static packaged snapshot `75d44c6bf171daedd01c17ad09c3680a8f9c64b6` derived from `source-v0.0.1`, MIT)
+- Source absorbed: tauri-app-builder (static packaged snapshot `d2849562612716b5e8070d7ef7e5ede0915cea82` derived from `source-v0.0.1`, MIT)
 - Four skills map cleanly to four non-overlapping on-demand capabilities with distinct outputs (`tauri_core_scaffold`, `desktop_native_contract`, `mobile_native_contract`, `live_debug_report`) and zero always-on session policy or hooks.
 - Upstream slash commands (`/tauri-app-builder:bridge`, `:debug`, `:build`, `:verify`) become explicit intents on `tauri-live-debug` (`tauri.mcp-bridge-setup`, `tauri.live-debug`, `tauri.live-build`, `tauri.live-verify`), while their packaged procedures stay intact under `commands/`.
 - Complementary handoffs use `reads` rather than mandatory `after` prerequisites so each capability runs standalone on existing projects and chains smoothly when starting a new app, adding desktop/mobile behavior, or verifying live.

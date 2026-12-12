@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tauri-app-builder-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tauri App Builder: MCP servers of the unified plugin"
 }
