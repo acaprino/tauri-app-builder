@@ -53,7 +53,7 @@ Read `tauri_core_scaffold`, `desktop_native_contract` or `mobile_native_contract
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `b4b64cf2737f5dcebea37df1f98930945a4431b2` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `62fc8a830abba139d8c6dc0b1e455ab8588259a4` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-live-debug/SKILL.md`, `skills/tauri-live-debug/references/native-plugins-data.md`, `commands/{bridge,build,debug,verify}.md` (and sibling references under `skills/tauri-native-desktop/references/` and `skills/tauri-native-mobile/references/`).
 - Skill-to-intent mapping: `tauri-live-debug` + the four upstream commands map to `tauri.mcp-bridge-setup` (`bridge.md`), `tauri.live-debug` (`debug.md`), `tauri.live-build` (`build.md`) and `tauri.live-verify` (`verify.md`).
 - Relations: complementary with `tauri-native-desktop` (runs WebView-observable acceptance checks from `acceptance.md` and debugs desktop WebView symptoms using `recovery.md`, `web-layer.md`, `boundaries.md`); complementary with `tauri-native-mobile` (debugs mobile WebView/logcat symptoms using `debugging-mobile.md`); complementary with `tauri-starter` (runs after starter launches `tauri dev` once bridge is added).

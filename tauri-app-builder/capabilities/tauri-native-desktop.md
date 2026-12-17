@@ -58,7 +58,7 @@ Read `tauri_core_scaffold` or `live_debug_report` from `recorded_outputs` when p
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `b4b64cf2737f5dcebea37df1f98930945a4431b2` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `62fc8a830abba139d8c6dc0b1e455ab8588259a4` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-native-desktop/SKILL.md`, `skills/tauri-native-desktop/references/{adaptive-interaction,acceptance,background-presence,baseline,boundaries,context-menus,credentials,dialogs,frame,guide,keyboard-accessibility,native-features,native-plugins-data,native-plugins,notifications,os-integration,packaging-updates,recovery,sources,web-layer}.md`, `shared/native-plugins.md`.
 - Skill-to-intent mapping: `tauri-native-desktop` maps to `tauri.desktop-audit`, `tauri.desktop-native` and `tauri.desktop-plugins`.
 - Relations: complementary with `tauri-starter` (reads `tauri_core_scaffold` after starter creates `src-tauri/`); complementary with `tauri-native-mobile` for cross-platform apps (desktop owns Windows/macOS/Linux, mobile owns Android/iOS); complementary with `tauri-live-debug` (live WebView acceptance checks via `tauri.live-verify` and symptom debugging via `tauri.live-debug`, while OS frame/dialogs/tray/installers remain manual checks).

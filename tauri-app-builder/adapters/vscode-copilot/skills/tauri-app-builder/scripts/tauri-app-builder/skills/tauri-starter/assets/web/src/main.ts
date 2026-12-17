@@ -202,8 +202,15 @@ if (native) {
       await invoke('plugin:window-state|save_window_state', { flags: 63 });
       status('Unexpected access. Review the window-state capability.');
     } catch (error) {
-      // Only a specific denial proves the ACL. Other failures remain inconclusive.
-      status(String(error).includes('window-state.save_window_state not allowed')
+      // Release builds omit the detailed ACL explanation. A missing plugin can also
+      // produce "not allowed" in debug builds, so match only known denials for this command.
+      const message = error instanceof Error ? error.message : String(error);
+      const denied = message === 'Command plugin:window-state|save_window_state not allowed by ACL'
+        || message.startsWith('window-state.save_window_state explicitly denied on origin ')
+        || message.startsWith('window-state.save_window_state not allowed on window ')
+        || message.startsWith('window-state.save_window_state not allowed on origin ')
+        || message.startsWith('window-state.save_window_state not allowed. Permissions associated with this command:');
+      status(denied
         ? 'Access blocked as expected. Only the native plugin can save window state.'
         : 'Window state check inconclusive. Check the plugin and IPC logs.');
     } finally {

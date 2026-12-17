@@ -43,7 +43,10 @@ async function pageFor(platform, width, height, touch) {
             if (os === 'ios') await new Promise(resolve => window.resumeSetup.push(resolve));
             return args.handler;
           case 'plugin:event|unlisten': return;
-          case 'plugin:window-state|save_window_state': throw new Error('window-state.save_window_state not allowed');
+          case 'plugin:window-state|save_window_state':
+            if (window.denial === null) return;
+            if (window.denial !== undefined) throw window.denial;
+            throw new Error('window-state.save_window_state not allowed. Permissions associated with this command: window-state:allow-save-window-state');
           case 'plugin:opener|open_url':
             if (args.url !== 'https://tauri.app/') throw new Error('Unexpected URL');
             return;
@@ -63,6 +66,18 @@ try {
   assert.equal(await desktop.locator('#tauri').textContent(), '2.13.0');
   await desktop.locator('#denied').click();
   assert.match(await desktop.locator('#out').textContent(), /Access blocked as expected/);
+  for (const [denial, expected] of [
+    ['Command plugin:window-state|save_window_state not allowed by ACL', /Access blocked as expected/],
+    ['window-state.save_window_state explicitly denied on origin Local', /Access blocked as expected/],
+    ['window-state.save_window_state not allowed. Plugin not found', /check inconclusive/],
+    ['Command plugin:window-state|restore_state not allowed by ACL', /check inconclusive/],
+    ['IPC unavailable', /check inconclusive/],
+    [null, /Unexpected access/],
+  ]) {
+    await desktop.evaluate(message => { window.denial = message; }, denial);
+    await desktop.locator('#denied').click();
+    assert.match(await desktop.locator('#out').textContent(), expected);
+  }
   await desktop.locator('#open').click();
   assert.match(await desktop.locator('#out').textContent(), /system browser/);
   assert.equal(await desktop.evaluate(() => calls.filter(c => c.includes('open_url')).length), 1);

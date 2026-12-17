@@ -57,7 +57,7 @@ Return `tauri_core_scaffold` as a JSON string summarizing mode (`new`, `adapt`, 
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `b4b64cf2737f5dcebea37df1f98930945a4431b2` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `62fc8a830abba139d8c6dc0b1e455ab8588259a4` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-starter/SKILL.md`, `skills/tauri-starter/references/{new-app,adapt-web-app,android,wiring,sigrid,verification,native-plugins-data}.md`, `skills/tauri-starter/scripts/{instantiate.mjs,check-android.mjs}`, `skills/tauri-starter/assets/{core,web,sigrid,sigrid-core,sigrid-native}/**` (including MIT placeholder icons in `assets/core/icons/*` declared in `media_paths`).
 - Skill-to-intent mapping: `tauri-starter` splits into `tauri.new-app`, `tauri.adapt-web-app` and `tauri.android-starter`.
 - Adaptation: `instantiate.mjs` resolves `../assets` relative to its own packaged path, so running it from `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/scripts/instantiate.mjs` works unchanged.
