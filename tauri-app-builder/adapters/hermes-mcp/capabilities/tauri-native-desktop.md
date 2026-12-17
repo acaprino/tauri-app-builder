@@ -19,6 +19,10 @@ conflicts: []
 
 ## Behavior
 
+**Device permission prompts.** When an installed app uses a microphone, camera, location or another gated feature, trace who owns each prompt. Prefer the system permission sheet. If the embedded engine would show a browser-origin question, use an owned native consent dialog or the app's accessible design-system dialog for the host decision. Ask on first use in the person's language, naming the feature and duration. Preserve mandatory OS prompts. A website or PWA keeps browser consent.
+
+On Windows, check the locked Tauri and WebView2 APIs. A synchronous callback can apply an existing decision. For an interactive decision use WebView2 `PermissionRequested` with `GetDeferral`. Return from the event before running modal UI. Complete the deferral once on the WebView thread on every path and use `SavesInProfile` deliberately. Restrict grants to the expected app origin, window and specific resource. Reject unknown origins, unrelated frames and silent new grants. Cancellation and errors deny access. Check first use, refusal, retry, revocation, restart, duplicate requests and secondary windows. Identify which checks still need the installed app.
+
 For Sigrid and Imago apps read `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/references/sigrid.md`. Preserve the current theme, frame, component and navigation model. Identify existing owners before any integration. Test light and dark, a narrow and a wide view, keyboard and touch, and one callback after remount. Keep audits read-only.
 
 For native feel, layout, input or event handling, read `references/adaptive-interaction.md` in this skill. For upgrades inspect the actual lockfiles, platform minimums and WebView version against `<package_root>/scripts/tauri-app-builder/skills/tauri-native-mobile/audit/versions-2026-12-12.json` and `references/version-maintenance.md` in that mobile skill. The inventory is a starting point. Check stable registries and release notes again. Verify CLI/API/core alignment, runtime, plugin pairs, Cargo MSRV, Node engines, Android and Apple tools before updating in small groups. Preserve rollback and re-run impacted builds and installed flows. Audit-only requests must not mutate lockfiles.
@@ -54,7 +58,7 @@ Read `tauri_core_scaffold` or `live_debug_report` from `recorded_outputs` when p
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `d2849562612716b5e8070d7ef7e5ede0915cea82` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `3f5a715942205057650115a923165ff5209c755d` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-native-desktop/SKILL.md`, `skills/tauri-native-desktop/references/{adaptive-interaction,acceptance,background-presence,baseline,boundaries,context-menus,credentials,dialogs,frame,guide,keyboard-accessibility,native-features,native-plugins-data,native-plugins,notifications,os-integration,packaging-updates,recovery,sources,web-layer}.md`, `shared/native-plugins.md`.
 - Skill-to-intent mapping: `tauri-native-desktop` maps to `tauri.desktop-audit`, `tauri.desktop-native` and `tauri.desktop-plugins`.
 - Relations: complementary with `tauri-starter` (reads `tauri_core_scaffold` after starter creates `src-tauri/`); complementary with `tauri-native-mobile` for cross-platform apps (desktop owns Windows/macOS/Linux, mobile owns Android/iOS); complementary with `tauri-live-debug` (live WebView acceptance checks via `tauri.live-verify` and symptom debugging via `tauri.live-debug`, while OS frame/dialogs/tray/installers remain manual checks).

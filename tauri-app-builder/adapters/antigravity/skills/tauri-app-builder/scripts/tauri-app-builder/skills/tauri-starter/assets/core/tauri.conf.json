@@ -15,7 +15,10 @@
         "label": "main",
         "title": "{{PRODUCT_NAME}}",
         "width": 900,
-        "height": 640
+        "height": 640,
+        "allowLinkPreview": false,
+        "disableInputAccessoryView": true,
+        "scrollBarStyle": "fluentOverlay"
       }
     ],
     "security": {

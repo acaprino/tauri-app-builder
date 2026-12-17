@@ -9,6 +9,10 @@ rust-version = "1.94"
 name = "{{LIB_NAME}}"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# Enabled after `tauri ios init && node src-tauri/ios/install-ios.mjs` links SigridIosBridge.swift.
+ios-bridge = []
+
 [build-dependencies]
 tauri-build = { version = "2.8.0" }
 
@@ -23,7 +27,9 @@ tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = "2.5.5"
 tauri-plugin-window-state = "2.5.1"
 
-# Windows only: WebView2 recovery (src/recovery.rs). Keep the version in step with the one tauri resolves.
+# Windows only: WebView2 recovery (src/recovery.rs), desktop guard/context-menu trim and system accent (src/desktop.rs).
 [target.'cfg(windows)'.dependencies]
 webview2-com = "0.39.1"
+windows-core = "0.62.2"
+windows-sys = { version = "0.61.2", features = ["Win32_System_Registry"] }
 {{NATIVE_DEPS}}

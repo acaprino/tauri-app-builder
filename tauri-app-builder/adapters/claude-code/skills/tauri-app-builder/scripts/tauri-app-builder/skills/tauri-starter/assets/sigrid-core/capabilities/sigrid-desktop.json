@@ -2,5 +2,9 @@
   "identifier": "sigrid-desktop",
   "windows": ["main"],
   "platforms": ["windows", "macOS", "linux"],
-  "permissions": ["core:window:allow-set-theme", "core:webview:allow-set-webview-zoom"]
+  "permissions": [
+    "core:window:allow-show",
+    "core:window:allow-set-theme",
+    "core:webview:allow-set-webview-zoom"
+  ]
 }

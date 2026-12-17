@@ -83,6 +83,15 @@ Listed in awesome-tauri with a Tauri v2 tag on 2026-11-16. None was installed, b
 | Check and request macOS permissions | [tauri-plugin-macos-permissions](https://github.com/ayangweb/tauri-plugin-macos-permissions) | desktop |
 | macOS drag-out of files | [tauri-plugin-dragout](https://github.com/alexqqqqqq777/tauri-plugin-dragout) | desktop |
 | Clipboard with files, RTF and change monitoring | [tauri-plugin-clipboard](https://github.com/CrossCopy/tauri-plugin-clipboard) | desktop |
+| Native file drag-out (Windows, macOS, Linux) | [tauri-plugin-drag](https://crates.io/crates/tauri-plugin-drag) | desktop |
+| Custom frameless title bar / macOS traffic lights (when not using Imago) | [tauri-plugin-decorum](https://github.com/clearlysid/tauri-plugin-decorum) | desktop |
+| OS keychain / credential manager (desktop) | [tauri-plugin-keyring](https://crates.io/crates/tauri-plugin-keyring) (or Rust `keyring` crate behind an app command) | desktop |
+| Android Keystore / iOS Keychain (mobile) | [tauri-plugin-keystore](https://crates.io/crates/tauri-plugin-keystore) | mobile |
+| Edge-to-edge CSS safe-area & keyboard vars (alternative to `install-insets.mjs --design=b`) | [tauri-plugin-edge-to-edge](https://crates.io/crates/tauri-plugin-edge-to-edge) | mobile |
+| Remote push notifications (FCM / APNs) | [tauri-plugin-push-notifications](https://crates.io/crates/tauri-plugin-push-notifications) | mobile |
+| Native iOS/macOS Liquid Glass overlays (opt-in; conflicts with Sigrid's "one base, one look" rule) | [tauri-plugin-system-components](https://docs.rs/tauri-plugin-system-components) | mobile, desktop |
+| Type-safe Rust → TypeScript IPC bindings | [tauri-specta](https://crates.io/crates/tauri-specta) | desktop, mobile |
+| Linux XDG Desktop Portals (accent, dark mode, file chooser, shortcuts on Wayland/Flatpak) | [ashpd](https://crates.io/crates/ashpd) (Rust crate behind an app command) | desktop |
 | Serial port | [tauri-plugin-serialplugin](https://github.com/s00d/tauri-plugin-serialplugin) | desktop |
 | Window and monitor screenshots | [tauri-plugin-screenshots](https://github.com/ayangweb/tauri-plugin-screenshots) | desktop |
 | Crash and error reporting | [sentry-tauri](https://github.com/timfish/sentry-tauri) | desktop |

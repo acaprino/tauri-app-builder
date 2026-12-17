@@ -1,4 +1,5 @@
-// The bridge accepts a scheme and an optional opaque CSS #rrggbb, never arbitrary JNI calls.
+// The bridge accepts a scheme and an optional opaque CSS #rrggbb, never arbitrary native calls.
+// Compiles on both Android (JNI into MainActivity) and iOS (Swift @_cdecl bridge when `ios-bridge` feature is active).
 fn bar_style(theme: &str, background: Option<&str>) -> Result<(bool, i32), String> {
     let light = match theme {
         "light" => true,
@@ -53,6 +54,81 @@ pub async fn set_system_bars(
     })
     .await
     .map_err(|error| error.to_string())?
+}
+
+#[cfg(target_os = "android")]
+#[tauri::command]
+pub async fn app_ready(window: tauri::WebviewWindow) -> Result<(), String> {
+    let (send, receive) = std::sync::mpsc::sync_channel(1);
+    window
+        .with_webview(move |webview| {
+            webview.jni_handle().exec(move |env, activity, _| {
+                let result = env
+                    .call_method(activity, "releaseSigridSplash", "()V", &[])
+                    .map(|_| ())
+                    .map_err(|error| {
+                        let _ = env.exception_clear();
+                        error.to_string()
+                    });
+                let _ = send.send(result);
+            });
+        })
+        .map_err(|error| error.to_string())?;
+    tauri::async_runtime::spawn_blocking(move || {
+        receive
+            .recv_timeout(std::time::Duration::from_secs(2))
+            .map_err(|error| error.to_string())?
+    })
+    .await
+    .map_err(|error| error.to_string())?
+}
+
+#[cfg(all(target_os = "ios", feature = "ios-bridge"))]
+extern "C" {
+    fn sigrid_ios_configure_webview(webview: *mut core::ffi::c_void);
+    fn sigrid_ios_set_system_bars(light: bool, argb: i32);
+    fn sigrid_ios_app_ready();
+}
+
+#[cfg(target_os = "ios")]
+pub fn configure_ios_webview(window: &tauri::WebviewWindow) {
+    #[cfg(feature = "ios-bridge")]
+    {
+        let _ = window.with_webview(|webview| unsafe {
+            sigrid_ios_configure_webview(webview.view());
+        });
+    }
+    #[cfg(not(feature = "ios-bridge"))]
+    {
+        let _ = window;
+    }
+}
+
+#[cfg(target_os = "ios")]
+#[tauri::command]
+pub async fn set_system_bars(
+    _window: tauri::WebviewWindow,
+    theme: String,
+    background: Option<String>,
+) -> Result<(), String> {
+    let (light, argb) = bar_style(&theme, background.as_deref())?;
+    #[cfg(feature = "ios-bridge")]
+    unsafe {
+        sigrid_ios_set_system_bars(light, argb);
+    }
+    #[cfg(not(feature = "ios-bridge"))]
+    let _ = (light, argb);
+    Ok(())
+}
+
+#[cfg(target_os = "ios")]
+#[tauri::command]
+pub async fn app_ready(_window: tauri::WebviewWindow) -> Result<(), String> {
+    #[cfg(feature = "ios-bridge")]
+    unsafe {
+        sigrid_ios_app_ready();
+    }
+    Ok(())
 }
 
 #[test]

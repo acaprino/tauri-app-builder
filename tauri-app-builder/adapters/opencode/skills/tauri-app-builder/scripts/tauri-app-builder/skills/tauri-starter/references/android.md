@@ -22,11 +22,13 @@ Use `aarch64` for a phone of that ABI. Omit the option to require both. Exit 2 i
 
 ```text
 npm run tauri -- android init --skip-targets-install
-node src-tauri/android/install-insets.mjs
+node src-tauri/android/install-insets.mjs              # Design A (default): native content padding + smooth IME
+# or for immersive edge-to-edge behind transparent bars (CoverLayout, media, maps):
+node src-tauri/android/install-insets.mjs --design=b   # Design B: CSS --safe-top|right|bottom|left + native IME
 npm run tauri -- android build --apk --debug --target x86_64
 ```
 
-The [Sigrid profile](sigrid.md) installs a kept Android bar method with the inset listener and uses its own Back policy. The default Back notes below apply to `--ui web`. New projects can run `npm run android:init` for the first two commands together. The installer accepts a stock CLI 2.13 activity and is safe to repeat. It refuses modified templates. Review the generated diff after every regeneration. For an adapted application, first inspect existing inset handling. If the host already owns any edge or the IME, merge deliberately instead of running the installer. Compare `src-tauri/android/insets.kt.inc`, the activity, the merged manifest and the page. Never add duplicate keyboard subtraction.
+The [Sigrid profile](sigrid.md) installs the kept `applySigridBars` and `releaseSigridSplash` methods with the inset listener and uses its own Back policy. Both Design A and Design B attach a `WindowInsetsAnimationCompat.Callback` for frame-by-frame IME keyboard animation, set `WebView.OVER_SCROLL_NEVER`, suppress browser long-press context menus outside editable text inputs, and hold a launch splash (`androidx.core:core-splashscreen` when added to `build.gradle.kts`, or a theme-matched cover view) until `app_ready` fires (3-second failsafe). The default Back notes below apply to `--ui web`. New projects can run `npm run android:init` for the first two commands together. The installer accepts a stock CLI 2.13 activity and is safe to repeat. It refuses modified templates. Review the generated diff after every regeneration. For an adapted application, first inspect existing inset handling. If the host already owns any edge or the IME, merge deliberately instead of running the installer. Compare `src-tauri/android/insets.kt.inc` (or `insets-design-b.kt.inc`), the activity, the merged manifest and the page. Never add duplicate keyboard subtraction.
 
 `init` writes `src-tauri/gen/android`; run it after the identifier is final and review a diff before regenerating. The generated project takes its compile and target SDK from Tauri's template (37 here) and Gradle installs a missing SDK platform itself once the SDK licence is accepted. The first build takes several minutes. Expected: `src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk`. The file name says universal but it holds only the ABI you asked for: check with `aapt2 dump badging <apk>` (the `native-code` line). Use `--target aarch64` for a phone.
 

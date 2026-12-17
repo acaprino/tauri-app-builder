@@ -116,8 +116,19 @@ class StarterTests(unittest.TestCase):
         self.assertNotIn("{", css)
         core = self.target / "src-tauri"
         self.assertIn("tauri-plugin-haptics", (core / "Cargo.toml").read_text())
+        self.assertIn("ios-bridge = []", (core / "Cargo.toml").read_text())
         self.assertIn("sigrid::set_system_bars", (core / "src/lib.rs").read_text())
-        self.assertIn("font-src 'self'", json.loads((core / "tauri.conf.json").read_text())["app"]["security"]["csp"])
+        self.assertIn("get_system_accent", (core / "src/lib.rs").read_text())
+        self.assertIn("src-tauri/src/desktop.rs", files)
+        self.assertIn("src-tauri/ios/SigridIosBridge.swift", files)
+        self.assertIn("src-tauri/ios/install-ios.mjs", files)
+        self.assertIn("src-tauri/android/insets-design-b.kt.inc", files)
+        conf = json.loads((core / "tauri.conf.json").read_text())
+        self.assertIn("font-src 'self'", conf["app"]["security"]["csp"])
+        main_win = conf["app"]["windows"][0]
+        self.assertIs(main_win["allowLinkPreview"], False)
+        self.assertIs(main_win["disableInputAccessoryView"], True)
+        self.assertEqual(main_win["scrollBarStyle"], "fluentOverlay")
         permissions = {}
         for file in (core / "capabilities").glob("*.json"):
             capability = json.loads(file.read_text())
@@ -197,15 +208,48 @@ class MainActivity : TauriActivity() {
             self.run_node(script)
             installed = main.read_bytes()
             self.assertEqual(installed.count(b"setOnApplyWindowInsetsListener"), 1)
+            self.assertEqual(installed.count(b"setWindowInsetsAnimationCallback"), 1)
+            self.assertIn(b"OVER_SCROLL_NEVER", installed)
             self.assertEqual(installed.count(b"fun applySigridBars("), int(ui == "sigrid"))
+            self.assertEqual(installed.count(b"fun releaseSigridSplash("), int(ui == "sigrid"))
             self.assertIn(b"setInsets(paid, androidx.core.graphics.Insets.NONE)", installed)
             self.assertIn(newline.encode() + b"    val content", installed)
             self.run_node(script)
             self.assertEqual(main.read_bytes(), installed)
+        # Design B (edge-to-edge under transparent bars) is also idempotent and injects CSS safe vars.
+        main.write_bytes(original.encode())
+        self.run_node(script, "--design=b")
+        design_b = main.read_bytes()
+        self.assertIn(b"--safe-top", design_b)
+        self.assertIn(b"setWindowInsetsAnimationCallback", design_b)
+        self.run_node(script, "--design=b")
+        self.assertEqual(main.read_bytes(), design_b)
         main.write_text(original.replace("    enableEdgeToEdge()", "    installMyOwnInsets()"))
         before = main.read_bytes()
         self.run_node(script, expected=1)
         self.assertEqual(main.read_bytes(), before)
+
+    def test_ios_bridge_install_is_idempotent_and_refuses_drift(self):
+        self.scaffold(ui="sigrid")
+        core = self.target / "src-tauri"
+        script = core / "ios/install-ios.mjs"
+        sources = core / "gen/apple/Sources/my_studio"
+        sources.mkdir(parents=True)
+        self.run_node(script)
+        dest = sources / "SigridIosBridge.swift"
+        self.assertTrue(dest.is_file())
+        bridge = dest.read_bytes()
+        self.assertIn(b"sigrid_ios_set_system_bars", bridge)
+        self.assertIn(b"allowsBackForwardNavigationGestures = false", bridge)
+        self.assertIn(b"scrollView.bounces = false", bridge)
+        self.assertIn('default = ["ios-bridge"]', (core / "Cargo.toml").read_text())
+        # Idempotent second run.
+        self.run_node(script)
+        self.assertEqual(dest.read_bytes(), bridge)
+        # Refuses unexpected drift.
+        dest.write_text("// custom edit\n")
+        self.run_node(script, expected=1)
+        self.assertEqual(dest.read_text(), "// custom edit\n")
 
     @unittest.skipIf(os.name == "nt", "POSIX fixtures")
     def test_android_check_validates_jdk_and_requested_abi(self):

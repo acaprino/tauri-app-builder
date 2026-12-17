@@ -1,5 +1,7 @@
 use tauri::{Manager, Url};
 
+#[cfg(any(desktop, test))]
+mod desktop;
 #[cfg(windows)]
 mod recovery;{{NATIVE_MODULE}}
 
@@ -7,6 +9,34 @@ mod recovery;{{NATIVE_MODULE}}
 fn platform_name() -> &'static str {
     log::info!("platform_name requested");
     std::env::consts::OS
+}
+
+#[tauri::command]
+fn get_system_accent() -> Option<String> {
+    #[cfg(desktop)]
+    {
+        desktop::system_accent()
+    }
+    #[cfg(not(desktop))]
+    {
+        None
+    }
+}
+
+/// Signals that the frontend has painted its first frame: shows a hidden desktop window (`visible: false`)
+/// or dismisses a native Android/iOS splash screen without a white flash.
+#[tauri::command]
+async fn app_ready(window: tauri::WebviewWindow) -> Result<(), String> {
+    #[cfg(desktop)]
+    {
+        let _ = window.show();
+        Ok(())
+    }
+    #[cfg(not(desktop))]
+    {
+        let _ = window;
+        Ok(())
+    }
 }
 
 // Navigation never launches another program. Explicit user actions go through
@@ -61,12 +91,23 @@ pub fn run() {
 {{NATIVE_SETUP}}
     builder
         .setup(|app| {
-            #[cfg(windows)]
             if let Some(window) = app.get_webview_window("main") {
+                #[cfg(desktop)]
+                desktop::install(&window);
+                #[cfg(windows)]
                 recovery::install(&window);
+                // Failsafe: if an app sets `"visible": false` for zero-flash startup and JS never
+                // calls `app_ready`, reveal the window after 3 seconds instead of stranding a process.
+                #[cfg(desktop)]
+                if !window.is_visible().unwrap_or(true) {
+                    let fallback = window.clone();
+                    std::thread::spawn(move || {
+                        std::thread::sleep(std::time::Duration::from_secs(3));
+                        let _ = fallback.show();
+                    });
+                }
+                let _ = window;
             }
-            #[cfg(not(windows))]
-            let _ = app;
             Ok(())
         })
         .plugin(

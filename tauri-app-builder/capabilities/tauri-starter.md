@@ -18,6 +18,8 @@ conflicts: []
 
 ## Behavior
 
+When wrapping a web feature that requests device access, inventory its permission prompts before shipping. Follow the device permission guidance in `tauri-native-desktop` and `tauri-native-mobile`. Installed apps should use native or app-owned consent for the host decision and retain mandatory OS prompts. Leave browser permission handling in the web build. Add only permissions required by features the owner selected.
+
 For Sigrid desktop and mobile read `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/references/sigrid.md` first. Use `--ui sigrid` for new and adapted Sigrid apps. Keep existing Imago or Sigrid owners. Preserve the active theme, components, layout, navigation, provider hierarchy, overlays and router. Verify narrow and wide layouts independently of OS and input. Record the native owner and the counter-review.
 
 Start a Tauri 2 app for Windows and Android from one shared `src-tauri` core (using a responsive diagnostics shell or the Sigrid profile), or check and run its Android starter build. Open `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/SKILL.source.md` and the specific reference needed for the task:
@@ -55,7 +57,7 @@ Return `tauri_core_scaffold` as a JSON string summarizing mode (`new`, `adapt`, 
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `d2849562612716b5e8070d7ef7e5ede0915cea82` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `3f5a715942205057650115a923165ff5209c755d` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-starter/SKILL.md`, `skills/tauri-starter/references/{new-app,adapt-web-app,android,wiring,sigrid,verification,native-plugins-data}.md`, `skills/tauri-starter/scripts/{instantiate.mjs,check-android.mjs}`, `skills/tauri-starter/assets/{core,web,sigrid,sigrid-core,sigrid-native}/**` (including MIT placeholder icons in `assets/core/icons/*` declared in `media_paths`).
 - Skill-to-intent mapping: `tauri-starter` splits into `tauri.new-app`, `tauri.adapt-web-app` and `tauri.android-starter`.
 - Adaptation: `instantiate.mjs` resolves `../assets` relative to its own packaged path, so running it from `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/scripts/instantiate.mjs` works unchanged.

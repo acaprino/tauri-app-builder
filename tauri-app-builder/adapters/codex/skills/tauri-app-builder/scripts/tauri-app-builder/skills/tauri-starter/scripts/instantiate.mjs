@@ -78,8 +78,8 @@ const remaining = [];
 const extension = (filename) => sigrid ? readFileSync(join(assets, 'sigrid-native', filename), 'utf8').trimEnd() : '';
 const native = {
   NATIVE_DEPS: extension('dependencies.toml'),
-  NATIVE_SETUP: extension('builder.rs.inc') || '    let builder = builder.invoke_handler(tauri::generate_handler![platform_name]);',
-  NATIVE_MODULE: sigrid ? '\n#[cfg(any(target_os = "android", test))]\nmod sigrid;' : '',
+  NATIVE_SETUP: extension('builder.rs.inc') || '    let builder = builder.invoke_handler(tauri::generate_handler![platform_name, app_ready, get_system_accent]);',
+  NATIVE_MODULE: sigrid ? '\n#[cfg(any(mobile, test))]\nmod sigrid;' : '',
   ANDROID_BARS: extension('bars.kt.inc'),
   NATIVE_CSP: sigrid ? "; font-src 'self' data:; media-src 'self' data: blob:" : '',
 };

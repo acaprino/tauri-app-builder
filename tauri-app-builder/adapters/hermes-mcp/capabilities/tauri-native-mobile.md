@@ -19,6 +19,10 @@ conflicts: []
 
 ## Behavior
 
+**Device permission prompts.** For microphone, camera, location and similar access, identify the prompt owner at every layer. Prefer the Android runtime or iOS system prompt on first use. Check the actual Wry or plugin path before adding a bridge. A design-system explanation may precede the OS prompt when context is needed. Avoid a second browser-style consent dialog inside an installed app. Websites and PWAs keep the browser's permission flow.
+
+Grant a WebView request only for a trusted app origin and the specific resource the person chose, after the OS grants access. Never grant every requested resource. Handle cancellation, partial grants, denial, revocation, missing hardware and retries. Offer Settings when access cannot be requested again. Verify on device that the same gesture prompts only once, blocked access captures nothing and leaving the screen releases the device. Distinguish source inspection from a device check.
+
 For Sigrid and Imago apps read `<package_root>/scripts/tauri-app-builder/skills/tauri-starter/references/sigrid.md`. Preserve the current theme, frame, component and navigation model. Identify existing owners before any integration. Test light and dark, a narrow and a wide view, keyboard and touch, and one callback after remount. Keep audits read-only.
 
 For native feel, layout, input or event handling, read `references/adaptive-interaction.md` in this skill. For upgrades inspect the actual lockfiles, platform minimums and WebView version against `<package_root>/scripts/tauri-app-builder/skills/tauri-native-mobile/audit/versions-2026-12-12.json` and `references/version-maintenance.md` in that mobile skill. The inventory is a starting point. Check stable registries and release notes again. Verify CLI/API/core alignment, runtime, plugin pairs, Cargo MSRV, Node engines, Android and Apple tools before updating in small groups. Preserve rollback and re-run impacted builds and installed flows. Audit-only requests must not mutate lockfiles.
@@ -59,7 +63,7 @@ Read `tauri_core_scaffold` or `live_debug_report` from `recorded_outputs` when p
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `d2849562612716b5e8070d7ef7e5ede0915cea82` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `3f5a715942205057650115a923165ff5209c755d` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-native-mobile/SKILL.md`, `skills/tauri-native-mobile/references/**` (38 topic references including `google-auth-native.md` release Web client ID guidance), `skills/tauri-native-mobile/examples/{audio-acquisition.ts,capture-owner.ts}`, `skills/tauri-native-mobile/audit/{REVIEW.md,source-manifest.json,validation.json,versions-2026-11-16.json,versions-2026-12-12.json}`, `shared/native-plugins.md`.
 - Skill-to-intent mapping: `tauri-native-mobile` maps to `tauri.mobile-audit`, `tauri.mobile-native` and `tauri.mobile-plugins`.
 - Relations: complementary with `tauri-starter` (reads `tauri_core_scaffold` after starter scaffolds `src-tauri/` and checks Android toolchain); complementary with `tauri-native-desktop` for cross-platform apps; complementary with `tauri-live-debug` (live Android logcat/WebView debugging reads `references/debugging-mobile.md`).

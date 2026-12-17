@@ -168,7 +168,12 @@ async function nativeChecks() {
     await tab.goto(origin + '?theme=unknown&frame=unknown#settings');
     await tab.getByRole('main', { name: 'Settings' }).waitFor();
     assert.equal(await tab.locator('html').getAttribute('data-platform'), platform || null);
-    assert.ok(!await tab.evaluate(() => window.backHandler || window.calls?.some(c => c.cmd === 'set_system_bars')));
+    if (platform === 'ios') {
+      await tab.waitForFunction(() => calls.some(c => c.cmd === 'set_system_bars') && calls.some(c => c.cmd === 'app_ready'));
+      assert.ok(!await tab.evaluate(() => Boolean(window.backHandler)));
+    } else {
+      assert.ok(!await tab.evaluate(() => window.backHandler || window.calls?.some(c => c.cmd === 'set_system_bars')));
+    }
     await tab.evaluate(() => {
       for (const [edge, size] of Object.entries({top: 37, left: 13, right: 15, bottom: 21}))
         document.documentElement.style.setProperty('--safe-' + edge, size + 'px');
