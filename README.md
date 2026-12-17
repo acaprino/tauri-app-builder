@@ -1,5 +1,19 @@
 # Tauri App Builder
 
+> **The next version is part of [Imago](https://github.com/acaprino/imago).** Starting with 0.2.0 the generator, agent plugin, React shell and native window library share the Imago repository and release process. The installation id stays `tauri-app-builder`. This repository preserves the previous standalone releases.
+
+## Move to Imago
+
+Use the [unified builder guide](https://github.com/acaprino/imago/blob/develop/docs/app-builder.md) for a local checkout, desktop scaffolding, mobile profiles and installation.
+
+1. Keep the existing installation until the [Imago release](https://github.com/acaprino/imago/releases/tag/v0.2.0) is available.
+2. Replace the old marketplace source with `acaprino/imago`, or open the new `tauri-app-builder.mp` in Muro. Keep just one registration of the `tauri` MCP server.
+3. For an existing application, preserve its lockfiles and native core. Generate a separate reference and migrate the parts you need. The agent plugin update does not edit existing projects.
+
+## Standalone releases
+
+The remaining instructions cover the historical package in this checkout.
+
 Multi-host coding-agent plugin for starting, building, auditing, live-debugging and shipping Tauri 2 desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps that behave like native apps.
 
 This is a **[Muro](https://github.com/acaprino/muro) plugin store**. The source of truth is **[tauri-app-builder.mp](tauri-app-builder.mp)**. It contains the editable project, source snapshot, decision records, changelog, history and generated adapters. This checkout includes **0.1.0**. Use the local package or adapter to try it before publication. Remote marketplace commands install the version published there.

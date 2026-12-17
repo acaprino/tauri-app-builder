@@ -1,8 +1,6 @@
-name: Release
+name: Legacy release recovery
 on:
-  push:
-    branches: [main]
-    paths: ['*.mp']
+  # Imago publishes the unified plugin. Preserve manual recovery of historical releases.
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
