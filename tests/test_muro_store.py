@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tauri-app-builder"
-PINNED_COMMIT = "ec27ed9843ed72f43309662c42f3ca12feae306f"
+PINNED_COMMIT = "b4b64cf2737f5dcebea37df1f98930945a4431b2"
 MCP_PACKAGE = "@hypothesi/tauri-mcp-server@0.13.3"
 HOSTS = (
     "claude-code",

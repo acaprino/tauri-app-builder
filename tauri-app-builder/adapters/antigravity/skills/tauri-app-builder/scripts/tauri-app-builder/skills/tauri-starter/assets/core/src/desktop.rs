@@ -65,7 +65,7 @@ mod win {
     use webview2_com::{
         take_pwstr,
         Microsoft::Web::WebView2::Win32::{
-            ICoreWebView2Settings3, COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR,
+            ICoreWebView2Settings3, ICoreWebView2_11, COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR,
         },
         ContextMenuRequestedEventHandler,
     };
@@ -106,6 +106,12 @@ mod win {
                     let _ = settings3.SetAreBrowserAcceleratorKeysEnabled(false);
                 }
             }
+            // ContextMenuRequested was added in ICoreWebView2_11. Older runtimes can
+            // still apply the accelerator settings above and keep their default menu.
+            let Ok(core) = core.cast::<ICoreWebView2_11>() else {
+                log::warn!("WebView2 does not support custom context menus");
+                return;
+            };
             let handler = ContextMenuRequestedEventHandler::create(Box::new(|_sender, args| {
                 let Some(args) = args else {
                     return Ok(());
@@ -156,7 +162,9 @@ mod win {
                 Ok(())
             }));
             let mut token = Default::default();
-            let _ = core.add_ContextMenuRequested(&handler, &mut token);
+            if let Err(error) = core.add_ContextMenuRequested(&handler, &mut token) {
+                log::warn!("WebView2 context menu handler not installed: {error}");
+            }
         });
         if let Err(error) = installed {
             log::warn!("desktop WebView2 guard not installed: {error}");

@@ -49,7 +49,7 @@
     {
       "id": "tauri-app-builder",
       "repo_url": "https://github.com/acaprino/tauri-app-builder",
-      "commit": "ec27ed9843ed72f43309662c42f3ca12feae306f",
+      "commit": "b4b64cf2737f5dcebea37df1f98930945a4431b2",
       "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Alfio Caprino",
