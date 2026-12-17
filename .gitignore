@@ -1,6 +1,6 @@
-/.jcode/
-/.marionette/
-/.superpowers/
-/effectiveness-metrics.json*
+# Anchored on purpose: tauri-app-builder/ is the plugin and every one of its files is published, whatever its name.
+/.pytest_cache/
+/tests/__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db

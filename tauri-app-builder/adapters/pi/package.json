@@ -1,0 +1,14 @@
+{
+  "name": "tauri-app-builder",
+  "version": "0.2.0",
+  "type": "module",
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./extensions/policy.js",
+      "./extensions/mcp.js"
+    ]
+  }
+}

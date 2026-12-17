@@ -1,0 +1,5 @@
+{
+  "serve": "npm run dev",
+  "pages": ["http://localhost:1420/", "http://localhost:1420/#settings"],
+  "wait": "[data-slot=app-shell]"
+}

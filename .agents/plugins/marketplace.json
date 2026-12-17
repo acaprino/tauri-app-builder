@@ -1,0 +1,20 @@
+{
+  "name": "tauri-app-builder",
+  "interface": {
+    "displayName": "Tauri App Builder"
+  },
+  "plugins": [
+    {
+      "name": "tauri-app-builder",
+      "source": {
+        "source": "local",
+        "path": "./tauri-app-builder/adapters/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
