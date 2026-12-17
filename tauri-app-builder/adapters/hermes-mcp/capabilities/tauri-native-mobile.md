@@ -63,7 +63,7 @@ Read `tauri_core_scaffold` or `live_debug_report` from `recorded_outputs` when p
 
 ## Sources
 
-- Source: tauri-app-builder (static packaged snapshot `3f5a715942205057650115a923165ff5209c755d` derived from `source-v0.0.1`, MIT)
+- Source: tauri-app-builder (static packaged snapshot `ec27ed9843ed72f43309662c42f3ca12feae306f` derived from `source-v0.0.1`, MIT)
 - Files: `skills/tauri-native-mobile/SKILL.md`, `skills/tauri-native-mobile/references/**` (38 topic references including `google-auth-native.md` release Web client ID guidance), `skills/tauri-native-mobile/examples/{audio-acquisition.ts,capture-owner.ts}`, `skills/tauri-native-mobile/audit/{REVIEW.md,source-manifest.json,validation.json,versions-2026-11-16.json,versions-2026-12-12.json}`, `shared/native-plugins.md`.
 - Skill-to-intent mapping: `tauri-native-mobile` maps to `tauri.mobile-audit`, `tauri.mobile-native` and `tauri.mobile-plugins`.
 - Relations: complementary with `tauri-starter` (reads `tauri_core_scaffold` after starter scaffolds `src-tauri/` and checks Android toolchain); complementary with `tauri-native-desktop` for cross-platform apps; complementary with `tauri-live-debug` (live Android logcat/WebView debugging reads `references/debugging-mobile.md`).

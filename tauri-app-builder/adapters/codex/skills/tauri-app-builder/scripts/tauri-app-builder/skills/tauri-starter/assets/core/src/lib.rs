@@ -23,9 +23,8 @@ fn get_system_accent() -> Option<String> {
     }
 }
 
-/// Signals that the frontend has painted its first frame: shows a hidden desktop window (`visible: false`)
-/// or dismisses a native Android/iOS splash screen without a white flash.
-#[tauri::command]
+/// Shows a hidden desktop window once the first frame is painted.
+{{APP_READY_CFG}}#[tauri::command]
 async fn app_ready(window: tauri::WebviewWindow) -> Result<(), String> {
     #[cfg(desktop)]
     {

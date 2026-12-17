@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tauri-app-builder"
-PINNED_COMMIT = "3f5a715942205057650115a923165ff5209c755d"
+PINNED_COMMIT = "ec27ed9843ed72f43309662c42f3ca12feae306f"
 MCP_PACKAGE = "@hypothesi/tauri-mcp-server@0.13.3"
 HOSTS = (
     "claude-code",
@@ -39,6 +39,17 @@ STARTER_ICONS = (
 
 
 class MuroProjectStoreTests(unittest.TestCase):
+    def test_manifest_hints_do_not_claim_a_tauri_major(self):
+        with zipfile.ZipFile(ROOT / f"{SLUG}.mp") as archive:
+            rules = json.loads(archive.read("sources.json"))["stack"]["detectors"]
+        hints = {(rule["file"], rule["contains"]) for rule in rules}
+        self.assertIn(("src-tauri/Cargo.toml", "tauri"), hints)
+        for package in ("@tauri-apps/api", "@tauri-apps/cli"):
+            self.assertIn(("package.json", package), hints)
+        for rule in rules:
+            if rule["contains"] in ("tauri", "@tauri-apps/api", "@tauri-apps/cli"):
+                self.assertEqual(rule["emits"], "stack:tauri")
+
     def test_mp_archive_structure_and_metadata(self):
         # Arrange
         mp_file = ROOT / f"{SLUG}.mp"

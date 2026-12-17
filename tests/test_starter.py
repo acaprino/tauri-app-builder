@@ -155,12 +155,67 @@ class StarterTests(unittest.TestCase):
         for path, content in host.items():
             self.assertEqual((self.target / path).read_text(), content)
 
+    def test_only_sigrid_replaces_the_default_ready_command_on_mobile(self):
+        for ui in ("web", "sigrid"):
+            for mode in ("adapt", "new"):
+                with self.subTest(ui=ui, mode=mode):
+                    self.target = self.root / f"{ui}-{mode}"
+                    self.scaffold(mode, ui=ui)
+                    lib = (self.target / "src-tauri/src/lib.rs").read_text()
+                    command = "#[tauri::command]\nasync fn app_ready("
+                    self.assertEqual(lib.count(command), 1)
+                    self.assertEqual("#[cfg(not(mobile))]\n" + command in lib, ui == "sigrid")
+                    self.assertEqual("sigrid::app_ready" in lib, ui == "sigrid")
+
     def test_adapt_does_not_change_host(self):
         self.target.mkdir()
         (self.target / "package.json").write_text('{"name":"existing"}')
         result = json.loads(self.scaffold("adapt"))
         self.assertTrue(all(path.startswith("src-tauri/") for path in result["written"]))
         self.assertEqual((self.target / "package.json").read_text(), '{"name":"existing"}')
+
+    def test_adapt_refuses_incompatible_or_ambiguous_hosts_before_writing(self):
+        self.target.mkdir()
+        package = self.target / "package.json"
+        api, cli = "@tauri-apps/api", "@tauri-apps/cli"
+        for ui in ("web", "sigrid"):
+            for manifest in (
+                {"dependencies": {api: "3.0.0-alpha.4"}},
+                {"dependencies": {api: "^2"}, "devDependencies": {cli: "~3.0.0"}},
+                {"peerDependencies": {api: "^2 || ^3"}},
+                {"optionalDependencies": {api: "1.x"}},
+                {"devDependencies": {cli: "next"}},
+                {"dependencies": {"bridge": "npm:@tauri-apps/api@^3"}},
+                {"dependencies": {api: "workspace:*"}},
+                {"dependencies": {api: "^3"}, "peerDependencies": {api: "^2"}},
+            ):
+                with self.subTest(ui=ui, manifest=manifest):
+                    original = json.dumps(manifest)
+                    package.write_text(original)
+                    self.scaffold("adapt", ui=ui, expected=3)
+                    self.assertEqual(list(self.target.iterdir()), [package])
+                    self.assertEqual(package.read_text(), original)
+
+    def test_adapt_checks_the_direct_npm_resolution_and_preserves_a_v2_host(self):
+        self.target.mkdir()
+        api = "@tauri-apps/api"
+        package = self.target / "package.json"
+        package.write_text('{')
+        self.scaffold("adapt", expected=3)
+        original = json.dumps({"dependencies": {api: "^2.12.0"}, "peerDependencies": {api: ">=2 <3"}})
+        package.write_text(original)
+        lock = self.target / "package-lock.json"
+        for data in ({"dependencies": {api: {"version": "1.5.0"}}},
+                     {"packages": {"node_modules/" + api: {"version": "3.0.0-alpha.4"}}}):
+            lock.write_text(json.dumps(data))
+            self.scaffold("adapt", expected=3)
+            self.assertFalse((self.target / "src-tauri").exists())
+        stable = json.dumps({"packages": {"node_modules/" + api: {"version": "2.12.4"}}})
+        lock.write_text(stable)
+        self.scaffold("adapt")
+        self.assertEqual(lock.read_text(), stable)
+        self.assertEqual(package.read_text(), original)
+        self.assertTrue((self.target / "src-tauri/Cargo.toml").is_file())
 
     def test_invalid_package_and_conflicts_do_not_write_partial_core(self):
         for identifier in ("com.class.studio", "org.bad-name", "org.0test"):

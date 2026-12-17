@@ -26,7 +26,7 @@ Write the result of each point down before changing anything. Identify the UI fr
 node <skill-dir>/scripts/instantiate.mjs --mode adapt --target <project dir> --name "<Product Name>" --id <identifier> --crate <crate-name>
 ```
 
-It writes only `src-tauri/` and refuses when that folder exists (exit 3, nothing written). The core brings its own `.gitignore` for `target` and `gen/schemas`.
+It writes only `src-tauri/`. Exit 3 leaves the project untouched. This includes an existing core or a direct Tauri API or CLI dependency that the starter cannot confirm as stable 2.x. Both profiles check the target package manifest and direct npm resolutions in shrinkwrap or package-lock. Use an explicit 2.x version, a caret or tilde within 2.x, or a range such as `>=2 <3`. Review workspace inheritance, other lockfile formats and plugins separately. Preserve the host's version if it needs a different core.
 
 ## 4. Wire it to the project
 

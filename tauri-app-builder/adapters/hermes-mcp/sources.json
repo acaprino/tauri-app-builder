@@ -18,7 +18,7 @@
       {
         "file": "src-tauri/Cargo.toml",
         "contains": "tauri",
-        "emits": "stack:tauri-2"
+        "emits": "stack:tauri"
       },
       {
         "file": "package.json",
@@ -29,7 +29,18 @@
           "optionalDependencies"
         ],
         "contains": "@tauri-apps/cli",
-        "emits": "stack:tauri-2"
+        "emits": "stack:tauri"
+      },
+      {
+        "file": "package.json",
+        "json_keys": [
+          "dependencies",
+          "devDependencies",
+          "peerDependencies",
+          "optionalDependencies"
+        ],
+        "contains": "@tauri-apps/api",
+        "emits": "stack:tauri"
       }
     ],
     "conflicts": []
@@ -38,7 +49,7 @@
     {
       "id": "tauri-app-builder",
       "repo_url": "https://github.com/acaprino/tauri-app-builder",
-      "commit": "3f5a715942205057650115a923165ff5209c755d",
+      "commit": "ec27ed9843ed72f43309662c42f3ca12feae306f",
       "pin": "static",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Alfio Caprino",

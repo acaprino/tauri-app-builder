@@ -3,7 +3,7 @@
 // {{PRODUCT_NAME}}, {{IDENTIFIER}}, {{CRATE_NAME}} and {{LIB_NAME}} (the crate name with "-" as "_" and a "_lib" suffix:
 // a library named like the binary makes Cargo warn about clashing output files on Windows).
 // Usage: node instantiate.mjs [--ui web|sigrid] --mode <new|adapt> --target <dir> --name <product> --id <reverse-dns> --crate <kebab-case>
-// Exit codes: 0 done, 2 invalid argument, 3 would overwrite something, 4 a placeholder remains.
+// Exit codes: 0 done, 2 invalid argument, 3 target conflict, 4 a placeholder remains.
 // Nothing is written unless every check passes.
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -67,6 +67,51 @@ const clashes = plan.filter(({ dest }) => {
 });
 if (clashes.length) fail(3, `would overwrite: ${clashes.map((p) => p.dest).join(', ')}; nothing was written`);
 
+// Adapt never installs or executes the host's dependencies. A package name alone cannot establish
+// compatibility with this Tauri 2 core. Stop on ambiguous ranges rather than resolving tags online.
+function checkFrontend() {
+  const readObject = file => {
+    const path = join(targetRoot, file);
+    const info = entry(path);
+    if (!info) return;
+    if (!info.isFile()) fail(3, `${path} must be a regular file; nothing was written`);
+    try {
+      const data = JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
+      if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    } catch { /* report the path without printing host data */ }
+    fail(3, `Cannot read a JSON object from ${path}; nothing was written`);
+  };
+  const manifest = readObject('package.json');
+  if (!manifest) return;
+  const lockFile = entry(join(targetRoot, 'npm-shrinkwrap.json')) ? 'npm-shrinkwrap.json' : 'package-lock.json';
+  let lock;
+  const tauri = /^@tauri-apps\/(api|cli)$/;
+  const v2 = /^(?:[~^=]\s*)?v?2(?:\.(?:\d+|[xX*])){0,2}(?:\+[\w.-]+)?$/;
+  const bounded = /^>=\s*2(?:\.\d+){0,2}\s+<\s*3(?:\.0){0,2}(?:-0)?$/;
+  const conflict = (file, key) => fail(3,
+    `${file}: ${key} must target stable Tauri 2.x. Check the dependency and lockfile before adapting; nothing was written`);
+  for (const section of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) {
+    const deps = manifest[section];
+    if (deps === undefined) continue;
+    if (!deps || typeof deps !== 'object' || Array.isArray(deps)) {
+      fail(3, `package.json: ${section} must be an object; nothing was written`);
+    }
+    for (const [name, spec] of Object.entries(deps)) {
+      const alias = typeof spec === 'string' && /^npm:@tauri-apps\/(?:api|cli)(?:@(.*))?$/.exec(spec.trim());
+      if (!tauri.test(name) && !alias) continue;
+      const range = alias ? alias[1] : spec;
+      if (typeof range !== 'string' || !range.split('||').every(s => v2.test(s.trim()) || bounded.test(s.trim()))) {
+        conflict('package.json', `${section}.${name}`);
+      }
+      lock ??= readObject(lockFile) ?? {};
+      const resolved = lock.packages?.[`node_modules/${name}`] ?? lock.dependencies?.[name];
+      if (resolved && !/^2\.\d+\.\d+(?:\+[\w.-]+)?$/.test(resolved.version)) conflict(lockFile, name);
+    }
+  }
+}
+
+if (mode === 'adapt') checkFrontend();
+
 // Product names are escaped for the file type they land in; the other values are validated above.
 const quoted = (s) => JSON.stringify(s).slice(1, -1);
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -77,6 +122,8 @@ const remaining = [];
 // Optional native code is composed before any output is written, including in adapt mode.
 const extension = (filename) => sigrid ? readFileSync(join(assets, 'sigrid-native', filename), 'utf8').trimEnd() : '';
 const native = {
+  // Sigrid exports its own app_ready command on mobile. Tauri generates crate-wide macros for it.
+  APP_READY_CFG: sigrid ? '#[cfg(not(mobile))]\n' : '',
   NATIVE_DEPS: extension('dependencies.toml'),
   NATIVE_SETUP: extension('builder.rs.inc') || '    let builder = builder.invoke_handler(tauri::generate_handler![platform_name, app_ready, get_system_accent]);',
   NATIVE_MODULE: sigrid ? '\n#[cfg(any(mobile, test))]\nmod sigrid;' : '',
