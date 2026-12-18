@@ -1,0 +1,14 @@
+{
+  "name": "tauri-app-builder",
+  "version": "2.5.0",
+  "description": "Build, audit, debug and ship Tauri 2 apps that behave like native apps on Windows, macOS, Linux, Android and iOS. Four skills: start or wrap an app (plain TypeScript or Sigrid), desktop behaviour, mobile behaviour, and live debugging through the Tauri MCP server.",
+  "mcpServers": {
+    "tauri": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@hypothesi/tauri-mcp-server@0.13.3"
+      ]
+    }
+  }
+}

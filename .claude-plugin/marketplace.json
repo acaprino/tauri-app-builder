@@ -1,0 +1,14 @@
+{
+  "name": "tauri-app-builder",
+  "description": "Skills for starting, building, auditing, debugging and shipping native-feeling Tauri 2 desktop and mobile apps.",
+  "owner": {
+    "name": "acaprino"
+  },
+  "plugins": [
+    {
+      "name": "tauri-app-builder",
+      "source": "./",
+      "description": "Build, audit, debug and ship Tauri 2 apps that behave like native apps on Windows, macOS, Linux, Android and iOS. Four skills: start or wrap an app (plain TypeScript or Sigrid), desktop behaviour, mobile behaviour, and live debugging through the Tauri MCP server."
+    }
+  ]
+}
