@@ -1,6 +1,6 @@
 # Mobile build artifacts
 
-Use the installed CLI's help and repository scripts. Standard examples, when the CLI is installed locally:
+Build in CI ([workflows](ci-cd.md)), not on the user's computer unless they ask for it. Use the installed CLI's help and repository scripts. Standard examples, when the project pins the CLI:
 
 ```text
 npm run tauri -- android build --apk --debug

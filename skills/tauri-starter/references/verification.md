@@ -2,7 +2,7 @@
 
 Apps generated with both profiles, built with `tauri build --debug --no-bundle` and started on Ubuntu 24.04 x64, each on its own Xvfb display (1280×800, openbox). WebKitGTK 2.52.6, Rust 1.97.0, Node 22.24.0, tauri 2.13.1, tao 0.38.0, wry 0.58.2, window-state 2.5.1. A stand-in for the desktop's settings portal said which theme the system uses. The map state of the window was read every few milliseconds and every change on screen was photographed. The machine was shared and busy: compare the two columns, not the values with your own.
 
-| New app, dark theme | 2.5.0 | 2.6.0 |
+| New app, dark theme | 2.5.0 | 2.7.0 |
 |---|---|---|
 | `--ui web`: window on screen | 0.2 s | 1.1 s |
 | `--ui web`: near-white `#f6f5f4` | 0.9 to 2.5 s | never |
@@ -12,7 +12,7 @@ Apps generated with both profiles, built with `tauri build --debug --no-bundle` 
 | `--ui sigrid`: page drawn | 4.0 s | 3.5 s |
 
 - The window appears on the page's own background and the content follows. WebKitGTK ran no animation frame while the window was hidden, so the signal came from the 250 ms timer.
-- A display without a compositor shows a new window black for its first frame. This lasted 0.7 s with 2.5.0 and about 0.03 s with 2.6.0 on the quieter runs.
+- A display without a compositor shows a new window black for its first frame. This lasted 0.7 s with 2.5.0 and about 0.03 s with 2.7.0 on the quieter runs.
 - No near-white frame either with the light theme (`#f7f8fb` and `#ffffff`), with a system theme changed while the window was hidden, or with a theme chosen in the app and kept for the next start.
 - A page that never calls `app_ready`: the window appears after about 3.4 s on its ground.
 - Second start: a window moved and resized to 760×520 comes back in its place. A state file that says maximized or full screen is restored so. All start hidden.
