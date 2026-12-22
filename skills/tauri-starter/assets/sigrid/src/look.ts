@@ -5,6 +5,8 @@ import {
 
 // Supply any ThemePreset (including extendTheme or defineTheme) and
 // an independent frame. Use extendFrame for a custom FrameDef.
+// The hidden desktop window holds this theme's ground until the page has painted. After a change of theme, put its
+// `--color-paper` in light and in dark (the background of <body>) in `ground`, src-tauri/src/lib.rs.
 const base: ThemePreset = themePresetById('ashfall')
 const layout: FrameId | FrameDef = 'suite'
 
@@ -35,4 +37,5 @@ export const icons = {
   'iconaut': () => import('@acaprino/sigrid/icons-iconaut').then(m => m.ICONAUT_ICONS),
   'fluent': () => import('@acaprino/sigrid/icons-fluent').then(m => m.FLUENT_ICONS),
   'mingcute': () => import('@acaprino/sigrid/icons-mingcute').then(m => m.MINGCUTE_ICONS),
+  'omakase': () => import('@acaprino/sigrid/icons-omakase').then(m => m.OMAKASE_ICONS),
 } satisfies Record<IconPackId, () => Promise<IconPack>>

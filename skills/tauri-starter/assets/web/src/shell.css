@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  --canvas: #f7f8fb;
+  --canvas: #f7f8fb; /* src-tauri/src/lib.rs repeats it, light and dark: change them together */
   --rail: #eef0f6;
   --panel: white;
   --text: #171b2c;

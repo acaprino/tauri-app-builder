@@ -73,7 +73,7 @@ For a whole-app request (port a web app to phones, audit the mobile app, make it
 
 For findings, report symptom, affected platform/version, source evidence, cause, correction and verification status. Recheck time-sensitive store requirements before submission using [sources](references/sources.md).
 
-The manifest and audit records describe the upstream snapshot. Its repository-only validation scripts are excluded from the installed plugin. Use the store tests when maintaining the package and verify the target application separately.
+The [audit records](audit/REVIEW.md) cover this skill's own documentation and examples, reviewed without building an app or using a device. They are no evidence for the application you work on: verify that on its own targets.
 
 For migrations, inventory each browser-dependent action (downloads, popup login, capture, timers, clipboard and links). Give each a platform adapter, cancellation/error contract and observable completion condition. Never show completion merely because a browser API returned without throwing. Apps may need notifications, exact alarms, or both: preserve each requested delivery contract.
 

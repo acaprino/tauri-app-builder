@@ -1,3 +1,29 @@
+# Starter update on 2026-12-22 (hidden start, Sigrid 0.0.68)
+
+Apps generated with both profiles, built with `tauri build --debug --no-bundle` and started on Ubuntu 24.04 x64, each on its own Xvfb display (1280×800, openbox). WebKitGTK 2.52.6, Rust 1.97.0, Node 22.24.0, tauri 2.13.1, tao 0.38.0, wry 0.58.2, window-state 2.5.1. The map state of the window was read every few milliseconds and every change on screen was photographed. The machine was shared and busy: compare the two columns, not the values with your own.
+
+| New app, dark theme | 2.5.0 | 2.6.0 |
+|---|---|---|
+| `--ui web`: window on screen | 0.2 s | 1.1 s |
+| `--ui web`: near-white `#f6f5f4` | 0.9 to 2.5 s | never |
+| `--ui web`: page drawn | 2.5 s | 2.4 s |
+| `--ui sigrid`: window on screen | 0.3 s | 1.5 s |
+| `--ui sigrid`: near-white `#f6f5f4` | 1.0 to 1.6 s | never |
+| `--ui sigrid`: page drawn | 4.0 s | 3.5 s |
+
+- The window appears on the page's own background and the content follows. WebKitGTK ran no animation frame while the window was hidden, so the signal came from the 250 ms timer.
+- A display without a compositor shows a new window black for its first frame. This lasted 0.7 s with 2.5.0 and about 0.03 s with 2.6.0 on the quieter runs.
+- No near-white frame either with the light theme (`#f7f8fb` and `#ffffff`), with a system theme changed while the window was hidden, or with a theme chosen in the app and kept for the next start.
+- A page that never calls `app_ready`: the window appears after about 3.4 s on its ground.
+- Second start: a window moved and resized to 760×520 comes back in its place, a maximized and a full-screen one come back as they were, and all start hidden.
+- Adapted apps are visible from the start as before, near-white from 0.9 to 1.5 s in the dark theme.
+- Chromium with simulated native IPC: `tests/starter-ui.mjs` on the plain profile and `tests/sigrid-ui.mjs` on the Sigrid profile passed. The second covers 10 themes × 12 frames × 2 viewports, then Back, haptics, system bars, the ready signal and the colours of `ground` against the page's.
+- Clean on the generated apps: type check and frontend build, `sigrid-check`, `sigrid-audit`, `npm audit`, rustfmt, `cargo clippy --lib --tests -- -D warnings` and `cargo test --lib` (5 tests for each profile). `sigrid-look` was clean on the quieter runs and reported a change of place of 132 ms, over its limit of 100, on a busy one.
+- Read in the source of tao 0.38.0, not run: on Windows a hidden window that is maximized stays hidden, and Android and iOS ignore `visible`.
+- Not run for this version: Windows, macOS, Android, iOS, installers and release builds.
+
+---
+
 # Starter update on 2026-12-17 (Sigrid 0.0.54)
 
 - Upgraded `--ui sigrid` from Sigrid `0.0.33` and manual Rust/Kotlin/Swift bridges to `@acaprino/sigrid` `0.0.54` and `tauri-plugin-sigrid` (`v0.0.54` Git tag), and added shared `src/desktop.rs` (`ICoreWebView2_11` `add_ContextMenuRequested`, Windows DWM `get_system_accent`) plus profile-scoped `web-native/ready.rs.inc` (`app_ready` compiled only for `--ui web`).

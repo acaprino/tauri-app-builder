@@ -31,7 +31,7 @@ On Windows the Visual Studio Build Tools with the C++ workload and the WebView2 
 4. **Run.** `npm run tauri -- dev`. The first build compiles the Tauri crates and takes several minutes. Expected: a window titled with the product name opens and shows Connected and Windows in Overview.
 5. **Check the page.** Confirm the app and Tauri versions. Open Tauri documentation should open the system browser and leave the app in place. Check window permissions should report a specific ACL denial. An unexpected grant or inconclusive result needs investigation. Exercise Events with keyboard, touch and mouse, filter and clear the list, resize, then return to Overview. Relaunch and verify saved placement and second-instance focus. A standalone browser must show Browser preview and skip native probes.
 6. **Check the recovery (Windows).** Follow the kill test in section 6 of `wiring.md` on the packaged build: after the renderer is stopped the page returns by itself; after the browser process is stopped the app restarts.
-7. **Check the packaged build.** `npm run tauri -- build --no-bundle`, then start `src-tauri/target/release/<crate-name>.exe` without the dev server. Expected: the same page. Installers are not part of this check.
+7. **Check the packaged build.** `npm run tauri -- build --no-bundle`, then start `src-tauri/target/release/<crate-name>.exe` without the dev server. Expected: the same page, with no white flash before it in the light and in the dark theme. A window that appears only after about three seconds means that the page never called `app_ready`. Installers are not part of this check.
 
 ## After the start
 

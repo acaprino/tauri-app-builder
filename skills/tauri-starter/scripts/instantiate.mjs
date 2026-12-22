@@ -143,6 +143,9 @@ const native = {
   NATIVE_DEPS: extension('dependencies.toml'),
   NATIVE_SETUP: extension('builder.rs.inc') || '    let builder = builder.invoke_handler(tauri::generate_handler![\n        platform_name,\n        app_ready,\n        get_system_accent\n    ]);',
   NATIVE_CSP: sigrid ? "; font-src 'self' data:; media-src 'self' data: blob:" : '',
+  // The page's ground: --color-paper of the theme in sigrid/src/look.ts, or --canvas in web/src/shell.css.
+  GROUND_LIGHT: sigrid ? '0xff, 0xff, 0xff' : '0xf7, 0xf8, 0xfb',
+  GROUND_DARK: sigrid ? '0x11, 0x12, 0x14' : '0x15, 0x16, 0x1b',
 };
 
 const outputs = plan.map(({ file, dest }) => {
@@ -161,10 +164,11 @@ const outputs = plan.map(({ file, dest }) => {
     remaining.push(`${relative(assets, file)}: ${token}`);
     return token;
   });
-  if (sigrid && file === join(assets, 'core', 'tauri.conf.json')) {
+  if (file === join(assets, 'core', 'tauri.conf.json')) {
     const config = JSON.parse(data);
-    // Adapt mode keeps the existing page usable before it wires up TauriNative.
-    config.plugins = { sigrid: { insets: 'edge', holdFirstFrame: mode === 'new', holdTimeoutMs: 3000 } };
+    // Adapt mode keeps the existing page usable before it calls app_ready or wires up TauriNative.
+    if (mode === 'new') config.app.windows[0].visible = false;
+    if (sigrid) config.plugins = { sigrid: { insets: 'edge', holdFirstFrame: mode === 'new', holdTimeoutMs: 3000 } };
     return { dest, data: JSON.stringify(config, null, 2) + '\n' };
   }
   // Only the diagnostics UI links to Tauri's site. Other profiles opt into URLs themselves.

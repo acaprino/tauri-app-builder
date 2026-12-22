@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -209,6 +210,38 @@ class StarterTests(unittest.TestCase):
                     self.assertEqual(lib.count(command), int(ui == "web"))
                     self.assertEqual(lib.count("tauri_plugin_sigrid::init()"), int(ui == "sigrid"))
                     self.assertNotIn("sigrid::app_ready", lib)
+                    # With its default flags window-state shows a hidden window as soon as it is created.
+                    self.assertEqual(lib.count("tauri_plugin_window_state::Builder"), 1)
+                    self.assertIn(".with_state_flags(StateFlags::all() - StateFlags::VISIBLE)", lib)
+
+    def test_only_a_new_window_starts_hidden(self) -> None:
+        for ui in ("web", "sigrid"):
+            for mode in ("adapt", "new"):
+                with self.subTest(ui=ui, mode=mode):
+                    self.target = self.root / f"{ui}-{mode}"
+                    self.scaffold(mode, ui=ui)
+                    conf = json.loads((self.target / "src-tauri/tauri.conf.json").read_text(encoding="utf-8"))
+                    self.assertEqual(len(conf["app"]["windows"]), 1)
+                    # An adapted page never calls app_ready, so its window keeps Tauri's default.
+                    self.assertIs(conf["app"]["windows"][0].get("visible", True), mode == "adapt")
+
+    def test_hidden_window_takes_the_ground_of_the_page(self) -> None:
+        for ui in ("web", "sigrid"):
+            with self.subTest(ui=ui):
+                self.target = self.root / ui
+                self.scaffold(ui=ui)
+                lib = (self.target / "src-tauri/src/lib.rs").read_text(encoding="utf-8")
+                shown, hidden = lib.split("if !window.is_visible().unwrap_or(true) {", 1)
+                self.assertNotIn("set_background_color", shown)
+                # The colour comes before the failsafe can show the window, and follows the theme.
+                self.assertLess(hidden.index("set_background_color(Some(ground("), hidden.index("from_secs(3)"))
+                self.assertIn("WindowEvent::ThemeChanged(theme)", hidden)
+                colour = r"tauri::window::Color\(0x(\w\w), 0x(\w\w), 0x(\w\w), 0xff\)"
+                dark, light = ("#" + "".join(parts) for parts in re.findall(colour, shown))
+                self.assertNotEqual(dark, light)
+                if ui == "web":
+                    css = (self.target / "src/shell.css").read_text(encoding="utf-8")
+                    self.assertEqual(re.findall(r"--canvas: (#\w{6});", css), [light, dark])
 
     def test_adapt_does_not_change_host(self) -> None:
         self.target.mkdir()

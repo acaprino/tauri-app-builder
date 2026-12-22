@@ -39,6 +39,7 @@ Edits to files the project already owns are shown as a diff and applied only aft
 
 - Dev server host for Android, in the tool's config: read `process.env.TAURI_DEV_HOST` and use it as `server.host` (see the new-app page's `vite.config.ts`).
 - The base path and the service worker switch from point 2.
+- A desktop start without a white flash, if the user wants it. The window is visible from the start because the project's page does not call `app_ready`. Call it after the first painted frame, as the end of this skill's `assets/web/src/main.ts` does. Then put the page's background, light and dark, in `ground` (`src-tauri/src/lib.rs`) and set `"visible": false` on the window in `src-tauri/tauri.conf.json`. For Sigrid see [sigrid.md](sigrid.md).
 
 Then run the app with the project's package manager (`tauri dev`), and `android.md` for Android.
 
