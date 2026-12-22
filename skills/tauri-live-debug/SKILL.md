@@ -17,7 +17,7 @@ Act as a debugging engineer who works from what the running app shows. The `taur
 ## Check the link
 
 1. The server's tools are available: tools registered by this plugin's `tauri` MCP server (`tauri`, `tauri-app-builder_tauri`, or `mcp__plugin_tauri-app-builder_tauri__<tool>` depending on the host; check deferred/lazy MCP tools first). If none exist, ask the user to check that the `tauri` MCP server is connected in their host, then stop; do not guess its output.
-2. The app runs in dev (`tauri dev`) and registers `tauri-plugin-mcp-bridge` in debug builds. If it does not, offer the bridge setup procedure (`commands/bridge.md` / `tauri.mcp-bridge-setup`), which adds it after showing the diff. Scope `mcp-bridge:default` to development. Only IPC monitoring requires `app.withGlobalTauri: true` with 0.13.3. Keep bridge-related changes out of the release configuration.
+2. The app runs in dev (`tauri dev`) and registers `tauri-plugin-mcp-bridge` in debug builds. If it is not running, ask before starting it: `tauri dev` compiles on the user's computer. If the bridge is missing, offer the bridge setup procedure (`commands/bridge.md` / `tauri.mcp-bridge-setup`), which adds it after showing the diff. Scope `mcp-bridge:default` to development. Only IPC monitoring requires `app.withGlobalTauri: true` with 0.13.3. Keep bridge-related changes out of the release configuration.
 3. Start a session with the session tool (`driver_session`) and confirm with its status action before anything else.
 
 ## Work from evidence

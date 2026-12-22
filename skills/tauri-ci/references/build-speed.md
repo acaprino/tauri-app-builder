@@ -4,9 +4,9 @@ Each guideline says when it applies, what to do and how to prove it. Links lead 
 
 ## 1. Build in the cloud
 
-**Applies when** a script, an instruction file or the agent is about to run `cargo build`, `cargo test`, `tauri build` or `docker build` on the user's computer without being asked to.
+**Applies when** a script, an instruction file or the agent is about to run `cargo build`, `cargo test`, `tauri dev`, `tauri build` or `docker build` on the user's computer without being asked to.
 
-**Do.** Run it in a workflow. Give the workflow a `workflow_dispatch` trigger, so a branch can be built on request once the file is on the default branch. `tauri dev` stays local: it is the running app, not a build.
+**Do.** Run it in a workflow. Give the workflow a `workflow_dispatch` trigger, so a branch can be built on request once the file is on the default branch. `tauri dev` compiles the Rust side as well: work in the app that is already running, or ask before starting it.
 
 **Proof.** The result carries a run id.
 

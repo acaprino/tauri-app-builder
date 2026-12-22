@@ -23,6 +23,10 @@ Both paths use the same core. The default new-app path also adds a responsive di
 - The system title bar stays the default. Title bar, close behavior, dialog placement and notification delivery are the choices `tauri-native-desktop` asks the user to make.
 - Pin the Tauri CLI per project as an npm dev dependency and run it with `npm run tauri -- ...`; never rely on a global CLI.
 
+## Where it compiles
+
+Compile and test in CI. `tauri dev`, `tauri build`, `tauri android build`, `tauri ios dev` and `cargo` all compile on the user's computer, so the steps in the reference pages that use them run there only when the user asks for it. Otherwise build the same target in a workflow, hand over its artifact and mark the checks that need a window or a device as not run.
+
 ## Before any mobile step
 
 For Android run the toolchain check in [android.md](references/android.md) (`scripts/check-android.mjs`): JDK, SDK platform, build-tools, NDK, the Rust Android targets, `ANDROID_HOME`, `NDK_HOME` and `adb`. When something is missing, name it and stop. This skill never installs the Android toolchain; setup is described in `tauri-native-mobile`. Check only the requested ABI when relevant. For iOS on macOS see [ios.md](references/ios.md).
