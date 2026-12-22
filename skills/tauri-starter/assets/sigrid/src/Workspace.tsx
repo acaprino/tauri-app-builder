@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Checkbox, Cluster, Column, Icon, Input, Section } from '@acaprino/sigrid/primitives'
+import { Button, Checkbox, Cluster, Column, Heading, Icon, Input, Section } from '@acaprino/sigrid/primitives'
 import { FormField, ItemList, ItemRow } from '@acaprino/sigrid/components'
-import { ThemeShell, type ThemePlace } from '@acaprino/sigrid/layout'
+import { Places, ThemeShell, type ThemePlace } from '@acaprino/sigrid/layout'
 import {
   CommandPalette, MotionChoice, PALETTE_COMMAND, SoundSettings, useCommand,
   useKeptMotion, useKeptSound, useMotionCommands, useSchemeCommands,
@@ -29,6 +29,9 @@ function Settings() {
     </Column>
   )
 }
+
+// Made once: a change of place then shows this screen without rendering it again.
+const settings = <Settings />
 
 export function Workspace() {
   const [place, setPlace] = useState(current)
@@ -79,32 +82,36 @@ export function Workspace() {
   useMotionCommands(motionKey)
   useCommand({ id: 'go.home', label: 'Go to Focus', keys: '1', run: () => go('home') })
   useCommand({ id: 'go.settings', label: 'Go to Settings', keys: '2', run: () => go('settings') })
+  const home = (
+    <Column pad="lg" gap="lg" width="prose">
+      <Heading>Your list</Heading>
+      <FormField label="What needs your attention?" help="Kept until you close this window.">
+        <Input value={draft} onChange={event => setDraft(event.currentTarget.value)} />
+      </FormField>
+      <Cluster>
+        <Button command="focus.add">Add to list</Button>
+        <Button variant="secondary" command={PALETTE_COMMAND}>Commands</Button>
+      </Cluster>
+      {items.length > 0 && (
+        <ItemList aria-label="Focus list">
+          {items.map(item => (
+            <ItemRow key={item.id} title={item.label} done={item.done} onClick={() => toggle(item.id)}
+              control={<Checkbox aria-label={item.label} checked={item.done} onCheckedChange={() => toggle(item.id)} />}
+            />
+          ))}
+        </ItemList>
+      )}
+    </Column>
+  )
+  // Places keeps each screen as it was left and prepares the others, so none opens on a blank frame. Give each a heading.
+  const screens = { home, settings }
   return (
     <ThemeShell
       brand={document.title} frame={frame} tints={theme.tints}
       places={places} place={place} onPlaceChange={go} desktop={readHost().ownWindow}
       overlays={<CommandPalette />}
     >
-      {place === 'settings' ? <Settings /> : (
-        <Column pad="lg" gap="lg" width="prose">
-          <FormField label="What needs your attention?" help="Kept until you close this window.">
-            <Input value={draft} onChange={event => setDraft(event.currentTarget.value)} />
-          </FormField>
-          <Cluster>
-            <Button command="focus.add">Add to list</Button>
-            <Button variant="secondary" command={PALETTE_COMMAND}>Commands</Button>
-          </Cluster>
-          {items.length > 0 && (
-            <ItemList aria-label="Focus list">
-              {items.map(item => (
-                <ItemRow key={item.id} title={item.label} done={item.done} onClick={() => toggle(item.id)}
-                  control={<Checkbox aria-label={item.label} checked={item.done} onCheckedChange={() => toggle(item.id)} />}
-                />
-              ))}
-            </ItemList>
-          )}
-        </Column>
-      )}
+      <Places current={place} screens={screens} />
     </ThemeShell>
   )
 }

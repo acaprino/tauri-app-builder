@@ -11,8 +11,10 @@ const chromiumPath = process.env.CHROMIUM || (existsSync('/usr/bin/chromium') ? 
 const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : {});
 const errors = [];
 
-async function pageFor(platform, width, height, touch) {
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+// `start` stops the clock and leaves a runtime call unanswered. Without `frames` no animation frame ever comes.
+async function pageFor(platform, width, height, touch, start) {
+  const colorScheme = start?.dark ? 'dark' : 'light';
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch, colorScheme });
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(4000);
   await page.route('**/*', async route => {
@@ -24,7 +26,12 @@ async function pageFor(platform, width, height, touch) {
       contentType: { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }[extname(file)],
     });
   });
-  if (platform) await page.addInitScript(os => {
+  if (start) {
+    await page.clock.install({ time: 0 });
+    await page.clock.pauseAt(1000);
+  }
+  if (platform) await page.addInitScript(({ os, start }) => {
+    if (start && !start.frames) window.requestAnimationFrame = () => 0;
     const callbacks = [];
     window.isTauri = true;
     window.calls = [];
@@ -35,8 +42,11 @@ async function pageFor(platform, width, height, touch) {
       transformCallback: handler => callbacks.push(handler) - 1,
       async invoke(cmd, args) {
         window.calls.push(cmd);
+        if (cmd === 'app_ready') window.dark = args.dark;
         switch (cmd) {
-          case 'platform_name': return os;
+          case 'platform_name':
+            if (start) await new Promise(() => {});
+            return os;
           case 'app_ready': return;
           case 'plugin:app|version': return '0.1.0';
           case 'plugin:app|tauri_version': return '2.13.0';
@@ -58,16 +68,31 @@ async function pageFor(platform, width, height, touch) {
       },
     };
     window.resumeSetup = [];
-  }, platform);
+  }, { os: platform, start });
   await page.goto('http://localhost/');
-  await page.getByText(platform ? 'Connected' : 'Browser preview', { exact: true }).waitFor();
+  await page.getByText(start ? 'Connecting…' : platform ? 'Connected' : 'Browser preview', { exact: true }).waitFor();
   return page;
 }
 
 try {
+  // The page shows its hidden window once, and says its theme: after two frames, or by a timer where a hidden
+  // WebView draws none.
+  for (const { frames, dark, steps } of [
+    { frames: true, dark: true, steps: [[16, 0], [16, 1], [1000, 1]] },
+    { frames: false, dark: false, steps: [[200, 0], [50, 1], [1000, 1]] },
+  ]) {
+    const page = await pageFor('linux', 900, 640, false, { frames, dark });
+    for (const [ms, reveals] of steps) {
+      await page.clock.runFor(ms);
+      assert.equal(await page.evaluate(() => calls.filter(c => c === 'app_ready').length), reveals, `frames ${frames}, ${ms} ms later`);
+    }
+    assert.equal(await page.evaluate(() => window.dark), dark);
+    await page.close();
+  }
+
   const desktop = await pageFor('linux', 900, 640, false);
   assert.equal(await desktop.locator('#tauri').textContent(), '2.13.0');
-  assert.equal(await desktop.evaluate(() => calls.filter(c => c === 'app_ready').length), 1);
+  await desktop.waitForFunction(() => calls.includes('app_ready'));
   await desktop.locator('#denied').click();
   assert.match(await desktop.locator('#out').textContent(), /Access blocked as expected/);
   for (const [denial, expected] of [

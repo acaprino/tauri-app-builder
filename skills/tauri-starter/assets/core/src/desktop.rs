@@ -6,6 +6,7 @@
 use tauri::WebviewWindow;
 
 /// WebView2 context-menu item names kept in a desktop application (editing commands only).
+#[cfg(any(windows, test))]
 const EDITING_MENU_ITEMS: &[&str] = &[
     "emoji",
     "undo",
@@ -18,6 +19,7 @@ const EDITING_MENU_ITEMS: &[&str] = &[
 ];
 
 /// Returns `true` when `name` is an editing command that belongs in a native desktop text menu.
+#[cfg(any(windows, test))]
 pub fn is_editing_command(name: &str) -> bool {
     EDITING_MENU_ITEMS.contains(&name)
 }
@@ -56,6 +58,7 @@ pub(crate) fn trim_menu_indices(entries: &[Option<&str>]) -> (Vec<u32>, u32) {
 }
 
 /// Converts a Windows DWM `AccentColor` DWORD (`0xAABBGGRR`, little-endian ABGR) into `#rrggbb`.
+#[cfg(any(windows, test))]
 pub fn abgr_to_hex(abgr: u32) -> String {
     let red = abgr & 0xff;
     let green = (abgr >> 8) & 0xff;

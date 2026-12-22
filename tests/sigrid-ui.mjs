@@ -1,7 +1,7 @@
 // Run from a generated --ui sigrid app with its Vite dev server on port 1420.
 // Sigrid brings playwright-core. CHROMIUM can point to a local Chromium executable.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -22,7 +22,7 @@ async function open(platform, width, height) {
     userAgent: { android: 'Mozilla/5.0 (Linux; Android 16)', ios: 'Mozilla/5.0 (iPhone)', linux: 'Mozilla/5.0 (X11; Linux)' }[platform],
   });
   page.on('pageerror', e => failures.push(e.message));
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(15_000); // four pages load at once, often on a busy machine
   if (platform) await page.addInitScript(() => {
     window.isTauri = true;
     let next = 0;
@@ -177,6 +177,14 @@ async function nativeChecks() {
   assert.ok(await desktop.evaluate(() => calls.some(c => c.cmd === 'plugin:window|set_theme') && !window.backHandler));
   await desktop.waitForFunction(() => calls.some(c => c.cmd === 'plugin:sigrid|app_ready'));
   assert.ok(await desktop.evaluate(() => calls.some(c => c.cmd === 'plugin:window|is_fullscreen')));
+  // The hidden window holds the ground of the page: lib.rs repeats the colours the page computes.
+  const colours = readFileSync('src-tauri/src/lib.rs', 'utf8').matchAll(/window::Color\(0x(\w\w), 0x(\w\w), 0x(\w\w), 0xff\)/g);
+  const [dark, light] = Array.from(colours, ([, ...rgb]) => `rgb(${rgb.map(part => parseInt(part, 16)).join(', ')})`);
+  for (const [colorScheme, ground] of Object.entries({ dark, light })) {
+    await desktop.emulateMedia({ colorScheme });
+    await desktop.locator(`html[data-scheme=${colorScheme}]`).waitFor();
+    assert.equal(await desktop.evaluate(() => getComputedStyle(document.body).backgroundColor), ground, colorScheme);
+  }
   await desktop.close();
 
   for (const platform of ['ios', undefined]) {
@@ -206,6 +214,10 @@ async function nativeChecks() {
 }
 
 try {
+  // On the first load Vite transforms every module, which can take longer than a check allows.
+  const first = await browser.newPage();
+  await first.goto(origin, { timeout: 60_000 });
+  await first.close();
   const frames = Object.values(FRAME_PRESETS);
   await Promise.all(['linux', 'android'].flatMap(os => [exercise(os, frames.slice(0, 4)), exercise(os, frames.slice(4))]));
   console.log(`${passed} theme/frame/viewport combinations passed`);

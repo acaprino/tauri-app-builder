@@ -1,9 +1,22 @@
 use tauri::{Manager, Url};
+#[cfg(desktop)]
+use tauri_plugin_window_state::StateFlags;
 
 #[cfg(any(desktop, test))]
 mod desktop;
 #[cfg(windows)]
 mod recovery;
+
+/// What a hidden window holds until the page has painted: the page's own background in each theme.
+/// Change these colours together with the page's.
+#[cfg(desktop)]
+fn ground(theme: tauri::Theme) -> tauri::window::Color {
+    if theme == tauri::Theme::Dark {
+        tauri::window::Color({{GROUND_DARK}}, 0xff)
+    } else {
+        tauri::window::Color({{GROUND_LIGHT}}, 0xff)
+    }
+}
 
 #[tauri::command]
 fn platform_name() -> &'static str {
@@ -70,7 +83,12 @@ pub fn run() {
                 let _ = window.set_focus();
             }
         }))
-        .plugin(tauri_plugin_window_state::Builder::default().build());
+        .plugin(
+            tauri_plugin_window_state::Builder::default()
+                // With VISIBLE the plugin shows a hidden window as soon as it is created.
+                .with_state_flags(StateFlags::all() - StateFlags::VISIBLE)
+                .build(),
+        );
 
 {{NATIVE_SETUP}}
     builder
@@ -80,14 +98,28 @@ pub fn run() {
                 desktop::install(&window);
                 #[cfg(windows)]
                 recovery::install(&window);
-                // Failsafe: if an app sets `"visible": false` for zero-flash startup and JS never
-                // calls `app_ready`, reveal the window after 3 seconds instead of stranding a process.
+                // Zero-flash startup: with `"visible": false` in tauri.conf.json the page shows the window
+                // through `app_ready`, once it is ready. Until the page paints, the window holds the page's ground.
                 #[cfg(desktop)]
                 if !window.is_visible().unwrap_or(true) {
+                    let theme = window.theme().unwrap_or(tauri::Theme::Light);
+                    let _ = window.set_background_color(Some(ground(theme)));
+                    // The page can set a theme of its own, and the system's can change. On macOS only the
+                    // second sends an event (tao 0.38.0).
+                    let target = window.clone();
+                    window.on_window_event(move |event| {
+                        if let tauri::WindowEvent::ThemeChanged(theme) = event {
+                            let _ = target.set_background_color(Some(ground(*theme)));
+                        }
+                    });
+                    // Failsafe: if JS never calls `app_ready`, reveal the window after 3 seconds instead
+                    // of stranding a process.
                     let fallback = window.clone();
                     std::thread::spawn(move || {
                         std::thread::sleep(std::time::Duration::from_secs(3));
-                        let _ = fallback.show();
+                        if !fallback.is_visible().unwrap_or(true) {
+                            let _ = fallback.show();
+                        }
                     });
                 }
                 let _ = window;

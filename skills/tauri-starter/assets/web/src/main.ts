@@ -151,7 +151,6 @@ async function connect() {
     el('denied').hidden = mobile;
     el('status').textContent = 'Connected';
     record('Runtime connected');
-    void invoke('app_ready').catch(() => {});
     if (mobile) {
       void watch(TauriEvent.WINDOW_SUSPENDED, 'App suspended');
       void watch(TauriEvent.WINDOW_RESUMED, 'App resumed');
@@ -164,7 +163,6 @@ async function connect() {
     if (signal.aborted) return;
     el('status').textContent = 'Disconnected';
     status('Could not read runtime details. Check IPC and app permissions.');
-    void invoke('app_ready').catch(() => {});
   }
 }
 
@@ -221,6 +219,18 @@ if (native) {
       if (!signal.aborted) button.disabled = false;
     }
   }, { signal });
+}
+
+// The desktop window starts hidden: show it after the first frame, whatever the other native calls do.
+if (native) {
+  let revealed = false;
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    void invoke('app_ready', { dark: theme.matches }).catch(console.warn);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(reveal));
+  setTimeout(reveal, 250); // a hidden WebView can hold its frames back
 }
 void connect();
 
