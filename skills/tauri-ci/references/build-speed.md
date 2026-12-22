@@ -42,7 +42,7 @@ Log lines hold color codes: strip `\x1b\[[0-9;]*m` before a stricter pattern.
 - It leaves out the workspace's own crates on purpose, so those compile on every run.
 - When a script recreates the sources in a build folder, keep that folder's `target` and unpack with new file times (`tar -xmf`). Cargo compares file times: sources older than the kept output look already built.
 
-**Proof.** The second run shows `exact` and only the app's own crates. **Measured:** with key and folder corrected, a job went from hundreds of crates on every run to a handful, in less than half the time. An Android release build with the same fault took about 40% less: its links and LTO remain.
+**Proof.** The second run shows `exact` and only the app's own crates. **Measured:** with key and folder corrected, a job went from hundreds of crates on every run to a handful, in less than half the time. An Android release build with the same fault took about 40% less.
 
 ## 4. Who saves the cache
 
@@ -190,7 +190,8 @@ path = "tests/all.rs"
 
 ```rust
 // tests/all.rs
-mod common; // once here; the other files use `crate::common`
+// Shared helpers stand here once; the other files use `crate::common`.
+mod common;
 
 mod admin;
 mod login;
@@ -211,7 +212,7 @@ fn every_test_file_is_listed() {
 }
 ```
 
-The last test matters: with `autotests = false` a file that nobody lists is skipped in silence. `cargo test` now runs all of them in one process, so tests that change environment variables or other global state need `cargo nextest`, which gives each test a process. A file with a `[[test]]` of its own stays out: add its name next to `all` in the test.
+The last test matters: with `autotests = false` a file that nobody lists is skipped in silence. `cargo test` now runs all of them in one process, so tests that change environment variables or other global state need `cargo nextest`, which gives each test a process. A file with a `[[test]]` of its own stays out: add its name next to `all` in the test. The test looks for whole lines with LF ends: keep each `mod` alone on its line, and put `*.rs text eol=lf` in `.gitattributes`, since a Windows checkout can write CRLF.
 
 **Proof.** The number of tests is the same as before plus the new one, and the compile step is shorter. **Measured:** in a workspace with more than a hundred test programs the compile step fell to about a third, while running the tests took no less time.
 
