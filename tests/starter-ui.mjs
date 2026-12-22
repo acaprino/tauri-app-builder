@@ -13,7 +13,8 @@ const errors = [];
 
 // `start` stops the clock and leaves a runtime call unanswered. Without `frames` no animation frame ever comes.
 async function pageFor(platform, width, height, touch, start) {
-  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+  const colorScheme = start?.dark ? 'dark' : 'light';
+  const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, isMobile: touch, colorScheme });
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(4000);
   await page.route('**/*', async route => {
@@ -41,6 +42,7 @@ async function pageFor(platform, width, height, touch, start) {
       transformCallback: handler => callbacks.push(handler) - 1,
       async invoke(cmd, args) {
         window.calls.push(cmd);
+        if (cmd === 'app_ready') window.dark = args.dark;
         switch (cmd) {
           case 'platform_name':
             if (start) await new Promise(() => {});
@@ -73,16 +75,18 @@ async function pageFor(platform, width, height, touch, start) {
 }
 
 try {
-  // The page shows its hidden window once: after two frames, or by a timer where a hidden WebView draws none.
-  for (const { frames, steps } of [
-    { frames: true, steps: [[16, 0], [16, 1], [1000, 1]] },
-    { frames: false, steps: [[200, 0], [50, 1], [1000, 1]] },
+  // The page shows its hidden window once, and says its theme: after two frames, or by a timer where a hidden
+  // WebView draws none.
+  for (const { frames, dark, steps } of [
+    { frames: true, dark: true, steps: [[16, 0], [16, 1], [1000, 1]] },
+    { frames: false, dark: false, steps: [[200, 0], [50, 1], [1000, 1]] },
   ]) {
-    const page = await pageFor('linux', 900, 640, false, { frames });
+    const page = await pageFor('linux', 900, 640, false, { frames, dark });
     for (const [ms, reveals] of steps) {
       await page.clock.runFor(ms);
       assert.equal(await page.evaluate(() => calls.filter(c => c === 'app_ready').length), reveals, `frames ${frames}, ${ms} ms later`);
     }
+    assert.equal(await page.evaluate(() => window.dark), dark);
     await page.close();
   }
 

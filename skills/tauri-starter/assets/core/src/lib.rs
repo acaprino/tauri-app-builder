@@ -104,7 +104,8 @@ pub fn run() {
                 if !window.is_visible().unwrap_or(true) {
                     let theme = window.theme().unwrap_or(tauri::Theme::Light);
                     let _ = window.set_background_color(Some(ground(theme)));
-                    // The page can set a theme of its own, and the system's can change.
+                    // The page can set a theme of its own, and the system's can change. On macOS only the
+                    // second sends an event (tao 0.38.0).
                     let target = window.clone();
                     window.on_window_event(move |event| {
                         if let tauri::WindowEvent::ThemeChanged(theme) = event {

@@ -227,7 +227,7 @@ if (native) {
   const reveal = () => {
     if (revealed) return;
     revealed = true;
-    void invoke('app_ready').catch(console.warn);
+    void invoke('app_ready', { dark: theme.matches }).catch(console.warn);
   };
   requestAnimationFrame(() => requestAnimationFrame(reveal));
   setTimeout(reveal, 250); // a hidden WebView can hold its frames back

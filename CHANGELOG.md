@@ -6,7 +6,7 @@ One section per released version of the plugin, matching `version` in `.claude-p
 
 ### Starter skill
 
-- A new app opens without a white flash, with `--ui web` and with `--ui sigrid`. On desktop its window starts hidden, takes the page's own background in the light or dark theme and appears when the page says that it is ready, or after three seconds if it never does. The two colours are in `ground` (`src-tauri/src/lib.rs`): change them together with the page's.
+- A new app opens without a white flash, with `--ui web` and with `--ui sigrid`. On desktop its window starts hidden, takes the page's own background in the light or dark theme and appears when the page says that it is ready, or after three seconds if it does not. With `--ui web` the page also says which theme it draws, because a Linux desktop without a settings portal reports light. The two colours are in `ground` (`src-tauri/src/lib.rs`): change them together with the page's.
 - The window-state plugin no longer decides whether the window is visible: with its default flags it showed the hidden window at once. Size, position and the maximized state are kept as before.
 - An adapted app stays visible from the start, because its page does not call `app_ready`. The adapt and Sigrid pages say how to give it the same start.
 - The `--ui sigrid` profile uses Sigrid 0.0.68 (it was 0.0.54). The sample adds the Omakase icon pack and holds its screens in `Places`, each with a heading, so that a change of place never opens on a blank frame.
@@ -16,6 +16,7 @@ One section per released version of the plugin, matching `version` in `.claude-p
 ### Desktop skill
 
 - The frame guide names two things that defeat a hidden start: the window-state plugin's default flags, and a page that waits for an animation frame which a hidden WebView does not run.
+- It no longer says that the window's color cannot show through the web view on macOS: wry does that since 0.56.0.
 
 ### Mobile skill
 

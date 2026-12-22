@@ -114,7 +114,7 @@ class StarterTests(unittest.TestCase):
         self.assertIn("Luce &amp; Caffè", (self.target / "index.html").read_text(encoding="utf-8"))
         self.assertIn("--safe-top", (self.target / "src/shell.css").read_text(encoding="utf-8"))
         main_ts = (self.target / "src/main.ts").read_text(encoding="utf-8")
-        self.assertIn("invoke('app_ready')", main_ts)
+        self.assertIn("invoke('app_ready', { dark: theme.matches })", main_ts)
         self.assertIn("if (!import.meta.env.DEV)", main_ts)
         config = json.loads((self.target / "src-tauri/tauri.conf.json").read_text(encoding="utf-8"))
         self.assertEqual(config["productName"], "Luce & Caffè")
@@ -208,6 +208,7 @@ class StarterTests(unittest.TestCase):
                     lib = (self.target / "src-tauri/src/lib.rs").read_text(encoding="utf-8")
                     command = "#[tauri::command]\nasync fn app_ready("
                     self.assertEqual(lib.count(command), int(ui == "web"))
+                    self.assertEqual(lib.count("window.show();"), 1 + int(ui == "web"))
                     self.assertEqual(lib.count("tauri_plugin_sigrid::init()"), int(ui == "sigrid"))
                     self.assertNotIn("sigrid::app_ready", lib)
                     # With its default flags window-state shows a hidden window as soon as it is created.
@@ -232,12 +233,12 @@ class StarterTests(unittest.TestCase):
                 self.scaffold(ui=ui)
                 lib = (self.target / "src-tauri/src/lib.rs").read_text(encoding="utf-8")
                 shown, hidden = lib.split("if !window.is_visible().unwrap_or(true) {", 1)
-                self.assertNotIn("set_background_color", shown)
-                # The colour comes before the failsafe can show the window, and follows the theme.
-                self.assertLess(hidden.index("set_background_color(Some(ground("), hidden.index("from_secs(3)"))
-                self.assertIn("WindowEvent::ThemeChanged(theme)", hidden)
+                self.assertNotIn("set_background_color", shown[shown.index(".setup("):])
+                # The colour is set at once, then follows the theme. The failsafe shows the window.
+                self.assertLess(hidden.index("window.set_background_color(Some(ground(theme)))"), hidden.index("ThemeChanged(theme)"))
+                self.assertIn("fallback.show()", hidden[hidden.index("from_secs(3)"):])
                 colour = r"tauri::window::Color\(0x(\w\w), 0x(\w\w), 0x(\w\w), 0xff\)"
-                dark, light = ("#" + "".join(parts) for parts in re.findall(colour, shown))
+                dark, light = ("#" + "".join(re.search(branch + r" \{\s+" + colour, shown).groups()) for branch in ("== tauri::Theme::Dark", "else"))
                 self.assertNotEqual(dark, light)
                 if ui == "web":
                     css = (self.target / "src/shell.css").read_text(encoding="utf-8")

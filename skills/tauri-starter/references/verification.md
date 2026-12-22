@@ -1,6 +1,6 @@
 # Starter update on 2026-12-22 (hidden start, Sigrid 0.0.68)
 
-Apps generated with both profiles, built with `tauri build --debug --no-bundle` and started on Ubuntu 24.04 x64, each on its own Xvfb display (1280×800, openbox). WebKitGTK 2.52.6, Rust 1.97.0, Node 22.24.0, tauri 2.13.1, tao 0.38.0, wry 0.58.2, window-state 2.5.1. The map state of the window was read every few milliseconds and every change on screen was photographed. The machine was shared and busy: compare the two columns, not the values with your own.
+Apps generated with both profiles, built with `tauri build --debug --no-bundle` and started on Ubuntu 24.04 x64, each on its own Xvfb display (1280×800, openbox). WebKitGTK 2.52.6, Rust 1.97.0, Node 22.24.0, tauri 2.13.1, tao 0.38.0, wry 0.58.2, window-state 2.5.1. A stand-in for the desktop's settings portal said which theme the system uses. The map state of the window was read every few milliseconds and every change on screen was photographed. The machine was shared and busy: compare the two columns, not the values with your own.
 
 | New app, dark theme | 2.5.0 | 2.6.0 |
 |---|---|---|
@@ -15,11 +15,13 @@ Apps generated with both profiles, built with `tauri build --debug --no-bundle` 
 - A display without a compositor shows a new window black for its first frame. This lasted 0.7 s with 2.5.0 and about 0.03 s with 2.6.0 on the quieter runs.
 - No near-white frame either with the light theme (`#f7f8fb` and `#ffffff`), with a system theme changed while the window was hidden, or with a theme chosen in the app and kept for the next start.
 - A page that never calls `app_ready`: the window appears after about 3.4 s on its ground.
-- Second start: a window moved and resized to 760×520 comes back in its place, a maximized and a full-screen one come back as they were, and all start hidden.
+- Second start: a window moved and resized to 760×520 comes back in its place. A state file that says maximized or full screen is restored so. All start hidden.
+- The measures above come from builds made before two late changes: the page of `--ui web` tells `app_ready` its theme, and the Sigrid sample names its screens. Both final samples were built again and started, on a machine with no idle time: in the dark theme, and `--ui web` also in the light one, they appeared on the page's background as before.
+- No settings portal and GTK set to dark: the window reports a light theme and the page is dark. Both final samples appeared on the dark background when the page answered within three seconds. When it took longer, the failsafe showed the window on the light one.
 - Adapted apps are visible from the start as before, near-white from 0.9 to 1.5 s in the dark theme.
 - Chromium with simulated native IPC: `tests/starter-ui.mjs` on the plain profile and `tests/sigrid-ui.mjs` on the Sigrid profile passed. The second covers 10 themes × 12 frames × 2 viewports, then Back, haptics, system bars, the ready signal and the colours of `ground` against the page's.
-- Clean on the generated apps: type check and frontend build, `sigrid-check`, `sigrid-audit`, `npm audit`, rustfmt, `cargo clippy --lib --tests -- -D warnings` and `cargo test --lib` (5 tests for each profile). `sigrid-look` was clean on the quieter runs and reported a change of place of 132 ms, over its limit of 100, on a busy one.
-- Read in the source of tao 0.38.0, not run: on Windows a hidden window that is maximized stays hidden, and Android and iOS ignore `visible`.
+- Clean on the generated apps: type check and frontend build, `sigrid-check`, `sigrid-audit`, `npm audit`, rustfmt, `cargo clippy --lib --tests -- -D warnings` and `cargo test --lib` (5 tests for each profile). `sigrid-look` on the final sample reported one change of place of 132 ms, over its limit of 100, on a busy machine. Most runs on earlier drafts did the same there, and two on a quieter machine were clean.
+- Read in the source of tao 0.38.0, not run: on Windows a hidden window that is maximized stays hidden, on macOS a theme set by the app sends no event, so the window's background keeps following the system's theme, and Android and iOS ignore `visible`.
 - Not run for this version: Windows, macOS, Android, iOS, installers and release builds.
 
 ---
