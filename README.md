@@ -1,6 +1,6 @@
 # tauri-app-builder
 
-Four agent skills for starting, building, auditing, debugging and shipping Tauri 2 apps that behave like native apps. One `skills/` tree serves every host: Claude Code, Codex, OpenCode and any agent that reads the Agent Skills format.
+Five agent skills for starting, building, auditing, debugging and shipping Tauri 2 apps that behave like native apps. One `skills/` tree serves every host: Claude Code, Codex, OpenCode and any agent that reads the Agent Skills format.
 
 Tauri gives a web frontend a native shell: an OS window, a system WebView, a Rust backend and installers. What it does not give is native behavior. Out of the box the app still acts like a web page in a frame: a white flash at startup, selectable interface text, the browser's context menu and shortcuts, dialogs that ignore OS conventions, permissions that fail silently on a phone. These skills hold the knowledge for that layer, the part between the web UI and the operating system, so Claude handles it deliberately instead of leaving browser defaults in place.
 
@@ -12,10 +12,11 @@ The desktop and mobile skills are documentation and decision guides that the age
 | `tauri-native-mobile` | Android, iOS | Permissions, camera and microphone, sign-in, deep links, safe areas, location, NFC/BLE, biometrics, push and background work, file export, builds and store delivery |
 | `tauri-starter` | Windows, macOS, Linux, Android, iOS | Starting a new Tauri 2 app, or wrapping an existing web app: one shared `src-tauri` core (with recovery of the WebView on Windows), a plain TypeScript shell or a Sigrid workspace (`--ui sigrid`), a check of the Android toolchain, and the build and run steps |
 | `tauri-live-debug` | Running Tauri 2 apps | Debugging and checking a running app through the plugin's MCP server: blank or wrong window, console errors, failing or denied IPC, a screen to build and check live. Loads on those symptoms |
+| `tauri-ci` | GitHub Actions | Slow or wasteful CI builds of Tauri and Rust apps: caches that never hit, crates compiled twice, Cargo profiles, Docker layers, test jobs. `optimize` fixes and proves it with two runs, `verify` only reports |
 
 ## Install
 
-The repository is the plugin: every host reads the same `skills/` folder. Install all four skills together, because they link to each other.
+The repository is the plugin: every host reads the same `skills/` folder. Install all five skills together, because they link to each other.
 
 | Host | Install | Brings |
 |---|---|---|
@@ -45,7 +46,7 @@ Codex is in this table in case its plugin does not start a local server: its doc
 
 ### Commands
 
-The four commands in `commands/` are Claude Code's. On another host, ask for the same thing in words: the `tauri-live-debug` skill holds the procedures.
+The five commands in `commands/` are Claude Code's. On another host, ask for the same thing in words: the `tauri-live-debug` and `tauri-ci` skills hold the procedures.
 
 ## When to use it
 
@@ -77,6 +78,8 @@ The agent loads a skill by itself when the request matches. You can also name th
 | Export files | "The download button does nothing in the mobile app" | mobile |
 | Debug a stale build | "The APK still shows the old UI after I rebuilt" | mobile |
 | Ship to the stores | "Prepare the Play Store and App Store builds and the CI" | mobile |
+| Speed up the CI | "The release build takes 20 minutes and recompiles everything" | ci |
+| Check the build setup | "Check my workflows and Dockerfile for wasted build time, change nothing" | ci |
 
 Neither skill is for web-only restyling. Desktop behavior belongs to the desktop skill and Android/iOS work to the mobile skill; an app that ships on both uses both.
 
@@ -153,11 +156,12 @@ Each skill maps capabilities to plugins for its platforms and names the capabili
 | `skills/tauri-native-mobile/` | `SKILL.md`, its reference files and example adapters |
 | `skills/tauri-starter/` | `SKILL.md`, its reference files, the project templates in `assets/` (plain TypeScript and Sigrid) and the Node scripts |
 | `skills/tauri-live-debug/` | `SKILL.md` |
-| `commands/` | The four commands that drive the MCP server |
+| `skills/tauri-ci/` | `SKILL.md`, the build-speed guidelines and the report script |
+| `commands/` | Four commands that drive the MCP server, and `ci` |
 | `.mcp.json` | The `tauri` MCP server the plugin starts |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json` | The manifest of each host |
 | `shared/native-plugins.md` | Plugin data, copied into three skills |
-| `tests/` | Tests of the starter's scripts and templates |
+| `tests/` | Tests of the starter's scripts and templates, and of the CI report script |
 | `CHANGELOG.md` | What changed in each version |
 
 ## Start an app
@@ -181,6 +185,16 @@ The `tauri-live-debug` skill tells the agent when to use the server and how. Fou
 
 The server connected on the author's Windows machine on 2026-11-22 (`/mcp` showed 19 tools and 3 prompts). No app was driven with it, and the skill's activation was tried once with a simulated router, not in a live session.
 
+## Fast CI builds
+
+The `tauri-ci` skill starts from the runs, not from the configuration: a cache step in a workflow does not show whether the crates are compiled again. Its script reads the finished runs through a logged-in [`gh`](https://cli.github.com) and needs Node, no packages:
+
+```
+node skills/tauri-ci/scripts/ci-report.mjs <owner/repo> --workflow release.yml --runs 3
+```
+
+It prints the minutes, crates compiled, cache state, cores and parallel Cargo jobs of each job. It only reads. In Claude Code, `/tauri-app-builder:ci verify` reports what wastes build time and `/tauri-app-builder:ci optimize` fixes it. The guidelines and recipes are in [`build-speed.md`](skills/tauri-ci/references/build-speed.md).
+
 ## Limits
 
 The skills are documentation and decision guides. Plugin support levels are copied from the official plugin manifests on the date stated in each file; no plugin was built or run and no feature was exercised on a device, except what the `tauri-starter` template needed: it was built and run on Windows and on an Android emulator, within the limits in its `references/verification.md`. Recheck versions against your lockfile and verify on the installed app. Tauri 1 and Tauri 3 are not covered.
@@ -191,7 +205,7 @@ The skills are documentation and decision guides. Plugin support levels are copi
 python -m unittest discover -s tests
 ```
 
-The tests instantiate the starter's templates. They need Python 3.11 or newer and Node, and skip what a missing tool cannot run. `tests/starter-ui.mjs` and `tests/sigrid-ui.mjs` check a generated app in a browser and are run by hand from that app.
+The tests instantiate the starter's templates and check how the CI report script reads a log. They need Python 3.11 or newer and Node, and skip what a missing tool cannot run. `tests/starter-ui.mjs` and `tests/sigrid-ui.mjs` check a generated app in a browser and are run by hand from that app.
 
 ## Releases
 

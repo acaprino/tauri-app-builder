@@ -24,4 +24,6 @@ Scope `tauri-plugin-shell` capabilities narrowly per window, executable and fixe
 
 ## Release pipeline checks
 
+Build in CI, not on the user's computer unless they ask for it. For slow builds, caches and compile settings, and before writing a workflow, use the `tauri-ci` skill ([build speed](../../tauri-ci/references/build-speed.md)).
+
 Build each desktop bundle on its native target OS runner (or a verified signing pipeline), keep debug symbols alongside the release artifacts, and ensure downstream release/updater jobs publish the exact binary that passed verification. A green frontend or `cargo check` job does not validate bundler scripts, installer elevation, signing or WebView startup on the packaged app. [GitHub Actions].

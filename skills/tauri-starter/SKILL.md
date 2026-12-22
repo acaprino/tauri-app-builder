@@ -29,4 +29,4 @@ For Android run the toolchain check in [android.md](references/android.md) (`scr
 
 ## Hand-off
 
-Once the app starts, move to `tauri-native-desktop` for windows, dialogs, frame, notifications and packaging, and to `tauri-native-mobile` for permissions, capture, sign-in, builds and store delivery. Choose plugins from [references/native-plugins-data.md](references/native-plugins-data.md): check the target platform columns before adding one. What was run to prove the starter, and what was not: [verification.md](references/verification.md).
+When the app gets its first workflow, use `tauri-ci`, so the first cache already matches the build. Once the app starts, move to `tauri-native-desktop` for windows, dialogs, frame, notifications and packaging, and to `tauri-native-mobile` for permissions, capture, sign-in, builds and store delivery. Choose plugins from [references/native-plugins-data.md](references/native-plugins-data.md): check the target platform columns before adding one. What was run to prove the starter, and what was not: [verification.md](references/verification.md).

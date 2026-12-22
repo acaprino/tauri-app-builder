@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tauri CI"
+  short_description: "Find and fix slow CI builds of Tauri and Rust apps"
+  default_prompt: "Use $tauri-ci to verify the CI builds of this Tauri app against the build-speed guidelines and report the findings without changing anything."
