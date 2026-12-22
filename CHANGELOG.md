@@ -2,6 +2,16 @@
 
 One section per released version of the plugin, matching `version` in `.claude-plugin/plugin.json`.
 
+## 2.6.0
+
+### CI skill
+
+- New `tauri-ci` skill for slow or wasteful CI builds of Tauri and Rust apps, with two modes: `optimize` measures the runs, removes one cause at a time and proves it with two runs on the same ref; `verify` checks workflows, Cargo profiles and Dockerfiles and changes nothing.
+- `references/build-speed.md`: eleven guidelines with recipes for GitHub Actions, Cargo, Docker and Vitest, each with how to tell that it applies and how to prove it.
+- `scripts/ci-report.mjs` reads the runs through `gh` and prints minutes, crates compiled, cache state, cores and parallel Cargo jobs for each job. It starts no run and writes no file.
+- New command `/tauri-app-builder:ci <optimize | verify>`.
+- Builds and tests run in CI; on the user's computer only when they ask for it, `tauri dev` included. The starter, live debug, packaging and mobile build texts say so, and the CI texts point to the skill.
+
 ## 2.5.0
 
 ### Starter skill

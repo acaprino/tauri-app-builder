@@ -1,6 +1,6 @@
 # Mobile CI
 
-Build Android on a supported SDK host and iOS on macOS with the chosen Xcode. Pin toolchain versions and lockfiles; cache by OS, architecture, toolchain and dependency/build inputs. A cached frontend or native output must still be invalidated when its inputs change.
+Build Android on a supported SDK host and iOS on macOS with the chosen Xcode. Pin toolchain versions and lockfiles; cache by OS, architecture, toolchain and dependency/build inputs. A cached frontend or native output must still be invalidated when its inputs change. The recipes, with the NDK version in the cache key, are in the `tauri-ci` skill ([build speed](../../tauri-ci/references/build-speed.md)).
 
 Initialize pinned submodules and any generated JS bindings before the app install/build. Resolve native plugin modules from the dependency graph used by Cargo, not a stale absolute registry path. Custom Gradle tasks must declare producing dependencies, including generated Kotlin before Kotlin compilation.
 
