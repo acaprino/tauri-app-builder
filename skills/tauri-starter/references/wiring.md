@@ -1,6 +1,6 @@
 # Wiring: what the core contains and in what order
 
-The core is `src-tauri/`. This page describes the shared core and the default diagnostics profile. [Sigrid](sigrid.md) registers `tauri-plugin-sigrid` (`0.0.68`) and mobile `tauri-plugin-haptics` for desktop zoom and window theme, mobile feedback, Android Back, safe-area insets and system bar synchronization. Sigrid and adapted apps omit the demo URL grant. This is the order in which it is put together and what each part is for.
+The core is `src-tauri/`. This page describes the shared core and the default diagnostics profile. [Sigrid](sigrid.md) registers `tauri-plugin-sigrid` at the tag from the Sigrid tarball in `package.json` and mobile `tauri-plugin-haptics` for desktop zoom and window theme, mobile feedback, Android Back, safe-area insets and system bar synchronization. Sigrid and adapted apps omit the demo URL grant. This is the order in which it is put together and what each part is for.
 
 ## 1. Rust, once at start (`src/lib.rs`, function `run`)
 
