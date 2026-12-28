@@ -222,6 +222,7 @@ For an investigation, give the profiler a repeatable action in the app's project
 /tauri-app-builder:profile verify 4321 open and close Settings
 /tauri-app-builder:profile verify 4321 compare active use, focused idle, tray and restore
 /tauri-app-builder:profile fix 4321 open and close Settings
+/tauri-app-builder:profile fix 4321 reduce tray memory and check responsiveness after restore
 ```
 
 The default `verify` reports findings without editing the app. In `fix`, the agent traces the cause, changes the source when the evidence supports it and repeats the scenario. A single memory spike cannot confirm a leak.
@@ -242,11 +243,14 @@ $after = & "$scripts\profile.ps1" -ProcessId 5678 @settings
 $result = & "$scripts\compare.ps1" -Before $before -After $after | ConvertFrom-Json
 $result.groups.total.ramMiB
 $result.groups.total.privateMiB
+$result.groups.total.cpuOneCorePct
 ```
 
 `-Phase` labels the state you reproduce yourself. Minimize each window before its capture. The delay lets it settle. [compare.ps1](skills/tauri-profile/scripts/compare.ps1) requires matching settings, at least three readings per capture and stable process membership within each run. A negative `deltaMiB` means the second median was lower. Check the ranges and actual durations before drawing conclusions.
 
-The [profiling guide](skills/tauri-profile/SKILL.md) explains process attribution, CPU time, handles and threads. The [Windows memory guide](skills/tauri-profile/references/memory.md) covers active use, idle, tray and restore, including a [WebView2 and Servo comparison](skills/tauri-profile/references/memory.md#webview2-and-servo-on-windows).
+`cpuOneCorePct` compares CPU time over each capture's actual duration. One busy logical core is 100%. `deltaPoints` is the change in percentage points. Check the same field on `groups.host`, `groups.webview2` and `groups.other` to locate the cost.
+
+The [profiling guide](skills/tauri-profile/SKILL.md) explains process attribution, handles and threads. The [Windows memory guide](skills/tauri-profile/references/memory.md) covers active use, idle, tray and restore. Its [WebView2 and Servo comparison](skills/tauri-profile/references/memory.md#webview2-and-servo-on-windows) shows why hiding a window and minimizing it need separate measurements.
 
 ## Fast CI builds
 

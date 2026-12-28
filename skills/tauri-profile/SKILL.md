@@ -31,7 +31,7 @@ For interpretation of supplied numbers or saved captures, answer from that evide
 
 ## Find the right process
 
-1. Use a running local test instance. Identify the binary from Cargo, the launch configuration or a standalone executable path. Use `Get-Process -Name 'my-app' | Select-Object Id,Path,StartTime` with that name. Verify any supplied PID against the intended executable. Select the app itself, excluding Cargo, Vite, the terminal and individual WebView2 processes. If multiple candidates remain, ask for the PID.
+1. Run the sampler on the same Windows machine as the test app. For a requested VM, use its interactive desktop, toolchain or approved build artifacts, and guest PIDs. Keep builds and tests off the user's workstation. Identify the binary from Cargo, the launch configuration or a standalone executable path. Use `Get-Process -Name 'my-app' | Select-Object Id,Path,StartTime` with that name. Verify any supplied PID against the intended executable. Select the app itself, excluding Cargo, Vite, the terminal and individual WebView2 processes. If multiple candidates remain, ask for the PID.
 2. Record the build profile, runtime version when known, window state, data set and exact action to repeat. Prefer a representative release build for footprint comparisons. If a launch or build is needed, follow the project's permissions. Without an authorized running target, report what's missing and the exact way to start it. Never attach to unrelated apps.
 
 ## Measure
@@ -67,6 +67,8 @@ Keep sensitive dumps out of the repository. If a trace is unavailable, use a foc
 
 In `fix`, establish a focused regression test or repeatable baseline. Trace the relevant code and callers. Make the smallest change at the owner of the retained resource or expensive operation. Preserve user edits, window semantics and required background work. Avoid forced working-set trims, process kills, security changes and runtime swaps. If the evidence is insufficient, leave the source unchanged and name the next measurement.
 
-Run the relevant checks. Launch the changed build under the same conditions and replay the baseline, workload and cleanup. Compare per-cycle growth, settled values and peaks against idle variation. Verify the feature still works. If only a debug build was measured, limit the claim to that build.
+For WebView2, inspect existing memory and visibility controls before adding one. Test the actual tray path separately from minimizing. Verify Normal on return, including error recovery, and preserve any work the hidden page owns. See the [transition checks](references/memory.md#verify-the-webview2-transitions).
+
+Run the relevant checks. Launch the changed build under the same conditions and replay the baseline, workload and cleanup. Compare per-cycle growth, settled values and peaks against idle variation. Use `compare.ps1` for RAM, commit and CPU by group. Time the first successful interaction separately. Verify the feature still works. If only a debug build was measured, limit the claim to that build.
 
 Report **verified**, **inconclusive** or **blocked**, the target and scenario, before/after numbers by group, evidence with source locations, changes or proposed fix, tests and remaining gaps. Only claim a repair when the reproducer improves beyond noise and the functional check passes. If it does not, explain the failed hypothesis and identify any unverified edits.

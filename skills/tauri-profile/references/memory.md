@@ -34,6 +34,7 @@ $pair.groups.webview2.ramMiB
 [compare.ps1](../scripts/compare.ps1) accepts the raw JSON strings from [profile.ps1](../scripts/profile.ps1). For saved captures, use `Get-Content -LiteralPath $path -Raw`. It requires the same phase, delay, interval and sample count (at least three), and stable process membership within each run. Keep the raw data for startup, short transitions and process churn. Investigate restarts and exits before repeating the settled comparison.
 
 - Check `durationBeforeMs` and `durationAfterMs`. Query overhead varies. Match actual time windows and completed work. Check `processesBefore` and `processesAfter` in each group for added windows or missing helpers.
+- Read `$pair.groups.total.cpuOneCorePct` and the corresponding host, WebView2 and other fields. The script sums the interval CPU times after the first reading and divides by the measured duration. One fully occupied logical core gives 100%, two give 200%. Going from 80% to 50% gives `deltaPoints = -30`. Record how much of the workload the capture covered.
 - Compare medians with their min–max ranges and run-to-run variation. `deltaMiB` and `deltaPct` use **after minus before**. A negative value means less memory. A zero baseline has no percentage. Use the measured total, since group medians need not add up.
 - Report each phase separately with private resident RAM, private commit, the group responsible and any cost on return. A quiet window can still have focus. For example, 147.1 → 24.1 MiB resident after 75 seconds without input alongside 210.5 → 208.1 MiB committed suggests reduced residency. At 22 seconds, 152.3 → 152.5 MiB shows no comparable saving. Neither checkpoint measures typing or scrolling. Test those activities independently.
 
@@ -51,7 +52,31 @@ $pair.groups.webview2.ramMiB
 
 Before calling a change verified, test any required background job through its deadline with safe test data, restore the same view with its draft intact, and repeat the active workload. Report skipped checks and any regression in latency, CPU, network traffic or functionality. A smaller working set alone cannot establish that a leak was fixed.
 
+### Verify the WebView2 transitions
+
+Start with Normal during interaction. Test Low on a genuinely hidden window that can spare resident memory. Keep a working idle policy if the app benefits from it. Check the existing owner of each transition before adding code.
+
+1. On close to tray, confirm the window actually hid. Keep drawing if a visible secondary view relies on the main page. Measure minimization, loss of focus and any explicit idle timeout independently.
+2. Before showing an active page, request Normal first. Let the window reopen even if the memory hint fails. Track visibility and memory results independently. A failed operation must be eligible for retry on the next relevant event. Avoid issuing the same COM calls on every resize.
+3. Exercise tray clicks, a second launch, opening a desktop note and returning from idle. Test a failed target change followed by the same request, and the opposite request after a partial success. Verify the requested level through the WebView2 getter when available. The getter confirms the hint. The process counters measure its effect.
+
 ## WebView2 and Servo on Windows
+
+### Interactive test on a Windows Server 2025 VM
+
+On this VM WebView2 Low reduced hidden private RAM by 48.1 MiB (63%) relative to Normal. Hidden private commit changed from 110.7 to 108.1 MiB with overlapping ranges. Servo used the least RAM while filtering but took about ten times as long to update the page.
+
+| Runtime | RAM filtering | RAM minimized | RAM hidden | CPU filtering | Update | Reopen from hidden |
+|---|---:|---:|---:|---:|---:|---:|
+| WebView2 Normal | 82.0 MiB | 92.3 MiB | 76.7 MiB | 6.1% | 13.2 ms | 52.0 ms |
+| WebView2 Low | 77.6 MiB | 87.1 MiB | 28.6 MiB | 6.4% | 12.8 ms | 53.5 ms |
+| Servo 0.5.0 | 67.2 MiB | 69.4 MiB | 69.9 MiB | 82.5% | 127.9 ms | 118.5 ms |
+
+These are medians across three launches per variant in rotating order, with fresh profiles. Each Tauri 2.11.5 development build displayed the same 1,000 orders at 720 × 480. Each launch performed 30 filter and scroll operations, minimized, restored, hid for ten seconds before sampling, then reopened. The Low test kept Low during activity as an experiment and requested Normal before each return. WebView2 159.0.4402.78 confirmed both targets.
+
+RAM is private resident memory for the process tree. CPU uses one logical core as 100%. Active captures covered about the first 59% of the workload. Update timing ends at the second animation frame callback. Reopen includes a new scroll and its JavaScript response. The VM had four virtual CPUs, 16 GB of RAM and a Microsoft Basic Display Adapter. Servo used ANGLE with WARP. Repeat on the target hardware before choosing a runtime.
+
+### Hidden from launch on Windows 11
 
 WebView2 Low used the least private resident RAM in a Windows 11 test of one hidden Tauri 2.11.5 window. Its median was 4.5 MiB below Normal and 15.4 MiB below Servo. The private commit ranges for the two WebView2 modes overlapped.
 

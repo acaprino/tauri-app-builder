@@ -2,6 +2,11 @@
 
 One section per released version of the plugin, matching `version` in `.claude-plugin/plugin.json`.
 
+## 2.8.1
+
+- Compare CPU usage alongside resident RAM and private commit for the app, WebView2, helpers and the whole process tree. Each capture uses its actual duration, with 100% representing one busy logical core.
+- The Windows profiling guide explains how to retry a failed WebView2 memory change and restore Normal before reopening a window. It includes separate measurements for minimized and hidden windows across nine launches with WebView2 Normal, Low and Servo on a Windows Server VM.
+
 ## 2.8.0
 
 ### Windows profiling

@@ -144,6 +144,28 @@ function Assert-ProfileError($Action, $Expected) {
         throw 'Expected independent median and range comparisons for RAM and commit by group.'
     }
 
+    # Equal sample counts can cover different elapsed times. CPU can span several cores.
+    $a = $before | ConvertFrom-Json
+    $b = $after | ConvertFrom-Json
+    $b.durationMs = 4000
+    foreach ($n in 1..3) {
+        $a.samples[$n].webview2.cpuMs = $a.samples[$n].total.cpuMs = 1250
+        $b.samples[$n].webview2.cpuMs = $b.samples[$n].total.cpuMs = 1000
+    }
+    $first = $a | ConvertTo-Json -Depth 6
+    $pair = & $compare $first ($b | ConvertTo-Json -Depth 6) | ConvertFrom-Json
+    $cpu = $pair.groups.total.cpuOneCorePct
+    if ($cpu.before -ne 125 -or $cpu.after -ne 75 -or $cpu.deltaPoints -ne -50 -or
+        $pair.groups.webview2.cpuOneCorePct.before -ne 125 -or $pair.groups.host.cpuOneCorePct.after -ne 0) {
+        throw 'Expected CPU time per logical core divided by the actual capture duration.'
+    }
+    foreach ($invalid in $null,-1,'150') {
+        $b.samples[2].total.cpuMs = $invalid
+        Assert-ProfileError { & $compare $first ($b | ConvertTo-Json -Depth 6) } '*total.cpuMs*'
+    }
+    $b.durationMs = '4000'
+    Assert-ProfileError { & $compare $first ($b | ConvertTo-Json -Depth 6) } '*durationMs*'
+
     $different = $after | ConvertFrom-Json
     foreach ($field in 'phase','intervalMs','delaySeconds') {
         $saved = $different.$field
