@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tauri Profiler"
+  short_description: "Monitor Windows CPU usage and compare WebView2 memory"
+  default_prompt: "Use $tauri-profile to measure RAM and commit during active use, idle and restore, and recommend optimizations without editing the app."

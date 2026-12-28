@@ -2,6 +2,20 @@
 
 One section per released version of the plugin, matching `version` in `.claude-plugin/plugin.json`.
 
+## 2.8.0
+
+### Windows profiling
+
+- Open the [Windows process monitor](README.md#profile-a-running-windows-app) with `/tauri-app-builder:profile monitor` in Claude Code or `$tauri-profile monitor` in Codex. Choose a process or supply its PID. Pause, resume or switch targets while the app stays running.
+- The new `tauri-profile` skill and Claude Code `/tauri-app-builder:profile` command measure a running Tauri or Rust app. The PowerShell sampler separates the host, WebView2 and other child processes using Windows performance counters.
+- The profiler defaults to a read-only investigation. Use `fix` to trace a reproducible cause, change the relevant code and check the same workload again.
+- Compare private RAM and commit across builds in the same window state. Delayed sampling gives the app time to regain focus. The comparison flags process changes and the memory guide covers WebView2 activity, background work and responsiveness after restore.
+- The [WebView2 and Servo example](skills/tauri-profile/references/memory.md#webview2-and-servo-on-windows) reports private RAM and commit across nine hidden-window launches. The test app used Servo only for the comparison.
+
+### Starter skill
+
+- The `--ui sigrid` starter now uses Sigrid 0.0.77.
+
 ## 2.7.0
 
 ### Starter skill
