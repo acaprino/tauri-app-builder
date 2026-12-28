@@ -1,6 +1,6 @@
 # tauri-app-builder
 
-Five agent skills for starting, building, auditing, debugging and shipping Tauri 2 apps that behave like native apps. One `skills/` tree serves every host: Claude Code, Codex, OpenCode and any agent that reads the Agent Skills format.
+Six agent skills for starting, building, auditing, debugging, profiling and shipping native-feeling Tauri 2 apps. Claude Code, Codex, OpenCode and other Agent Skills hosts share the same `skills/` tree.
 
 Tauri gives a web frontend a native shell: an OS window, a system WebView, a Rust backend and installers. What it does not give is native behavior. Out of the box the app still acts like a web page in a frame: a white flash at startup, selectable interface text, the browser's context menu and shortcuts, dialogs that ignore OS conventions, permissions that fail silently on a phone. These skills hold the knowledge for that layer, the part between the web UI and the operating system, so Claude handles it deliberately instead of leaving browser defaults in place.
 
@@ -12,15 +12,16 @@ The desktop and mobile skills are documentation and decision guides that the age
 | `tauri-native-mobile` | Android, iOS | Permissions, camera and microphone, sign-in, deep links, safe areas, location, NFC/BLE, biometrics, push and background work, file export, builds and store delivery |
 | `tauri-starter` | Windows, macOS, Linux, Android, iOS | Starting a new Tauri 2 app, or wrapping an existing web app: one shared `src-tauri` core (with recovery of the WebView on Windows), a plain TypeScript shell or a Sigrid workspace (`--ui sigrid`), a check of the Android toolchain, and the build and run steps |
 | `tauri-live-debug` | Running Tauri 2 apps | Debugging and checking a running app through the plugin's MCP server: blank or wrong window, console errors, failing or denied IPC, a screen to build and check live. Loads on those symptoms |
+| `tauri-profile` | Windows | Monitor RAM, commit, CPU time, handles and threads. Trace leaks, optimize WebView2 and compare builds by window state. |
 | `tauri-ci` | GitHub Actions | Slow or wasteful CI builds of Tauri and Rust apps: caches that never hit, crates compiled twice, Cargo profiles, Docker layers, test jobs. `optimize` fixes and proves it with two runs, `verify` only reports |
 
 ## Install
 
-The repository is the plugin: every host reads the same `skills/` folder. Install all five skills together, because they link to each other.
+Install the skills together because they link to each other.
 
 | Host | Install | Brings |
 |---|---|---|
-| Claude Code | `/plugin marketplace add acaprino/tauri-app-builder`, then `/plugin install tauri-app-builder@tauri-app-builder` | Skills, commands, MCP server |
+| Claude Code | `/plugin marketplace add acaprino/tauri-app-builder`, then `/plugin install tauri-app-builder@tauri-app-builder` | Skills, commands, profiler agent, MCP server |
 | Codex | `codex plugin marketplace add acaprino/tauri-app-builder`, then install it from `/plugins` | Skills, MCP server |
 | Gemini CLI | `gemini extensions install https://github.com/acaprino/tauri-app-builder` | Skills, MCP server |
 | VS Code Copilot | **Chat: Install Plugin from Source** with the repository's URL | Skills, MCP server |
@@ -28,7 +29,7 @@ The repository is the plugin: every host reads the same `skills/` folder. Instal
 | Hermes | `hermes skills tap add acaprino/tauri-app-builder` | Skills |
 | OpenCode and any other agent | `npx skills add acaprino/tauri-app-builder` | Skills |
 
-The Claude Code manifest passes `claude plugin validate` and the Gemini one `gemini extensions validate`. No install was run from this repository on any host: the rows follow each host's documentation as read on 2026-12-18.
+The installation instructions reflect each host's documentation as of 2026-12-18. For a specific version, download and extract its source archive from [GitHub Releases](https://github.com/acaprino/tauri-app-builder/releases). The standalone Windows scripts work from the extracted folder.
 
 To update in Claude Code, run `/plugin marketplace update tauri-app-builder`.
 
@@ -46,7 +47,7 @@ Codex is in this table in case its plugin does not start a local server: its doc
 
 ### Commands
 
-The five commands in `commands/` are Claude Code's. On another host, ask for the same thing in words: the `tauri-live-debug` and `tauri-ci` skills hold the procedures.
+The six commands in `commands/` are for Claude Code. On other hosts, ask in words or invoke the corresponding skill directly.
 
 ## When to use it
 
@@ -68,6 +69,8 @@ The agent loads a skill by itself when the request matches. You can also name th
 | Remove browser behavior | "Remove the Edge right-click menu and the F5 reload" | desktop |
 | Stop the whole view from dragging | "Pulling down moves the entire app and shows a white strip" | desktop or mobile |
 | Survive WebView failures | "The app shows a blank page after the WebView crashes" | desktop |
+| Watch a Windows process | "Open the [live memory monitor](#profile-a-running-windows-app) so I can choose a process." | profile |
+| Investigate memory growth | "Memory grows each time I close Settings. Find the cause and verify a fix." | profile |
 | Package and update | "Set up the NSIS installer, signing and the updater" | desktop |
 | Pick a plugin for a capability | "How do I store a token in the OS keychain?" | desktop or mobile |
 | Port a web app to phones | "List what breaks when this web app runs on Android and iOS" | mobile |
@@ -81,7 +84,7 @@ The agent loads a skill by itself when the request matches. You can also name th
 | Speed up the CI | "The release build takes 20 minutes and recompiles everything" | ci |
 | Check the build setup | "Check my workflows and Dockerfile for wasted build time, change nothing" | ci |
 
-Neither skill is for web-only restyling. Desktop behavior belongs to the desktop skill and Android/iOS work to the mobile skill; an app that ships on both uses both.
+The desktop and mobile skills cover platform behavior. Web-only restyling is outside their scope.
 
 ## What the desktop skill covers
 
@@ -156,12 +159,13 @@ Each skill maps capabilities to plugins for its platforms and names the capabili
 | `skills/tauri-native-mobile/` | `SKILL.md`, its reference files and example adapters |
 | `skills/tauri-starter/` | `SKILL.md`, its reference files, the project templates in `assets/` (plain TypeScript and Sigrid) and the Node scripts |
 | `skills/tauri-live-debug/` | `SKILL.md` |
+| `skills/tauri-profile/` | Windows profiling guide, PowerShell sampler, capture comparison and live WPF monitor |
 | `skills/tauri-ci/` | `SKILL.md`, the build-speed guidelines and the report script |
-| `commands/` | Four commands that drive the MCP server, and `ci` |
+| `commands/`, `agents/` | Four MCP commands, `ci`, `profile` and the Claude Code profiler agent |
 | `.mcp.json` | The `tauri` MCP server the plugin starts |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `gemini-extension.json` | The manifest of each host |
 | `shared/native-plugins.md` | Plugin data, copied into three skills |
-| `tests/` | Tests of the starter's scripts and templates, and of the CI report script |
+| `tests/` | Starter, CI report, Windows sampler, comparison and monitor tests |
 | `CHANGELOG.md` | What changed in each version |
 
 ## Start an app
@@ -185,6 +189,69 @@ The `tauri-live-debug` skill tells the agent when to use the server and how. Fou
 
 The server connected on the author's Windows machine on 2026-11-22 (`/mcp` showed 19 tools and 3 prompts). No app was driven with it, and the skill's activation was tried once with a simulated router, not in a live session.
 
+## Profile a running Windows app
+
+Start your Tauri or Rust app on Windows. The profiler reads local Windows performance counters and works without the MCP bridge or a rebuild.
+
+| Goal | Claude Code | Codex |
+|---|---|---|
+| Open the process picker | `/tauri-app-builder:profile monitor` | `$tauri-profile monitor` |
+| Watch a known PID | `/tauri-app-builder:profile monitor 4321` | `$tauri-profile monitor 4321` |
+| Investigate without edits | `/tauri-app-builder:profile verify 4321` | `$tauri-profile verify 4321` |
+| Fix a proven cause and repeat the test | `/tauri-app-builder:profile fix 4321` | `$tauri-profile fix 4321` |
+
+Replace `4321` with the app's PID. To open the viewer directly, run this from the plugin folder on an interactive Windows desktop.
+
+```powershell
+powershell.exe -NoProfile -STA -File .\skills\tauri-profile\scripts\monitor.ps1
+```
+
+1. Select the app executable or enter its PID and choose **Attach**. Selecting the Rust host includes its WebView2 processes and helpers. Use **Refresh** if you just started the app.
+2. Repeat the action you want to measure. The graph shows the last minute, with a reading about every two seconds. Peak RAM and change cover the whole attachment.
+3. Choose **Pause** to freeze readings while the app keeps running. **Resume** leaves a gap for the pause. Attaching again resets the graph. Closing the monitor leaves the app running.
+
+![Windows process monitor showing separate RAM and commit lines, a pause in sampling and a table for the host, six WebView2 processes and one helper](docs/windows-process-monitor.png)
+
+The blue line shows private pages resident in RAM. The dashed line shows private committed memory, which can include pages outside RAM. The two values overlap. A dash in the CPU column means there is no comparable previous reading. For a controlled benchmark, close the viewer and run the sampler from a separate terminal.
+
+### Investigate a suspected leak
+
+For an investigation, give the profiler a repeatable action in the app's project. Supply the app PID if more than one instance is running.
+
+```text
+/tauri-app-builder:profile verify 4321 open and close Settings
+/tauri-app-builder:profile verify 4321 compare active use, focused idle, tray and restore
+/tauri-app-builder:profile fix 4321 open and close Settings
+/tauri-app-builder:profile fix 4321 reduce tray memory and check responsiveness after restore
+```
+
+The default `verify` reports findings without editing the app. In `fix`, the agent traces the cause, changes the source when the evidence supports it and repeats the scenario. A single memory spike cannot confirm a leak.
+
+### Compare two builds
+
+Run the [sampler](skills/tauri-profile/scripts/profile.ps1) in Windows PowerShell 5.1 or PowerShell 7 from the plugin directory. For a single JSON capture, run `& .\skills\tauri-profile\scripts\profile.ps1 -ProcessId 4321`.
+
+For a comparison, minimize the first build and run the first three lines below. Switch builds, repeat the same actions and minimize the second build before running the remaining lines. Use the same terminal so the variables persist. Replace both example PIDs with the IDs of your builds.
+
+```powershell
+$scripts = '.\skills\tauri-profile\scripts'
+$settings = @{ Phase = 'minimized'; DelaySeconds = 10; Samples = 9; IntervalMs = 1000 }
+$before = & "$scripts\profile.ps1" -ProcessId 4321 @settings
+
+# Launch the second build and repeat the same steps before minimizing it.
+$after = & "$scripts\profile.ps1" -ProcessId 5678 @settings
+$result = & "$scripts\compare.ps1" -Before $before -After $after | ConvertFrom-Json
+$result.groups.total.ramMiB
+$result.groups.total.privateMiB
+$result.groups.total.cpuOneCorePct
+```
+
+`-Phase` labels the state you reproduce yourself. Minimize each window before its capture. The delay lets it settle. [compare.ps1](skills/tauri-profile/scripts/compare.ps1) requires matching settings, at least three readings per capture and stable process membership within each run. A negative `deltaMiB` means the second median was lower. Check the ranges and actual durations before drawing conclusions.
+
+`cpuOneCorePct` compares CPU time over each capture's actual duration. One busy logical core is 100%. `deltaPoints` is the change in percentage points. Check the same field on `groups.host`, `groups.webview2` and `groups.other` to locate the cost.
+
+The [profiling guide](skills/tauri-profile/SKILL.md) explains process attribution, handles and threads. The [Windows memory guide](skills/tauri-profile/references/memory.md) covers active use, idle, tray and restore. Its [WebView2 and Servo comparison](skills/tauri-profile/references/memory.md#webview2-and-servo-on-windows) shows why hiding a window and minimizing it need separate measurements.
+
 ## Fast CI builds
 
 The `tauri-ci` skill starts from the runs, not from the configuration: a cache step in a workflow does not show whether the crates are compiled again. Its script reads the finished runs through a logged-in [`gh`](https://cli.github.com) and needs Node, no packages:
@@ -197,9 +264,11 @@ It prints the minutes, crates compiled, cache state, cores and parallel Cargo jo
 
 ## Limits
 
-The skills are documentation and decision guides. Plugin support levels are copied from the official plugin manifests on the date stated in each file; no plugin was built or run and no feature was exercised on a device, except what the `tauri-starter` template needed: it was built and run on Windows and on an Android emulator, within the limits in its `references/verification.md`. Recheck versions against your lockfile and verify on the installed app. Tauri 1 and Tauri 3 are not covered.
+The native plugin map records support declared in plugin manifests. Check your lockfile and verify behavior on the installed app. The starter has a separate [verification record](skills/tauri-starter/references/verification.md). The profiler runs on Windows and measures private memory for processes visible in the selected tree. It excludes shared pages and GPU memory. The skills target Tauri 2.
 
 ## Tests
+
+On Windows, run the sampler and comparison tests with `powershell.exe -NoProfile -File tests/test_profile.ps1`. In a desktop session, run `powershell.exe -NoProfile -STA -File tests/test_monitor.ps1` to exercise the WPF window. Both also work with `pwsh`. Run the other suites with Python.
 
 ```
 python -m unittest discover -s tests

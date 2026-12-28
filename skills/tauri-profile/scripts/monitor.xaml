@@ -1,0 +1,112 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tauri  ·  Process monitor" Width="820" Height="620" MinWidth="720" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Background="White" Foreground="#162437"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,5"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Background" Value="#F4F7FA"/>
+            <Setter Property="BorderBrush" Value="#ADBACB"/>
+        </Style>
+        <Style x:Key="Reading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="23"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+    </Window.Resources>
+    <Border Padding="24,18" Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="Picker" IsEditable="True" MaxDropDownHeight="320" Padding="8,5"
+                      VerticalContentAlignment="Center" AutomationProperties.Name="Process name or PID"
+                      ToolTip="Select an application or enter its process ID"/>
+            <Button x:Name="Refresh" Grid.Column="1" Content="Re_fresh" ToolTip="Refresh the process list"/>
+            <Button x:Name="Attach" Grid.Column="2" Content="_Attach" IsDefault="True"
+                    Background="#1457BA" BorderBrush="#1457BA" Foreground="White"/>
+            <Button x:Name="Pause" Grid.Column="3" Content="_Pause" MinWidth="94" IsEnabled="False"/>
+            <TextBlock x:Name="SelectionError" Grid.Row="1" Grid.ColumnSpan="4" TextWrapping="Wrap"
+                       Foreground="#A12518" AutomationProperties.LiveSetting="Assertive"/>
+        </Grid>
+        <Grid Grid.Row="1" Margin="0,16,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Target" Text="Choose a process or enter a PID" FontWeight="SemiBold"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+            <TextBlock x:Name="Status" Grid.Column="1" Text="Not attached" Foreground="#47576F"/>
+        </Grid>
+        <UniformGrid Grid.Row="2" Rows="1" Margin="0,0,0,14">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Line X2="20" Y1="10" Y2="10" Stroke="#1457BA" StrokeThickness="3" Margin="0,0,7,0"/>
+                    <TextBlock Text="Private RAM" ToolTip="Resident memory private to the process tree"/>
+                </StackPanel>
+                <TextBlock x:Name="Ram" Text="—" Style="{StaticResource Reading}" Foreground="#1457BA"/>
+            </StackPanel>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Line X2="20" Y1="10" Y2="10" Stroke="#A44716" StrokeThickness="3" StrokeDashArray="2,1.5" Margin="0,0,7,0"/>
+                    <TextBlock Text="Private commit" ToolTip="Private memory backed by RAM or the page file"/>
+                </StackPanel>
+                <TextBlock x:Name="Commit" Text="—" Style="{StaticResource Reading}" Foreground="#A44716"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Peak RAM" ToolTip="Highest sampled private RAM since attach"/>
+                <TextBlock x:Name="Peak" Text="—" Style="{StaticResource Reading}"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="RAM since attach"/>
+                <TextBlock x:Name="Delta" Text="—" Style="{StaticResource Reading}"/>
+            </StackPanel>
+        </UniformGrid>
+        <Grid Grid.Row="3" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="62"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="25"/>
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Top">
+                <TextBlock x:Name="Scale" Foreground="#47576F"/>
+                <TextBlock Text="MiB" FontSize="12" Foreground="#47576F"/>
+            </StackPanel>
+            <TextBlock Text="0" VerticalAlignment="Bottom" Foreground="#47576F"/>
+            <Canvas x:Name="Plot" Grid.Column="1" Background="#F8FAFC" ClipToBounds="True"/>
+            <TextBlock x:Name="Empty" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Text="Attach to follow memory usage over the last 60 seconds." Foreground="#47576F"/>
+            <Grid Grid.Column="1" Grid.Row="1" Margin="0,5,0,0" TextBlock.Foreground="#47576F" TextBlock.FontSize="12">
+                <TextBlock Text="-60 s"/>
+                <TextBlock Text="-30 s" HorizontalAlignment="Center"/>
+                <TextBlock Text="Latest sample" HorizontalAlignment="Right"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="4" x:Name="Breakdown" AutomationProperties.Name="Latest process measurements"/>
+        <TextBlock x:Name="Note" Grid.Row="5" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#47576F" FontSize="13"
+                   Text="Pause stops sampling only. Closing this window leaves the app running."/>
+    </Grid>
+    </Border>
+</Window>
