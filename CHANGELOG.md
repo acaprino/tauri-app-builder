@@ -2,6 +2,10 @@
 
 One section per released version of the plugin, matching `version` in `.claude-plugin/plugin.json`.
 
+## 2.8.2
+
+- The Sigrid starter uses 0.0.83 for both the React interface and the native Tauri plugin. New apps and existing web apps wrapped with the Sigrid profile use the same release.
+
 ## 2.8.1
 
 - Compare CPU usage alongside resident RAM and private commit for the app, WebView2, helpers and the whole process tree. Each capture uses its actual duration, with 100% representing one busy logical core.
