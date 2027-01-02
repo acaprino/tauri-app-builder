@@ -1,6 +1,6 @@
 {
   "name": "tauri-app-builder",
-  "version": "2.8.2",
+  "version": "2.8.3",
   "description": "Build, audit, debug and ship native-feeling Tauri 2 apps on Windows, macOS, Linux, Android and iOS. Start or wrap an app with TypeScript or Sigrid, inspect running apps through MCP, profile Windows memory and CPU, diagnose leaks and speed up CI builds.",
   "mcpServers": {
     "tauri": {
